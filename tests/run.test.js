@@ -38,4 +38,7 @@ test('change list item', () => has('let a=[1,[2,3]]\na[1][0]+=5\nsay(a, len(a))'
 test('new line is not indexing', () => has('let a=1\n[2]\nsay(a)', /^1$/));
 test('index out of range', () => has('say([1][1])', /Logic Error/));
 test('mixed units in sum', () => has('say(sum(1m, 1kg))', /Unit Error/));
+test('circuits', () => has(ex('circuit'), /0\.5 A[\s\S]*power 6 W[\s\S]*Series: total resistance 60[\s\S]*Parallel: total resistance 5[\s\S]*Bright/));
+test('sound and light', () => has(ex('waves'), /wavelength 0\.7795 m[\s\S]*343 m away[\s\S]*bends to 22\.08°[\s\S]*total internal reflection[\s\S]*Trapped inside: true/));
+test('ohm needs two', () => has('ohm({voltage: 5})', /Function Failure/));
 test('bad ropes', () => has('lift(building("B",{mass:1kg}), 1m, {ropes: 0})', /Logic Error/));

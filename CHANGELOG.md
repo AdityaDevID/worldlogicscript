@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.0
+- New: `ohm()`, `series()`, `parallel()`, `wave()`, `echo()` and `refract()`, with examples.
+
 ## 0.7.0
 - New: lists with `[ ]`, math functions, statistics, `random()` and `pi`, with examples.
 

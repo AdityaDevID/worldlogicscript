@@ -94,6 +94,15 @@ An object on a support cannot be used with `tip()`, `ramp()` or `wheel()`.
 ## Material reactions
 `react(material, agent)` describes what happens to `steel`, `concrete` or `wood` in `"water"`, `"fire"` or `"acid"`. It returns `reacts` and `effect`. It is a short description only and does not change a support's strength.
 
+## Circuits
+`ohm({ voltage: 12, resistance: 24 })` takes any two of `voltage` (V), `current` (A) and `resistance` (ohm). It returns all three and `power` (W).
+`series([10, 20])` and `parallel([10, 10])` return the total resistance. Wires are ideal.
+
+## Sound and light
+`wave({ frequency: 440, speed: 343 })` returns `wavelength` (m) and `period` (s). `speed` defaults to sound in air.
+`echo(2)` returns the distance to a wall from the echo time in seconds.
+`refract(30, { from: 1, to: 1.33 })` uses Snell's law with refractive indexes. It returns `angle` and `reflected`. With total internal reflection, `angle` is the reflection angle.
+
 ## Physics model
 g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).
 

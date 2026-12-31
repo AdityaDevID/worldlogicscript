@@ -1,0 +1,6 @@
+wave({ frequency: 440 })
+echo(2)
+
+refract(30, { from: 1, to: 1.33 })
+let glass = refract(60, { from: 1.5, to: 1 })
+say("Trapped inside:", glass.reflected)

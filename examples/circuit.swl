@@ -1,0 +1,8 @@
+let lamp = ohm({ voltage: 12, resistance: 24 })
+
+series([10, 20, 30])
+parallel([10, 10])
+
+if (lamp.power > 5) {
+  say("Bright lamp")
+}
