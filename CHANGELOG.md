@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.0
+- New: `cross()`, `divide()`, `foodchain()`, `ecosystem()`, `circle()`, `sphere()` and `distance()`, with examples.
+
 ## 0.10.0
 - New: events (`on`, `emit`), simulated time (`after`, `every`, `advance`, `now`) and state machines (`machine`, `go`, `can`), with examples.
 

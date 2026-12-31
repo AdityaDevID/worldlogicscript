@@ -4,7 +4,7 @@
 
 **Write a world. Run it. See if it stands.**
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.10.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
+![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.11.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
 
 </div>
 
@@ -27,6 +27,7 @@ place(tower, leg)   // → COLLAPSED, with a tip to fix it
 - Circuits, waves, sound and light
 - Planets, orbits, time dilation, dew point and population growth
 - Events, simulated time and state machines
+- Genetics, cells, food chains, ecosystems and geometry
 - Helpful errors with line numbers
 - Browser playground and command line, no dependencies
 
@@ -60,6 +61,7 @@ The full language guide is in **[DOCUMENTATION.md](DOCUMENTATION.md)**.
 - [x] Circuits, waves and light
 - [x] Space, weather and population basics
 - [x] Events, time and state machines
+- [x] Biology and geometry basics
 
 ## 🤝 Contributing
 See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).

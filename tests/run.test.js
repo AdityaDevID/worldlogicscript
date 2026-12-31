@@ -49,4 +49,8 @@ test('traffic light', () => has(ex('traffic'), /30 s: green\n60 s: yellow\n90 s:
 test('wrong transition', () => has('let m=machine("a",{a:["b"],b:[]})\ngo(m,"b")\ngo(m,"a")', /Logic Error \(line 3\)/));
 test('clock resets each run', () => { has('advance(5)\nsay(now())', /^5$/); has('say(now())', /^0$/); });
 test('emit loop stops', () => has('function f(){emit("x")}\non("x",f)\nemit("x")', /Function Failure/));
+test('biology', () => has(ex('biology'), /dominant 75%[\s\S]*1024[\s\S]*10000 > 1000 > 100 > 10[\s\S]*After 30 years: prey \d+, predators \d+/));
+test('geometry', () => has(ex('geometry'), /area 12\.57 m²[\s\S]*volume 4\.19 m³[\s\S]*Distance: 5$/));
+test('balanced ecosystem stays', () => has('ecosystem({prey:10,predators:5,years:50})', /prey 10, predators 5/));
+test('bad gene', () => has('cross("Ab","aa")', /Function Failure/));
 test('bad ropes', () => has('lift(building("B",{mass:1kg}), 1m, {ropes: 0})', /Logic Error/));

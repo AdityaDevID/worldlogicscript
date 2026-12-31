@@ -13,6 +13,7 @@ Bug reports are welcome: include your `.swl` code, what you expected and what ha
 | `src/lexer.js`, `src/parser.js`, `src/runtime.js` | the language |
 | `src/lib/math.js` | math, lists, statistics and chance |
 | `src/lib/events.js` | events, time and state machines |
+| `src/lib/geometry.js` | shapes and distance |
 | `src/world/*.js` | built-in world functions, grouped by topic |
 | `src/interpreter.js` | loads the modules and provides `runSWL()` |
 

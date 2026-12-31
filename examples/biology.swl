@@ -1,0 +1,8 @@
+let baby = cross("Aa", "Aa")
+say("Dominant chance:", baby.dominant)
+
+divide(1, 10)
+foodchain(10000, 4)
+
+ecosystem({ prey: 40, predators: 9, years: 10 })
+let later = ecosystem({ prey: 40, predators: 9, years: 30 })

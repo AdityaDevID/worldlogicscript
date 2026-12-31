@@ -127,6 +127,14 @@ An object on a support cannot be used with `tip()`, `ramp()` or `wheel()`.
 `dewpoint(30, 70)` takes °C and humidity in percent (Magnus formula).
 `population({ start, rate, years, capacity })` returns the size after some years. With `capacity` the growth is logistic, without it exponential. `rate` 0.5 means a continuous rate of 0.5 per year.
 
+## Biology
+`cross("Aa", "Aa")` is a one-gene Punnett square: `kids`, `dominant` and `recessive` (percent).
+`divide(cells, times)` doubles cells. `foodchain(10000, 4)` returns the energy at each level (10% rule).
+`ecosystem({ prey, predators, years })` is a predator-prey model with fixed rates. It returns `prey` and `predators`. It is a teaching model, not a forecast.
+
+## Geometry
+`circle(2m)` returns `area` and `around`. `sphere(1m)` returns `volume` and `surface`. `distance([0, 0], [3, 4])` works with any number of dimensions.
+
 ## Physics model
 g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).
 

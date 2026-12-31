@@ -1,0 +1,6 @@
+circle(2m)
+sphere(1m)
+
+let a = [0, 0]
+let b = [3, 4]
+say("Distance:", distance(a, b))

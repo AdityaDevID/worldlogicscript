@@ -1,6 +1,6 @@
 // WorldLogicScript interpreter: loads the modules and runs a program (MIT)
 if (typeof require === 'function') {
-  for (const file of ['core', 'lexer', 'parser', 'runtime', 'lib/math', 'lib/events', 'world/structures', 'world/mechanics', 'world/machines', 'world/matter', 'world/electric', 'world/waves', 'world/space', 'world/nature']) require(`./${file}.js`);
+  for (const file of ['core', 'lexer', 'parser', 'runtime', 'lib/math', 'lib/events', 'lib/geometry', 'world/structures', 'world/mechanics', 'world/machines', 'world/matter', 'world/electric', 'world/waves', 'world/space', 'world/nature', 'world/life']) require(`./${file}.js`);
 }
 (S => {
 const { Err, check, fmt, lex, parse, run, child, BUILTIN } = S;
