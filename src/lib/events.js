@@ -1,6 +1,6 @@
 // WorldLogicScript: events, simulated time and state machines (MIT)
 (S => {
-const { fail, two, plain, BUILTIN } = S;
+const { fail, two, plain, fmt, isDict, BUILTIN } = S;
 const func=f=>typeof f=='function'?f:fail('Function Failure','expected a function name, without ()');
 const machineOf=m=>m?.kind=='states'?m:fail('Function Failure','expected a state machine from machine()');
 function timer(seconds,fn,repeat){
@@ -12,12 +12,12 @@ function timer(seconds,fn,repeat){
 const allowed=(m,next)=>m.rules[m.props.state].includes(next);
 Object.assign(BUILTIN, {
   on:(name,fn)=>{
-    const list=S.events.get(String(name))??[];
+    const list=S.events.get(fmt(name))??[];
     if(list.length>=100)fail('Logic Error','too many listeners');
-    S.events.set(String(name),[...list,func(fn)]);
+    S.events.set(fmt(name),[...list,func(fn)]);
   },
   emit:(name,...value)=>{
-    const list=S.events.get(String(name))??[];
+    const list=S.events.get(fmt(name))??[];
     for(const fn of list)fn(...value);
     return list.length;
   },
@@ -42,11 +42,13 @@ Object.assign(BUILTIN, {
     S.clock=end;S.advancing=false;
   },
   machine:(start,rules)=>{
-    if(!rules||Object.getPrototypeOf(rules)!==Object.prototype)fail('Function Failure','use machine("start", { start: ["next"] })');
+    if(!isDict(rules))fail('Function Failure','use machine("start", { start: ["next"] })');
     for(const[from,to]of Object.entries(rules))
       if(!Array.isArray(to)||to.some(x=>!Object.hasOwn(rules,x)))fail('Logic Error',`state "${from}" needs a list of states that are all defined`);
     if(!Object.hasOwn(rules,start))fail('Logic Error',`there is no state "${start}"`);
-    return{kind:'states',rules,props:{state:start}};
+    // keep a private copy so later edits cannot break the machine
+    const copy=Object.fromEntries(Object.entries(rules).map(([from,to])=>[from,[...to]]));
+    return{kind:'states',rules:copy,props:{state:start}};
   },
   can:(m,next)=>allowed(machineOf(m),next),
   go:(m,next)=>{

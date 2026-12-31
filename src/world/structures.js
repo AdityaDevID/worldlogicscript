@@ -1,6 +1,6 @@
 // WorldLogicScript: buildings and supports (MIT)
 (S => {
-const { fail, Q, positive, BUILTIN } = S;
+const { fail, Q, positive, fmt, BUILTIN } = S;
 const MAT={steel:{s:250e6,E:200e9},concrete:{s:30e6,E:30e9},wood:{s:40e6,E:11e9}};
 function check(s){
   const m=MAT[s.material],w=s.props.width.n,h=s.props.height.n,W=s.load*9.81;
@@ -9,9 +9,9 @@ function check(s){
   return{stress,strength:m.s,buckle:W>crit,broken:stress>m.s||W>crit,min};
 }
 Object.assign(BUILTIN, {
-  building:(name,o={})=>({kind:'building',name:String(name),props:{mass:Q(positive(o.mass,'kg','mass'),'kg')}}),
+  building:(name,o={})=>({kind:'building',name:fmt(name),props:{mass:Q(positive(o.mass,'kg','mass'),'kg')}}),
   support:(o={})=>{
-    if(!MAT[o.material])fail('Function Failure','support() needs material: steel, concrete or wood');
+    if(!Object.hasOwn(MAT,o.material))fail('Function Failure','support() needs material: steel, concrete or wood');
     return{kind:'support',material:o.material,items:[],get load(){return this.items.reduce((a,b)=>a+b.props.mass.n,0)},props:{width:Q(positive(o.width,'m','width'),'m'),height:Q(positive(o.height??Q(3,'m'),'m','height'),'m')}};
   },
   place:(b,s)=>{

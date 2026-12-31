@@ -1,35 +1,60 @@
 // WorldLogicScript: runs the tree (MIT)
 (S => {
-const { fail, Q, num, fmt, positive } = S;
+const { fail, Q, num, fmt, positive, isDict, truthy } = S;
 function find(env,n){for(;env;env=env.p)if(n in env.v)return env.v;fail('Name Error',`"${n}" has not been created`)}
 const child=p=>({v:Object.create(null),p});
+const isNum=v=>typeof v=='number'||!!v?.u;
+// value equality for numbers, text, lists and objects; engine things are equal only to themselves
+function equal(a,b){
+  let left=20000;
+  const go=(a,b,depth)=>{
+    if(--left<0||depth>20)fail('Logic Error','this value is too large to compare, or contains itself');
+    if(isNum(a)&&isNum(b)){
+      const[x,u]=num(a),[y,w]=num(b);
+      return (u==w||(x===0&&!u)||(y===0&&!w))&&(x===y||Math.abs(x-y)<=1e-9*Math.max(1,Math.abs(x),Math.abs(y)));
+    }
+    if(Array.isArray(a)&&Array.isArray(b))return a.length==b.length&&a.every((x,i)=>go(x,b[i],depth+1));
+    if(isDict(a)&&isDict(b)){const k=Object.keys(a);return k.length==Object.keys(b).length&&k.every(n=>Object.hasOwn(b,n)&&go(a[n],b[n],depth+1))}
+    return a===b;
+  };
+  return go(a,b,0);
+}
 function math(op,a,b){
-  if(op=='=='||op=='!=')return (fmt(a)==fmt(b))==(op=='==');
-  if(op=='+'&&(typeof a=='string'||typeof b=='string'))return fmt(a)+fmt(b);
+  if(op=='=='||op=='!=')return equal(a,b)==(op=='==');
+  if(op=='+'&&(typeof a=='string'||typeof b=='string')){
+    const text=fmt(a)+fmt(b);
+    if(text.length>100000)fail('Logic Error','the text is too long');
+    return text;
+  }
   const[x,u]=num(a),[y,w]=num(b);let unit=u||w;
-  if('+-<><=>='.includes(op)&&u!=w&&!('<><=>='.includes(op)&&(x===0||y===0)))fail('Unit Error',`cannot use ${u||'plain number'} with ${w||'plain number'}`);
+  // a plain 0 works with any unit
+  if(['+','-','<','>','<=','>='].includes(op)&&u!=w&&!((x===0&&!u)||(y===0&&!w)||('<><=>='.includes(op)&&(x===0||y===0))))fail('Unit Error',`cannot use ${u||'plain number'} with ${w||'plain number'}`);
   if(op=='*'&&u&&w)fail('Unit Error','unit × unit is not supported yet');
+  if(op=='%'&&w&&u!=w)fail('Unit Error','these units cannot be divided');
   if(op=='/'&&w){if(u!=w)fail('Unit Error','these units cannot be divided');unit=''}
   if((op=='/'||op=='%')&&y==0)fail('Logic Error','cannot divide by zero');
   const e=1e-9;
+  const finite=r=>Number.isFinite(r)?Q(r,unit):fail('Logic Error','the number is too large');
   switch(op){
-    case'+':return Q(x+y,unit);case'-':return Q(x-y,unit);case'*':return Q(x*y,unit);
-    case'/':return Q(x/y,unit);case'%':return Q(x%y,unit);
+    case'+':return finite(x+y);case'-':return finite(x-y);case'*':return finite(x*y);
+    case'/':return finite(x/y);case'%':return finite(x%y);
     case'<':return x<y-e;case'>':return x>y+e;case'<=':return x<=y+e;case'>=':return x>=y-e;
   }
 }
 function get(o,k){
-  if(o&&o.kind){
+  if(isDict(o)){if(Object.hasOwn(o,k))return o[k]}
+  else if(o&&o.kind){
     if(o.kind=='support'){if(k=='broken')return S.check(o).broken;if(k=='stress')return +(S.check(o).stress/1e6).toFixed(1);if(k=='material')return o.material}
-    if(k=='name')return o.name;
-    if(k in o.props)return o.props[k];
+    if(k=='name'&&o.name!==undefined)return o.name;
+    if(o.props&&Object.hasOwn(o.props,k))return o.props[k];
   }
   fail('Name Error',`there is no property "${k}"`);
 }
 function setProp(o,k,v){
+  if(isDict(o)){o[k]=v;return}
   get(o,k);
   if(o.kind!='building'&&o.kind!='support')fail('Function Failure','results cannot be changed');
-  if(!(k in o.props))fail('Function Failure',`"${k}" cannot be changed`);
+  if(!Object.hasOwn(o.props,k))fail('Function Failure',`"${k}" cannot be changed`);
   o.props[k]=Q(positive(v,o.props[k].u,k),o.props[k].u);
 }
 function spot(list,i){
@@ -45,11 +70,11 @@ function run(n,env){
     case'lit':return a;
     case'var':S.line=b;return find(env,a)[a];
     case'obj':return Object.fromEntries(a.map(([k,v])=>[k,run(v,env)]));
-    case'not':return !run(a,env);
+    case'not':return !truthy(run(a,env));
     case'neg':{const v=run(a,env);S.line=b;const[x,u]=num(v);return Q(-x,u)}
     case'bin':{
       const x=run(b,env);
-      if(a=='&&')return x&&run(c,env);if(a=='||')return x||run(c,env);
+      if(a=='&&')return truthy(x)?run(c,env):x;if(a=='||')return truthy(x)?x:run(c,env);
       const y=run(c,env);S.line=d;return math(a,x,y);
     }
     case'get':{const o=run(a,env);S.line=c;return get(o,b)}
@@ -73,12 +98,12 @@ function run(n,env){
     case'call':{
       const f=run(a,env),args=b.map(x=>run(x,env));S.line=c;
       if(typeof f!='function')fail('Function Failure','this is not a function');
-      return f(...args);
+      const r=f(...args);return r===undefined?'':r;
     }
     case'let':env.v[a]=run(b,env);return;
     case'block':{const e=child(env);for(const s of a)run(s,e);return}
-    case'if':return run(a,env)?run(b,env):run(c,env);
-    case'for':{const e=child(env);run(a,e);while(run(b,e)){run(d,e);run(c,e)}return}
+    case'if':return truthy(run(a,env))?run(b,env):run(c,env);
+    case'for':{const e=child(env);run(a,e);while(truthy(run(b,e))){run(d,e);run(c,e)}return}
     case'fn':env.v[a]=(...args)=>{
       if(args.length!=b.length)fail('Function Failure',`${a}() needs ${b.length} value(s)`);
       if(++S.depth>100)fail('Function Failure',`${a}() calls itself too many times`);

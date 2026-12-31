@@ -23,7 +23,8 @@ function runSWL(src){
     }
   }catch(e){
     if(e&&'ret'in e)S.out.push(`Syntax Error (line ${S.line}): return only works inside a function`);
-    else S.out.push(e instanceof Err?`${e.type} (line ${e.line}): ${e.msg}`:'Function Failure: '+e.message);
+    else if(e instanceof Err)S.out.push(`${e.type} (line ${e.line}): ${e.msg}`);
+    else S.out.push(`Function Failure (line ${S.line}): ${e instanceof RangeError?'the code or value is nested too deeply':e.message}`);
   }
   return { text: S.out.join('\n') || 'Done. Nothing to show.', placed: S.placed };
 }

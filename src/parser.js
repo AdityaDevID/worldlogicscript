@@ -1,12 +1,15 @@
 // WorldLogicScript: tokens to tree (MIT)
 (S => {
 const { fail } = S;
+const KEYWORDS=['let','if','else','while','for','function','return','true','false'];
 function parse(T){
   let i=0;
   const at=v=>T[i].k!='str'&&T[i].v===v;
   const eat=v=>at(v)&&!!++i;
   const need=v=>{line=T[i].l;if(!eat(v))fail('Syntax Error',`expected "${v}" but found "${T[i].v}"`)};
   const id=()=>{line=T[i].l;if(T[i].k!='id')fail('Syntax Error','expected a name');return T[i++].v};
+  const name=()=>{const n=id();if(KEYWORDS.includes(n))fail('Syntax Error',`"${n}" is a reserved word`);return n};
+  const key=k=>{if(k=='kind'||k=='__proto__')fail('Syntax Error',`"${k}" is a reserved property name`);return k};
   const list=(end,fn)=>{const a=[];while(!eat(end)){a.push(fn());if(!eat(',')){need(end);break}}return a};
   const block=()=>{need('{');const a=[];while(!eat('}')){if(T[i].k=='end')need('}');a.push(stmt())}return['block',a]};
   const PREC=[['||'],['&&'],['==','!='],['<','>','<=','>='],['+','-'],['*','/','%']];
@@ -20,15 +23,16 @@ function parse(T){
   function post(){
     const t=T[i++];let e;S.line=t.l;
     if(t.k=='num'||t.k=='str')e=['lit',t.v];
-    else if(t.k=='id')e=t.v=='true'||t.v=='false'?['lit',t.v=='true']:['var',t.v,t.l];
+    else if(t.v=='true'||t.v=='false')e=['lit',t.v=='true'];
+    else if(t.k=='id'){if(KEYWORDS.includes(t.v))fail('Syntax Error',`unexpected "${t.v}"`);e=['var',t.v,t.l]}
     else if(t.v=='('){e=expr();need(')')}
     else if(t.v=='[')e=['list',list(']',expr)];
-    else if(t.v=='{')e=['obj',list('}',()=>{const k=id();need(':');return[k,expr()]})];
+    else if(t.v=='{')e=['obj',list('}',()=>{const k=key(id());need(':');return[k,expr()]})];
     else fail('Syntax Error',`unexpected "${t.v}"`);
     for(;;){
       const l=T[i].l;
       if(eat('.'))e=['get',e,id(),l];
-      else if(eat('('))e=['call',e,list(')',expr),l];
+      else if(at('(')&&l==T[i-1].l){i++;e=['call',e,list(')',expr),l]}
       else if(at('[')&&l==T[i-1].l){i++;const x=expr();need(']');e=['index',e,x,l]}
       else return e;
     }
@@ -38,18 +42,19 @@ function parse(T){
     if(t.k=='op'&&['=','+=','-=','*=','/='].includes(t.v)){
       i++;S.line=t.l;
       if(a[0]!='var'&&a[0]!='get'&&a[0]!='index')fail('Syntax Error','cannot assign to this');
+      if(a[0]=='get')key(a[2]);
       return['set',t.v,a,expr(),t.l];
     }
     return a;
   }
   function stmt(){
     const l=T[i].l;S.line=l;let s;
-    if(eat('let')){const n=id();need('=');s=['let',n,expr()]}
+    if(eat('let')){const n=name();need('=');s=['let',n,expr()]}
     else if(eat('if')){need('(');const c=expr();need(')');const a=block();s=['if',c,a,eat('else')?(at('if')?stmt():block()):null]}
     else if(eat('while')){need('(');const c=expr();need(')');s=['for',null,c,null,block()]}
     else if(eat('for')){need('(');const a=stmt(),c=expr();need(';');const d=expr();need(')');s=['for',a,c,d,block()]}
-    else if(eat('function')){const n=id();need('(');const p=list(')',id);s=['fn',n,p,block()]}
-    else if(eat('return'))s=['return',at('}')?['lit','']:expr()];
+    else if(eat('function')){const n=name();need('(');const p=list(')',name);s=['fn',n,p,block()]}
+    else if(eat('return'))s=['return',at(';')||at('}')||T[i].k=='end'||T[i].l!=l?['lit','']:expr()];
     else s=expr();
     eat(';');return s;
   }

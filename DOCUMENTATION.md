@@ -9,9 +9,18 @@ say("x is", x)
 ```
 Semicolons are optional.
 
+## Objects
+```js
+let car = { speed: 10 }
+car.speed += 5
+car.color = "red"
+say(car)
+```
+`kind` and `__proto__` are reserved property names. `==` compares numbers, text, lists and objects by value; buildings and other engine things are equal only to themselves.
+
 ## Units
 `m cm mm` (length) and `kg g t` (mass), written right after the number: `5m`, `2t`.
-Adding different kinds (`5m + 2kg`) is a Unit Error. Multiplying two units is not supported yet.
+Adding different kinds (`5m + 2kg`) is a Unit Error. Multiplying two units is not supported yet. A plain `0` works with any unit, and `0m` counts as false.
 
 ## Logic
 ```js

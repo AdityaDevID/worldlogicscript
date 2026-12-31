@@ -29,6 +29,8 @@ Object.assign(BUILTIN, {
     let x=plain(o.prey,'prey'),y=plain(o.predators,'predators');
     const years=count(o.years,'years',1000);
     if(x<0||y<0||x>1e6||y>1e6)fail('Logic Error','prey and predators must be from 0 to 1000000');
+    // long runs count toward the program limit, so a loop cannot freeze the page
+    if((S.steps+=years*10)>100000)fail('Logic Error','too many years to simulate');
     // predator-prey model, Runge-Kutta with 100 steps a year
     const f=(x,y)=>[0.1*x-0.02*x*y,0.01*x*y-0.1*y],h=0.01;
     for(let i=0;i<years*100;i++){

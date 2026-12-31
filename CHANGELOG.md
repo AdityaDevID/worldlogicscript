@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.1
+- Fixed: `return` with no value, object properties (`obj.a`) and `%` with mixed units.
+- Fixed: `==` now compares real values (`"5" == 5` is false, no more 3-decimal rounding).
+- Fixed: a zero with a unit is false; a plain 0 works with `+` and `-` on units.
+- Fixed: crashes and freezes from huge or self-containing values, long text and `ecosystem()` loops.
+- Fixed: hidden JavaScript values (`b.constructor`, material `"constructor"`, unit `constructor`) are no longer reachable.
+- Fixed: `say()` of functions, objects and empty results; keywords as names; `(` on a new line is not a call.
+- Fixed: friendly message for a missing file; the playground can reopen the same file.
+
 ## 0.11.0
 - New: `cross()`, `divide()`, `foodchain()`, `ecosystem()`, `circle()`, `sphere()` and `distance()`, with examples.
 

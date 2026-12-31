@@ -7,10 +7,10 @@ function lex(src){
   const T=[];let m,l=1;
   while(m=re.exec(src)){
     S.line=l;
-    if(m[7])fail('Syntax Error','unexpected character '+m[7]);
+    if(m[7])fail('Syntax Error',m[7]=='"'?'this text is missing its closing quote':'unexpected character '+m[7]);
     if(m[1]){l+=m[1].split('\n').length-1;continue}
     if(m[2]){
-      const u=m[3];if(u&&!UNIT[u])fail('Unit Error','unknown unit "'+u+'"');
+      const u=m[3];if(u&&!Object.hasOwn(UNIT,u))fail('Unit Error','unknown unit "'+u+'"');
       T.push({k:'num',v:u?Q(m[2]*UNIT[u][1],UNIT[u][0]):+m[2],l});
     }else if(m[4])T.push({k:'str',v:m[4].slice(1,-1),l});
     else T.push({k:m[5]?'id':'op',v:m[5]||m[6],l});

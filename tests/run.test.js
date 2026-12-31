@@ -54,3 +54,27 @@ test('geometry', () => has(ex('geometry'), /area 12\.57 m²[\s\S]*volume 4\.19 m
 test('balanced ecosystem stays', () => has('ecosystem({prey:10,predators:5,years:50})', /prey 10, predators 5/));
 test('bad gene', () => has('cross("Ab","aa")', /Function Failure/));
 test('bad ropes', () => has('lift(building("B",{mass:1kg}), 1m, {ropes: 0})', /Logic Error/));
+test('bare return', () => { has('function f(){ return; }\nf()\nsay("ok")', /^ok$/); has('function f(){\n return\n say(1)\n}\nf()\nsay(2)', /^2$/); });
+test('real equality', () => has('say(1.0001 == 1.0004, "5" == 5, 0.1+0.2 == 0.3, {a:1} == {b:2}, [1,[2]] == [1,[2]], 5m == 5kg)', /^false false true false true false$/));
+test('object properties', () => has('let o={a:1}\no.a+=2\no.b=4\nsay(o.a, o)', /^3 \{a: 3, b: 4\}$/));
+test('reserved property', () => { has('let s={kind:"support"}', /reserved/); has('let o={}\no.kind="x"', /reserved/); });
+test('no hidden js values', () => {
+  has('say(building("B",{mass:1kg}).constructor)', /Name Error/);
+  has('support({width:1m,material:"constructor"})', /Function Failure/);
+  has('say(5constructor)', /Unit Error/);
+});
+test('zero and units', () => has('if(0m){say("bad")}\nsay(5m - 0, 0 - 5m, 5m > 0)', /^5 m -5 m true$/));
+test('modulo units', () => has('say(5m % 2kg)', /Unit Error/));
+test('huge values stop safely', () => {
+  has('let a=[1]\npush(a,a)\nsay(a)', /Logic Error/);
+  has('let a=[1]\nfor(let i=0;i<40;i+=1){a=[a,a]}\nsay(a)', /Logic Error/);
+  has('let a=[1]\npush(a,a)\nsay(a==[1,a])', /Logic Error/);
+  has('let s="aaaaaaaaaa"\nfor(let i=0;i<40;i+=1){s+=s}', /Logic Error \(line 2\): the text is too long/);
+  has('say(pow(10,300)*pow(10,300))', /Logic Error/);
+  has('for(let i=0;i<5000;i+=1){ecosystem({prey:10,predators:5,years:1000})}', /too many years/);
+});
+test('clean output', () => has('say(say)\nlet c=ohm({voltage:1,current:1})\nsay(on("a",say))', /^function\n.*\n$/));
+test('keyword as name', () => { has('let if=1', /reserved word/); has('else', /Syntax Error/); });
+test('new line is not a call', () => has('let x=1\nx\n(2)\nsay(x)', /^1$/));
+test('machine keeps its rules', () => has('let r={a:["b"],b:[]}\nlet m=machine("a",r)\nr.a=5\ngo(m,"b")\nsay(m.state)', /^b$/));
+test('missing quote', () => has('say("a)', /closing quote/));
