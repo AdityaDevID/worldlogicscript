@@ -119,13 +119,13 @@ const BUILTIN={
   building:(name,o={})=>({kind:'building',name:String(name),props:{mass:Q(positive(o.mass,'kg','mass'),'kg')}}),
   support:(o={})=>{
     if(!MAT[o.material])fail('Function Failure','support() needs material: steel, concrete or wood');
-    return{kind:'support',material:o.material,load:0,items:[],props:{width:Q(positive(o.width,'m','width'),'m'),height:Q(positive(o.height??Q(3,'m'),'m','height'),'m')}};
+    return{kind:'support',material:o.material,items:[],get load(){return this.items.reduce((a,b)=>a+b.props.mass.n,0)},props:{width:Q(positive(o.width,'m','width'),'m'),height:Q(positive(o.height??Q(3,'m'),'m','height'),'m')}};
   },
   place:(b,s)=>{
     if(b?.kind!='building'||s?.kind!='support')fail('Function Failure','use place(building, support)');
     if(s.load&&check(s).broken)fail('Function Failure','place(): this support is already broken. Create a new support first');
     if(placed.some(p=>p.items.includes(b)))fail('Logic Error',`"${b.name}" is already placed`);
-    s.items.push(b);s.load+=b.props.mass.n;if(!placed.includes(s))placed.push(s);
+    s.items.push(b);if(!placed.includes(s))placed.push(s);
   }
 };
 function run(n,env){
@@ -178,6 +178,10 @@ function runSWL(src){
     run(parse(lex(src)),env);
     for(const s of placed){
       const r=check(s),mp=x=>+(x/1e6).toFixed(1)+' MPa';
+      if(placed.length>1){
+        out.push(`${placed.indexOf(s)?'':'\n'}${placed.indexOf(s)+1}. ${s.items.map(b=>b.name).join(' + ')}: ${r.broken?'COLLAPSED':'STANDING'} (${fmt(s.props.width)} ${s.material}, ${+(r.stress/1e6).toFixed(1)}/${r.strength/1e6} MPa)`);
+        continue;
+      }
       out.push(`\n${s.items.map(b=>b.name).join(' + ')}: ${r.broken?'COLLAPSED':'STANDING'}\nLoad ${+(s.load/1000).toFixed(1)} t, stress ${mp(r.stress)}, limit ${mp(r.strength)} (${s.material})`);
       if(r.buckle)out.push('The support buckles: it is too thin for its height.');
       if(r.broken)out.push(`Tip: make the support at least ${(Math.ceil(r.min*100)/100).toFixed(2)} m wide.`);

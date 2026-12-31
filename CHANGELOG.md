@@ -1,4 +1,10 @@
 # Changelog
 
+## 0.1.1
+- Fixed: changing a building mass after place() now updates the load.
+- Editor wraps long lines.
+- Results for several supports are one line each.
+- Collapsed buildings are drawn above the ground.
+
 ## 0.1.0
 - First release: core language, structure checks, playground and command line.

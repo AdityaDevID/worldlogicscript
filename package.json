@@ -1,8 +1,20 @@
 {
   "name": "worldlogicscript",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A beginner-friendly language for world and physics logic",
   "license": "MIT",
-  "bin": { "swl": "bin/swl.js" },
-  "scripts": { "test": "node --test tests/*.test.js" }
+  "bin": {
+    "swl": "bin/swl.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adityadevid/worldlogicscript.git"
+  },
+  "homepage": "https://github.com/adityadevid/worldlogicscript#readme",
+  "bugs": {
+    "url": "https://github.com/adityadevid/worldlogicscript/issues"
+  }
 }

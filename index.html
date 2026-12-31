@@ -12,7 +12,7 @@ main{max-width:640px;margin:auto;display:grid;gap:12px}
 h1{margin:0;font-size:24px}
 textarea,pre,select,button,label,svg{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px}
 textarea,pre{font:14px/1.5 ui-monospace,monospace;padding:12px;margin:0;width:100%;box-sizing:border-box}
-textarea{height:300px;white-space:pre;tab-size:2}
+textarea{height:300px;white-space:pre-wrap;tab-size:2}
 pre{white-space:pre-wrap;min-height:80px}
 nav{display:flex;flex-wrap:wrap;gap:8px}
 select,button,label{padding:10px 14px}
@@ -64,7 +64,7 @@ function draw(){
   const s=placed_.at(-1);
   if(!s){view.innerHTML='';return}
   const bad=check(s).broken,w=Math.max(4,Math.min(120,s.props.width.n*60)),col=bad?'var(--go)':'var(--ok)';
-  view.innerHTML=`<path d="M20 170H280" stroke="var(--ink)" stroke-width="3"/><rect x="${150-w/2}" y="${bad?150:120}" width="${w}" height="${bad?20:50}" fill="${col}"/><rect x="90" y="${bad?90:40}" width="120" height="80" fill="var(--line)" stroke="${col}" stroke-width="3" ${bad?'transform="rotate(18 150 130)"':''}/>`;
+  view.innerHTML=`<path d="M20 170H280" stroke="var(--ink)" stroke-width="3"/><rect x="${150-w/2}" y="${bad?150:120}" width="${w}" height="${bad?20:50}" fill="${col}"/><rect x="90" y="${bad?70:40}" width="120" height="80" fill="var(--line)" stroke="${col}" stroke-width="3" ${bad?'transform="rotate(18 150 110)"':''}/>`;
 }
 function go(){
   const r=runSWL(code.value);placed_=r.placed;
