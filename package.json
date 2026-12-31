@@ -1,0 +1,8 @@
+{
+  "name": "worldlogicscript",
+  "version": "0.1.0",
+  "description": "A beginner-friendly language for world and physics logic",
+  "license": "MIT",
+  "bin": { "swl": "bin/swl.js" },
+  "scripts": { "test": "node --test tests/*.test.js" }
+}

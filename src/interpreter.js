@@ -1,0 +1,191 @@
+// WorldLogicScript interpreter (MIT)
+const MAT={steel:{s:250e6,E:200e9},concrete:{s:30e6,E:30e9},wood:{s:40e6,E:11e9}};
+const UNIT={m:['m',1],cm:['m',.01],mm:['m',.001],kg:['kg',1],g:['kg',.001],t:['kg',1000]};
+class Err{constructor(type,msg,line){Object.assign(this,{type,msg,line})}}
+let line=1,out=[],placed=[],steps=0,depth=0;
+const fail=(t,m)=>{throw new Err(t,m,line)};
+const Q=(n,u='')=>u?{n,u}:n;
+const num=v=>typeof v=='number'?[v,'']:v&&v.u?[v.n,v.u]:fail('Unit Error','expected a number');
+const fmt=v=>v&&v.u?+v.n.toFixed(3)+' '+v.u:typeof v=='number'?String(+v.toFixed(3)):v&&v.kind?v.kind+(v.name?' "'+v.name+'"':''):String(v);
+
+function lex(src){
+  const re=/(\s+|\/\/.*)|(\d+(?:\.\d+)?)([a-z]*)|("[^"\n]*")|([A-Za-z_]\w*)|(==|!=|<=|>=|&&|\|\||[-+*\/]=|[-+*\/%<>=!(){},.:;])|(.)/g;
+  const T=[];let m,l=1;
+  while(m=re.exec(src)){
+    line=l;
+    if(m[7])fail('Syntax Error','unexpected character '+m[7]);
+    if(m[1]){l+=m[1].split('\n').length-1;continue}
+    if(m[2]){
+      const u=m[3];if(u&&!UNIT[u])fail('Unit Error','unknown unit "'+u+'"');
+      T.push({k:'num',v:u?Q(m[2]*UNIT[u][1],UNIT[u][0]):+m[2],l});
+    }else if(m[4])T.push({k:'str',v:m[4].slice(1,-1),l});
+    else T.push({k:m[5]?'id':'op',v:m[5]||m[6],l});
+  }
+  T.push({k:'end',v:'end of file',l});return T;
+}
+
+function parse(T){
+  let i=0;
+  const at=v=>T[i].k!='str'&&T[i].v===v;
+  const eat=v=>at(v)&&!!++i;
+  const need=v=>{line=T[i].l;if(!eat(v))fail('Syntax Error',`expected "${v}" but found "${T[i].v}"`)};
+  const id=()=>{line=T[i].l;if(T[i].k!='id')fail('Syntax Error','expected a name');return T[i++].v};
+  const list=(end,fn)=>{const a=[];while(!eat(end)){a.push(fn());if(!eat(',')){need(end);break}}return a};
+  const block=()=>{need('{');const a=[];while(!eat('}')){if(T[i].k=='end')need('}');a.push(stmt())}return['block',a]};
+  const PREC=[['||'],['&&'],['==','!='],['<','>','<=','>='],['+','-'],['*','/','%']];
+  function bin(p){
+    if(p==PREC.length)return unary();
+    let a=bin(p+1);
+    while(PREC[p].some(at)){const t=T[i++];a=['bin',t.v,a,bin(p+1),t.l]}
+    return a;
+  }
+  function unary(){const l=T[i].l;if(eat('!'))return['not',unary(),l];if(eat('-'))return['neg',unary(),l];return post()}
+  function post(){
+    const t=T[i++];let e;line=t.l;
+    if(t.k=='num'||t.k=='str')e=['lit',t.v];
+    else if(t.k=='id')e=t.v=='true'||t.v=='false'?['lit',t.v=='true']:['var',t.v,t.l];
+    else if(t.v=='('){e=expr();need(')')}
+    else if(t.v=='{')e=['obj',list('}',()=>{const k=id();need(':');return[k,expr()]})];
+    else fail('Syntax Error',`unexpected "${t.v}"`);
+    for(;;){
+      const l=T[i].l;
+      if(eat('.'))e=['get',e,id(),l];
+      else if(eat('('))e=['call',e,list(')',expr),l];
+      else return e;
+    }
+  }
+  function expr(){
+    const a=bin(0),t=T[i];
+    if(t.k=='op'&&['=','+=','-=','*=','/='].includes(t.v)){
+      i++;line=t.l;
+      if(a[0]!='var'&&a[0]!='get')fail('Syntax Error','cannot assign to this');
+      return['set',t.v,a,expr(),t.l];
+    }
+    return a;
+  }
+  function stmt(){
+    const l=T[i].l;line=l;let s;
+    if(eat('let')){const n=id();need('=');s=['let',n,expr()]}
+    else if(eat('if')){need('(');const c=expr();need(')');const a=block();s=['if',c,a,eat('else')?(at('if')?stmt():block()):null]}
+    else if(eat('while')){need('(');const c=expr();need(')');s=['for',null,c,null,block()]}
+    else if(eat('for')){need('(');const a=stmt(),c=expr();need(';');const d=expr();need(')');s=['for',a,c,d,block()]}
+    else if(eat('function')){const n=id();need('(');const p=list(')',id);s=['fn',n,p,block()]}
+    else if(eat('return'))s=['return',at('}')?['lit','']:expr()];
+    else s=expr();
+    eat(';');return s;
+  }
+  const a=[];while(T[i].k!='end')a.push(stmt());return['block',a];
+}
+
+function find(env,n){for(;env;env=env.p)if(n in env.v)return env.v;fail('Name Error',`"${n}" has not been created`)}
+const child=p=>({v:Object.create(null),p});
+function math(op,a,b){
+  if(op=='=='||op=='!=')return (fmt(a)==fmt(b))==(op=='==');
+  if(op=='+'&&(typeof a=='string'||typeof b=='string'))return fmt(a)+fmt(b);
+  const[x,u]=num(a),[y,w]=num(b);let unit=u||w;
+  if('+-<><=>='.includes(op)&&u!=w&&!('<><=>='.includes(op)&&(x===0||y===0)))fail('Unit Error',`cannot use ${u||'plain number'} with ${w||'plain number'}`);
+  if(op=='*'&&u&&w)fail('Unit Error','unit × unit is not supported yet');
+  if(op=='/'&&w){if(u!=w)fail('Unit Error','these units cannot be divided');unit=''}
+  if((op=='/'||op=='%')&&y==0)fail('Logic Error','cannot divide by zero');
+  const e=1e-9;
+  switch(op){
+    case'+':return Q(x+y,unit);case'-':return Q(x-y,unit);case'*':return Q(x*y,unit);
+    case'/':return Q(x/y,unit);case'%':return Q(x%y,unit);
+    case'<':return x<y-e;case'>':return x>y+e;case'<=':return x<=y+e;case'>=':return x>=y-e;
+  }
+}
+function positive(v,u,name){const[n,w]=num(v);if(w!=u)fail('Unit Error',`${name} needs ${u}`);if(!(n>1e-9))fail('Logic Error',name+' must be more than zero');return n}
+function check(s){
+  const m=MAT[s.material],w=s.props.width.n,h=s.props.height.n,W=s.load*9.81;
+  const stress=W/(w*w),crit=Math.PI**2*m.E*(w**4/12)/(2*h)**2;
+  const min=Math.max(Math.sqrt(W/m.s),(12*W*4*h*h/(Math.PI**2*m.E))**.25);
+  return{stress,strength:m.s,buckle:W>crit,broken:stress>m.s||W>crit,min};
+}
+function get(o,k){
+  if(o&&o.kind){
+    if(o.kind=='support'){if(k=='broken')return check(o).broken;if(k=='stress')return +(check(o).stress/1e6).toFixed(1);if(k=='material')return o.material}
+    if(k=='name')return o.name;
+    if(k in o.props)return o.props[k];
+  }
+  fail('Name Error',`there is no property "${k}"`);
+}
+function setProp(o,k,v){
+  get(o,k);
+  if(!(k in o.props))fail('Function Failure',`"${k}" cannot be changed`);
+  o.props[k]=Q(positive(v,o.props[k].u,k),o.props[k].u);
+}
+const BUILTIN={
+  say:(...a)=>{if(out.length>200)fail('Logic Error','too many say() lines');out.push(a.map(fmt).join(' '))},
+  building:(name,o={})=>({kind:'building',name:String(name),props:{mass:Q(positive(o.mass,'kg','mass'),'kg')}}),
+  support:(o={})=>{
+    if(!MAT[o.material])fail('Function Failure','support() needs material: steel, concrete or wood');
+    return{kind:'support',material:o.material,load:0,items:[],props:{width:Q(positive(o.width,'m','width'),'m'),height:Q(positive(o.height??Q(3,'m'),'m','height'),'m')}};
+  },
+  place:(b,s)=>{
+    if(b?.kind!='building'||s?.kind!='support')fail('Function Failure','use place(building, support)');
+    if(s.load&&check(s).broken)fail('Function Failure','place(): this support is already broken. Create a new support first');
+    if(placed.some(p=>p.items.includes(b)))fail('Logic Error',`"${b.name}" is already placed`);
+    s.items.push(b);s.load+=b.props.mass.n;if(!placed.includes(s))placed.push(s);
+  }
+};
+function run(n,env){
+  if(!n)return;
+  if(++steps>100000)fail('Logic Error','the program never stops. Check your loop');
+  const[k,a,b,c,d]=n;
+  switch(k){
+    case'lit':return a;
+    case'var':line=b;return find(env,a)[a];
+    case'obj':return Object.fromEntries(a.map(([k,v])=>[k,run(v,env)]));
+    case'not':return !run(a,env);
+    case'neg':{const v=run(a,env);line=b;const[x,u]=num(v);return Q(-x,u)}
+    case'bin':{
+      const x=run(b,env);
+      if(a=='&&')return x&&run(c,env);if(a=='||')return x||run(c,env);
+      const y=run(c,env);line=d;return math(a,x,y);
+    }
+    case'get':{const o=run(a,env);line=c;return get(o,b)}
+    case'set':{
+      const o=b[0]=='get'?run(b[1],env):null;
+      let v=run(c,env);line=d;
+      if(a!='=')v=math(a[0],o?get(o,b[2]):run(b,env),v);
+      line=d;
+      if(o)setProp(o,b[2],v);else find(env,b[1])[b[1]]=v;
+      return v;
+    }
+    case'call':{
+      const f=run(a,env),args=b.map(x=>run(x,env));line=c;
+      if(typeof f!='function')fail('Function Failure','this is not a function');
+      return f(...args);
+    }
+    case'let':env.v[a]=run(b,env);return;
+    case'block':{const e=child(env);for(const s of a)run(s,e);return}
+    case'if':return run(a,env)?run(b,env):run(c,env);
+    case'for':{const e=child(env);run(a,e);while(run(b,e)){run(d,e);run(c,e)}return}
+    case'fn':env.v[a]=(...args)=>{
+      if(args.length!=b.length)fail('Function Failure',`${a}() needs ${b.length} value(s)`);
+      if(++depth>100)fail('Function Failure',`${a}() calls itself too many times`);
+      const e=child(env);b.forEach((p,i)=>e.v[p]=args[i]);
+      try{run(c,e);return ''}catch(x){if(x&&'ret'in x)return x.ret;throw x}finally{depth--}
+    };return;
+    case'return':throw{ret:run(a,env)};
+  }
+}
+function runSWL(src){
+  line=1;out=[];placed=[];steps=depth=0;
+  const env=child(null);
+  Object.assign(env.v,BUILTIN,{steel:'steel',concrete:'concrete',wood:'wood'});
+  try{
+    run(parse(lex(src)),env);
+    for(const s of placed){
+      const r=check(s),mp=x=>+(x/1e6).toFixed(1)+' MPa';
+      out.push(`\n${s.items.map(b=>b.name).join(' + ')}: ${r.broken?'COLLAPSED':'STANDING'}\nLoad ${+(s.load/1000).toFixed(1)} t, stress ${mp(r.stress)}, limit ${mp(r.strength)} (${s.material})`);
+      if(r.buckle)out.push('The support buckles: it is too thin for its height.');
+      if(r.broken)out.push(`Tip: make the support at least ${(Math.ceil(r.min*100)/100).toFixed(2)} m wide.`);
+    }
+  }catch(e){
+    if(e&&'ret'in e)out.push(`Syntax Error (line ${line}): return only works inside a function`);
+    else out.push(e instanceof Err?`${e.type} (line ${e.line}): ${e.msg}`:'Function Failure: '+e.message);
+  }
+  return { text: out.join('\n') || 'Done. Nothing to show.', placed };
+}
+if (typeof module !== 'undefined') module.exports = { runSWL };

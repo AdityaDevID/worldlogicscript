@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WorldLogicScript</title>
+<meta name="claude:search" content="WorldLogicScript playground: write .swl code, run it, and see whether a building on a support stands or collapses. A small beginner physics programming language with an editor, log output and drawing.">
+<style>
+:root{--bg:#e9eff5;--ink:#142c47;--card:#fff;--line:#c5d3e0;--go:#d94f0b;--ok:#14764a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f2033;--ink:#dce9f6;--card:#172c44;--line:#31506f;--go:#ff8a4c;--ok:#5fd39b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f2033;--ink:#dce9f6;--card:#172c44;--line:#31506f;--go:#ff8a4c;--ok:#5fd39b;color-scheme:dark}
+body{margin:0;padding:16px;background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 24px;color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:640px;margin:auto;display:grid;gap:12px}
+h1{margin:0;font-size:24px}
+textarea,pre,select,button,label,svg{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px}
+textarea,pre{font:14px/1.5 ui-monospace,monospace;padding:12px;margin:0;width:100%;box-sizing:border-box}
+textarea{height:300px;white-space:pre;tab-size:2}
+pre{white-space:pre-wrap;min-height:80px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+select,button,label{padding:10px 14px}
+button{background:var(--go);color:var(--bg);border:0;font-weight:700;flex:1}
+input{display:none}
+svg{width:100%;height:190px}
+</style>
+<main>
+<h1>WorldLogicScript</h1>
+<nav><select id="ex" aria-label="Examples"><option value="0">Tower</option><option value="1">Find the limit</option><option value="2">Functions</option></select><label>Open .swl<input type="file" id="file" accept=".swl,.txt"></label></nav>
+<textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Code"></textarea>
+<nav><button id="run">Run</button></nav>
+<pre id="out" aria-live="polite">Press Run to see the result.</pre>
+<svg id="view" viewBox="0 0 300 190" role="img" aria-label="Simulation drawing"></svg>
+</main>
+<script src="src/interpreter.js"></script>
+<script>
+let placed_=[];
+
+const EX=[`say("hello world")
+
+let tower = building("Tower A", { mass: 5000t })
+let leg = support({ width: 0.2m, height: 3m, material: steel })
+
+place(tower, leg)`,
+`let tower = building("Tower A", { mass: 5000t })
+let leg = support({ width: 1m, material: steel })
+place(tower, leg)
+
+while (!leg.broken) {
+  leg.width -= 0.1m
+}
+say("Collapses at width:", leg.width)`,
+`function test(w) {
+  let box = building("Box", { mass: 200t })
+  let post = support({ width: w, material: wood })
+  place(box, post)
+  if (post.broken) {
+    return "collapses"
+  } else {
+    return "stands"
+  }
+}
+
+for (let w = 0.1m; w <= 0.4m; w += 0.1m) {
+  say(w, test(w))
+}`];
+function draw(){
+  const s=placed_.at(-1);
+  if(!s){view.innerHTML='';return}
+  const bad=check(s).broken,w=Math.max(4,Math.min(120,s.props.width.n*60)),col=bad?'var(--go)':'var(--ok)';
+  view.innerHTML=`<path d="M20 170H280" stroke="var(--ink)" stroke-width="3"/><rect x="${150-w/2}" y="${bad?150:120}" width="${w}" height="${bad?20:50}" fill="${col}"/><rect x="90" y="${bad?90:40}" width="120" height="80" fill="var(--line)" stroke="${col}" stroke-width="3" ${bad?'transform="rotate(18 150 130)"':''}/>`;
+}
+function go(){
+  const r=runSWL(code.value);placed_=r.placed;
+  document.getElementById('out').textContent=r.text;
+  draw();
+}
+const code=document.getElementById('code'),view=document.getElementById('view');
+const save=()=>{try{localStorage.setItem('swl',code.value)}catch(e){}};
+try{code.value=localStorage.getItem('swl')||EX[0]}catch(e){code.value=EX[0]}
+code.oninput=save;
+document.getElementById('run').onclick=go;
+document.getElementById('ex').onchange=e=>{code.value=EX[e.target.value];save();go()};
+document.getElementById('file').onchange=async e=>{const f=e.target.files[0];if(f){code.value=await f.text();save()}};
+</script>

@@ -1,0 +1,56 @@
+# WorldLogicScript Documentation
+
+## Basics
+```js
+// comment
+let x = 10
+x += 5
+say("x is", x)
+```
+Semicolons are optional.
+
+## Units
+`m cm mm` (length) and `kg g t` (mass), written right after the number: `5m`, `2t`.
+Adding different kinds (`5m + 2kg`) is a Unit Error. Multiplying two units is not supported yet.
+
+## Logic
+```js
+if (x > 10) { say("big") } else if (x == 10) { say("ten") } else { say("small") }
+while (x > 0) { x -= 1 }
+for (let i = 0; i < 3; i += 1) { say(i) }
+function double(n) { return n * 2 }
+```
+Braces `{ }` are always required. Operators: `+ - * / % == != < > <= >= && || !`
+
+## World
+| Function | Description |
+|---|---|
+| `say(a, b, ...)` | Print to the log |
+| `building(name, { mass })` | Create a building |
+| `support({ width, material, height })` | Square support. Materials: `steel`, `concrete`, `wood`. Height defaults to 3m |
+| `place(building, support)` | Put a building on a support |
+
+Readable properties: `building.name`, `building.mass`, `support.width`, `support.height`, `support.material`, `support.stress` (MPa), `support.broken`.
+You can change `mass`, `width` and `height`.
+
+## Physics model
+g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).
+
+| Material | Strength (MPa) | Stiffness (GPa) |
+|---|---|---|
+| steel | 250 | 200 |
+| concrete | 30 | 30 |
+| wood | 40 | 11 |
+
+Values are simplified. The support is centered and its own weight is ignored.
+
+## Errors
+| Error | Meaning |
+|---|---|
+| Syntax Error | The code is written incorrectly |
+| Name Error | Something has not been created |
+| Unit Error | Units do not match |
+| Function Failure | A function cannot do its job |
+| Logic Error | Impossible value, or a program that never stops |
+
+A collapse is not an error. It is a simulation result.

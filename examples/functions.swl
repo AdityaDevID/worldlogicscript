@@ -1,0 +1,14 @@
+function test(w) {
+  let box = building("Box", { mass: 200t })
+  let post = support({ width: w, material: wood })
+  place(box, post)
+  if (post.broken) {
+    return "collapses"
+  } else {
+    return "stands"
+  }
+}
+
+for (let w = 0.1m; w <= 0.4m; w += 0.1m) {
+  say(w, test(w))
+}

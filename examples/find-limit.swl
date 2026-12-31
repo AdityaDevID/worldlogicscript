@@ -1,0 +1,8 @@
+let tower = building("Tower A", { mass: 5000t })
+let leg = support({ width: 1m, material: steel })
+place(tower, leg)
+
+while (!leg.broken) {
+  leg.width -= 0.1m
+}
+say("Collapses at width:", leg.width)

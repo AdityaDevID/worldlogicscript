@@ -1,0 +1,6 @@
+say("hello world")
+
+let tower = building("Tower A", { mass: 5000t })
+let leg = support({ width: 0.2m, height: 3m, material: steel })
+
+place(tower, leg)

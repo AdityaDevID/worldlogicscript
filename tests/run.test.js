@@ -1,0 +1,14 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const { runSWL } = require('../src/interpreter.js');
+const has = (code, re) => assert.match(runSWL(code).text, re);
+const fs = require('fs');
+const ex = n => fs.readFileSync(`${__dirname}/../examples/${n}.swl`, 'utf8');
+test('say', () => has('say("hi", 1+2)', /hi 3/));
+test('tower collapses', () => has(ex('tower'), /COLLAPSED[\s\S]*0\.45 m/));
+test('find limit', () => has(ex('find-limit'), /Collapses at width: 0\.4 m/));
+test('functions', () => has(ex('functions'), /0\.1 m collapses[\s\S]*0\.3 m stands[\s\S]*0\.4 m stands/));
+test('else if', () => has('let x=2\nif(x==1){say("a")}else if(x==2){say("b")}else{say("c")}', /^b$/));
+test('unit error', () => has('say(5m + 2kg)', /Unit Error/));
+test('name error', () => has('say(nope)', /Name Error/));
+test('endless loop', () => has('while (true) {}', /Logic Error/));

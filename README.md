@@ -1,1 +1,51 @@
-# worldlogicscript
+<div align="center">
+
+# 🌍 WorldLogicScript
+
+**Write a world. Run it. See if it stands.**
+
+![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.1.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
+
+</div>
+
+WorldLogicScript (`.swl`, *Script World Logic*) is a small, beginner-friendly programming language where physics is built in.
+
+```js
+let tower = building("Tower A", { mass: 5000t })
+let leg = support({ width: 0.2m, material: steel })
+place(tower, leg)   // → COLLAPSED, with a tip to fix it
+```
+
+## ✨ Features
+- Familiar logic: `let`, `if / else`, `while`, `for`, `function`
+- Real units: `m`, `cm`, `mm`, `kg`, `g`, `t`
+- Stress and buckling checks for steel, concrete and wood
+- Helpful errors with line numbers
+- Browser playground and command line, no dependencies
+
+## 🚀 Quick start
+**Browser:** unzip everything, then open `index.html` (or host the folder with GitHub Pages).
+
+**Command line** (Node.js 20+, also works in Termux):
+```bash
+node bin/swl.js examples/tower.swl
+npm test
+```
+
+## 📚 Documentation
+The full language guide is in **[DOCUMENTATION.md](DOCUMENTATION.md)**.
+
+## 🗺️ Roadmap
+- [x] Structures: load, stress, buckling
+- [ ] Tipping and center of mass
+- [ ] Motion and energy
+- [ ] Simple machines and pulleys
+- [ ] States of matter, fluids, material reactions
+
+## 🤝 Contributing
+See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+> ⚠️ Simplified physics for learning. Do not use it to design real structures.
+
+## 📄 License
+[MIT](LICENSE) © 2026 AdityaDevID
