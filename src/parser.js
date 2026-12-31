@@ -1,0 +1,58 @@
+// WorldLogicScript: tokens to tree (MIT)
+(S => {
+const { fail } = S;
+function parse(T){
+  let i=0;
+  const at=v=>T[i].k!='str'&&T[i].v===v;
+  const eat=v=>at(v)&&!!++i;
+  const need=v=>{line=T[i].l;if(!eat(v))fail('Syntax Error',`expected "${v}" but found "${T[i].v}"`)};
+  const id=()=>{line=T[i].l;if(T[i].k!='id')fail('Syntax Error','expected a name');return T[i++].v};
+  const list=(end,fn)=>{const a=[];while(!eat(end)){a.push(fn());if(!eat(',')){need(end);break}}return a};
+  const block=()=>{need('{');const a=[];while(!eat('}')){if(T[i].k=='end')need('}');a.push(stmt())}return['block',a]};
+  const PREC=[['||'],['&&'],['==','!='],['<','>','<=','>='],['+','-'],['*','/','%']];
+  function bin(p){
+    if(p==PREC.length)return unary();
+    let a=bin(p+1);
+    while(PREC[p].some(at)){const t=T[i++];a=['bin',t.v,a,bin(p+1),t.l]}
+    return a;
+  }
+  function unary(){const l=T[i].l;if(eat('!'))return['not',unary(),l];if(eat('-'))return['neg',unary(),l];return post()}
+  function post(){
+    const t=T[i++];let e;S.line=t.l;
+    if(t.k=='num'||t.k=='str')e=['lit',t.v];
+    else if(t.k=='id')e=t.v=='true'||t.v=='false'?['lit',t.v=='true']:['var',t.v,t.l];
+    else if(t.v=='('){e=expr();need(')')}
+    else if(t.v=='{')e=['obj',list('}',()=>{const k=id();need(':');return[k,expr()]})];
+    else fail('Syntax Error',`unexpected "${t.v}"`);
+    for(;;){
+      const l=T[i].l;
+      if(eat('.'))e=['get',e,id(),l];
+      else if(eat('('))e=['call',e,list(')',expr),l];
+      else return e;
+    }
+  }
+  function expr(){
+    const a=bin(0),t=T[i];
+    if(t.k=='op'&&['=','+=','-=','*=','/='].includes(t.v)){
+      i++;S.line=t.l;
+      if(a[0]!='var'&&a[0]!='get')fail('Syntax Error','cannot assign to this');
+      return['set',t.v,a,expr(),t.l];
+    }
+    return a;
+  }
+  function stmt(){
+    const l=T[i].l;S.line=l;let s;
+    if(eat('let')){const n=id();need('=');s=['let',n,expr()]}
+    else if(eat('if')){need('(');const c=expr();need(')');const a=block();s=['if',c,a,eat('else')?(at('if')?stmt():block()):null]}
+    else if(eat('while')){need('(');const c=expr();need(')');s=['for',null,c,null,block()]}
+    else if(eat('for')){need('(');const a=stmt(),c=expr();need(';');const d=expr();need(')');s=['for',a,c,d,block()]}
+    else if(eat('function')){const n=id();need('(');const p=list(')',id);s=['fn',n,p,block()]}
+    else if(eat('return'))s=['return',at('}')?['lit','']:expr()];
+    else s=expr();
+    eat(';');return s;
+  }
+  const a=[];while(T[i].k!='end')a.push(stmt());return['block',a];
+}
+
+S.parse=parse;
+})(globalThis.SWL ||= {});

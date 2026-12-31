@@ -5,3 +5,13 @@
 4. Open a pull request explaining what changed and why.
 
 Bug reports are welcome: include your `.swl` code, what you expected and what happened.
+
+## Code layout
+| File | Contents |
+|---|---|
+| `src/core.js` | shared state and helpers |
+| `src/lexer.js`, `src/parser.js`, `src/runtime.js` | the language |
+| `src/world/*.js` | built-in world functions, grouped by topic |
+| `src/interpreter.js` | loads the modules and provides `runSWL()` |
+
+A new module must be added to the list in `src/interpreter.js` and to the script tags in `index.html`.

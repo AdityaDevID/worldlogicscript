@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.1
+- Changed: the interpreter is split into modules. No change in behaviour.
+
 ## 0.6.0
 - New: `state()`, `heat()`, `buoyancy()`, `flow()` and `react()`, with examples.
 
