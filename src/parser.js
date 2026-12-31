@@ -22,12 +22,14 @@ function parse(T){
     if(t.k=='num'||t.k=='str')e=['lit',t.v];
     else if(t.k=='id')e=t.v=='true'||t.v=='false'?['lit',t.v=='true']:['var',t.v,t.l];
     else if(t.v=='('){e=expr();need(')')}
+    else if(t.v=='[')e=['list',list(']',expr)];
     else if(t.v=='{')e=['obj',list('}',()=>{const k=id();need(':');return[k,expr()]})];
     else fail('Syntax Error',`unexpected "${t.v}"`);
     for(;;){
       const l=T[i].l;
       if(eat('.'))e=['get',e,id(),l];
       else if(eat('('))e=['call',e,list(')',expr),l];
+      else if(at('[')&&l==T[i-1].l){i++;const x=expr();need(']');e=['index',e,x,l]}
       else return e;
     }
   }
@@ -35,7 +37,7 @@ function parse(T){
     const a=bin(0),t=T[i];
     if(t.k=='op'&&['=','+=','-=','*=','/='].includes(t.v)){
       i++;S.line=t.l;
-      if(a[0]!='var'&&a[0]!='get')fail('Syntax Error','cannot assign to this');
+      if(a[0]!='var'&&a[0]!='get'&&a[0]!='index')fail('Syntax Error','cannot assign to this');
       return['set',t.v,a,expr(),t.l];
     }
     return a;

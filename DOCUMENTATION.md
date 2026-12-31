@@ -22,6 +22,24 @@ function double(n) { return n * 2 }
 ```
 Braces `{ }` are always required. Operators: `+ - * / % == != < > <= >= && || !`
 
+## Lists
+```js
+let a = [10, 20, 30]
+a[0] += 5        // the first item is 0
+push(a, 40)      // add to the end
+say(a, len(a), pop(a))
+```
+
+## Math, statistics and chance
+| Function | Description |
+|---|---|
+| `abs round floor ceil` | Keep the unit |
+| `sqrt(x)`, `pow(a, b)` | Plain numbers only |
+| `sin cos tan` | Angle in degrees |
+| `min max sum average median` | A list or several values with the same unit |
+| `random(min, max)` | Random whole number, both ends included |
+| `pi` | 3.14159... |
+
 ## World
 | Function | Description |
 |---|---|

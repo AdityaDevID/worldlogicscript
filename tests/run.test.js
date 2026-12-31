@@ -32,4 +32,10 @@ test('fluids', () => has(ex('fluids'), /75% under the surface, buoyant force 588
 test('reactions', () => has(ex('reactions'), /rusts[\s\S]*no major change[\s\S]*burns[\s\S]*Keep wood/));
 test('heat across boiling', () => has('heat(building("B",{mass:1kg}), {substance:"water",from:20,to:150})', /Logic Error/));
 test('unknown substance', () => has('state("toString", 1)', /Function Failure/));
+test('lists and statistics', () => has(ex('lists'), /Total: 1200000 kg[\s\S]*Average: 300000 kg Median: 275000 kg[\s\S]*Biggest: 500000 kg/));
+test('math and chance', () => has(ex('math'), /Diagonal: 5\nsin 30: 0\.5 pi: 3\.142[\s\S]*total: 100/));
+test('change list item', () => has('let a=[1,[2,3]]\na[1][0]+=5\nsay(a, len(a))', /^\[1, \[7, 3\]\] 2$/));
+test('new line is not indexing', () => has('let a=1\n[2]\nsay(a)', /^1$/));
+test('index out of range', () => has('say([1][1])', /Logic Error/));
+test('mixed units in sum', () => has('say(sum(1m, 1kg))', /Unit Error/));
 test('bad ropes', () => has('lift(building("B",{mass:1kg}), 1m, {ropes: 0})', /Logic Error/));

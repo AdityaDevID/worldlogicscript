@@ -32,6 +32,11 @@ function setProp(o,k,v){
   if(!(k in o.props))fail('Function Failure',`"${k}" cannot be changed`);
   o.props[k]=Q(positive(v,o.props[k].u,k),o.props[k].u);
 }
+function spot(list,i){
+  if(!Array.isArray(list))fail('Function Failure','only a list can use [ ]');
+  if(!Number.isInteger(i)||i<0||i>=list.length)fail('Logic Error',`there is no item ${fmt(i)} in a list of ${list.length}`);
+  return i;
+}
 function run(n,env){
   if(!n)return;
   if(++S.steps>100000)fail('Logic Error','the program never stops. Check your loop');
@@ -48,7 +53,16 @@ function run(n,env){
       const y=run(c,env);S.line=d;return math(a,x,y);
     }
     case'get':{const o=run(a,env);S.line=c;return get(o,b)}
+    case'list':return a.map(x=>run(x,env));
+    case'index':{const list=run(a,env),i=run(b,env);S.line=c;return list[spot(list,i)]}
     case'set':{
+      if(b[0]=='index'){
+        const list=run(b[1],env),i=run(b[2],env);S.line=d;
+        const at=spot(list,i),old=list[at];
+        let v=run(c,env);S.line=d;
+        if(a!='=')v=math(a[0],old,v);
+        return list[at]=v;
+      }
       const o=b[0]=='get'?run(b[1],env):null;
       let v=run(c,env);S.line=d;
       if(a!='=')v=math(a[0],o?get(o,b[2]):run(b,env),v);

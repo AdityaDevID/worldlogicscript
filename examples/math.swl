@@ -1,0 +1,9 @@
+say("Diagonal:", sqrt(pow(3, 2) + pow(4, 2)))
+say("sin 30:", sin(30), "pi:", pi)
+
+// roll a die 100 times
+let count = [0, 0, 0, 0, 0, 0]
+for (let i = 0; i < 100; i += 1) {
+  count[random(1, 6) - 1] += 1
+}
+say("Rolls:", count, "total:", sum(count))

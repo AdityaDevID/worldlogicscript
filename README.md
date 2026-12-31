@@ -4,7 +4,7 @@
 
 **Write a world. Run it. See if it stands.**
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.6.1-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
+![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.7.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
 
 </div>
 
@@ -23,6 +23,7 @@ place(tower, leg)   // → COLLAPSED, with a tip to fix it
 - Free fall, pulleys, levers, friction, momentum, collisions and density
 - Tipping, ramps, wheel and axle, water pressure
 - States of matter, heat, buoyancy, pipe flow and material reactions
+- Lists, math, statistics and random numbers
 - Helpful errors with line numbers
 - Browser playground and command line, no dependencies
 
@@ -52,6 +53,7 @@ The full language guide is in **[DOCUMENTATION.md](DOCUMENTATION.md)**.
 - [x] Friction, momentum, collision and density
 - [x] Inclined plane and wheel
 - [x] States of matter, fluids, material reactions
+- [x] Lists, math and statistics
 
 ## 🤝 Contributing
 See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).

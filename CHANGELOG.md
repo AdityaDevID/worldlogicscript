@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.0
+- New: lists with `[ ]`, math functions, statistics, `random()` and `pi`, with examples.
+
 ## 0.6.1
 - Changed: the interpreter is split into modules. No change in behaviour.
 

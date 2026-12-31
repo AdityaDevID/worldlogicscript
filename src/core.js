@@ -4,7 +4,7 @@ class Err{constructor(type,msg,line){Object.assign(this,{type,msg,line})}}
 const fail=(t,m)=>{throw new Err(t,m,S.line)};
 const Q=(n,u='')=>u?{n,u}:n;
 const num=v=>typeof v=='number'?[v,'']:v&&v.u?[v.n,v.u]:fail('Unit Error','expected a number');
-const fmt=v=>v&&v.u?+v.n.toFixed(3)+' '+v.u:typeof v=='number'?String(+v.toFixed(3)):v&&v.kind?v.kind+(v.name?' "'+v.name+'"':''):String(v);
+const fmt=v=>Array.isArray(v)?'['+v.map(fmt).join(', ')+']':v&&v.u?+v.n.toFixed(3)+' '+v.u:typeof v=='number'?String(+v.toFixed(3)):v&&v.kind?v.kind+(v.name?' "'+v.name+'"':''):String(v);
 
 function positive(v,u,name){const[n,w]=num(v);if(w!=u)fail('Unit Error',`${name} needs ${u}`);if(!(n>1e-9))fail('Logic Error',name+' must be more than zero');return n}
 const free=(b,use)=>{

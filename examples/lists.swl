@@ -1,0 +1,13 @@
+let loads = [200t, 350t, 500t]
+push(loads, 150t)
+
+say("Loads:", loads)
+say("Total:", sum(loads))
+say("Average:", average(loads), "Median:", median(loads))
+say("Biggest:", max(loads))
+
+for (let i = 0; i < len(loads); i += 1) {
+  let tower = building("Block", { mass: loads[i] })
+  let post = support({ width: 0.2m, material: concrete })
+  place(tower, post)
+}
