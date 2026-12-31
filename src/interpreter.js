@@ -1,11 +1,12 @@
 // WorldLogicScript interpreter: loads the modules and runs a program (MIT)
 if (typeof require === 'function') {
-  for (const file of ['core', 'lexer', 'parser', 'runtime', 'lib/math', 'world/structures', 'world/mechanics', 'world/machines', 'world/matter', 'world/electric', 'world/waves', 'world/space', 'world/nature']) require(`./${file}.js`);
+  for (const file of ['core', 'lexer', 'parser', 'runtime', 'lib/math', 'lib/events', 'world/structures', 'world/mechanics', 'world/machines', 'world/matter', 'world/electric', 'world/waves', 'world/space', 'world/nature']) require(`./${file}.js`);
 }
 (S => {
 const { Err, check, fmt, lex, parse, run, child, BUILTIN } = S;
 function runSWL(src){
   S.line=1;S.out=[];S.placed=[];S.steps=S.depth=0;
+  S.events=new Map();S.timers=[];S.clock=0;S.advancing=false;
   const env=child(null);
   Object.assign(env.v,BUILTIN,{steel:'steel',concrete:'concrete',wood:'wood'});
   try{

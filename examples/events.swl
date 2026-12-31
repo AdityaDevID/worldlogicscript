@@ -1,0 +1,16 @@
+function alarm(who) {
+  say("Alarm:", who)
+}
+on("fire", alarm)
+emit("fire", "kitchen")
+
+let water = 0
+function rain() {
+  water += 10
+  say("t =", now(), "water:", water)
+  if (water == 30) {
+    emit("fire", "flood")
+  }
+}
+every(5, rain)
+advance(20)

@@ -22,26 +22,27 @@ svg{width:100%;height:190px}
 </style>
 <main>
 <h1>WorldLogicScript</h1>
-<nav><select id="ex" aria-label="Examples"><option value="0">Tower</option><option value="1">Find the limit</option><option value="2">Functions</option><option value="3">Free fall</option><option value="4">Pulley and lever</option><option value="5">Friction</option><option value="6">Collision</option><option value="7">Density</option><option value="8">Tipping</option><option value="9">Ramp and wheel</option><option value="10">Water pressure</option><option value="11">States and heat</option><option value="12">Fluids</option><option value="13">Reactions</option><option value="14">Lists and statistics</option><option value="15">Math and chance</option><option value="16">Circuits</option><option value="17">Sound and light</option><option value="18">Space</option><option value="19">Weather and population</option></select><label>Open .swl<input type="file" id="file" accept=".swl,.txt"></label></nav>
+<nav><select id="ex" aria-label="Examples"><option value="0">Tower</option><option value="1">Find the limit</option><option value="2">Functions</option><option value="3">Free fall</option><option value="4">Pulley and lever</option><option value="5">Friction</option><option value="6">Collision</option><option value="7">Density</option><option value="8">Tipping</option><option value="9">Ramp and wheel</option><option value="10">Water pressure</option><option value="11">States and heat</option><option value="12">Fluids</option><option value="13">Reactions</option><option value="14">Lists and statistics</option><option value="15">Math and chance</option><option value="16">Circuits</option><option value="17">Sound and light</option><option value="18">Space</option><option value="19">Weather and population</option><option value="20">Events and time</option><option value="21">Traffic light</option></select><label>Open .swl<input type="file" id="file" accept=".swl,.txt"></label></nav>
 <textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Code"></textarea>
 <nav><button id="run">Run</button></nav>
 <pre id="out" aria-live="polite">Press Run to see the result.</pre>
 <svg id="view" viewBox="0 0 300 190" role="img" aria-label="Simulation drawing"></svg>
 </main>
-<script src="src/core.js?v=0.9.0"></script>
-<script src="src/lexer.js?v=0.9.0"></script>
-<script src="src/parser.js?v=0.9.0"></script>
-<script src="src/runtime.js?v=0.9.0"></script>
-<script src="src/lib/math.js?v=0.9.0"></script>
-<script src="src/world/structures.js?v=0.9.0"></script>
-<script src="src/world/mechanics.js?v=0.9.0"></script>
-<script src="src/world/machines.js?v=0.9.0"></script>
-<script src="src/world/matter.js?v=0.9.0"></script>
-<script src="src/world/electric.js?v=0.9.0"></script>
-<script src="src/world/waves.js?v=0.9.0"></script>
-<script src="src/world/space.js?v=0.9.0"></script>
-<script src="src/world/nature.js?v=0.9.0"></script>
-<script src="src/interpreter.js?v=0.9.0"></script>
+<script src="src/core.js?v=0.10.0"></script>
+<script src="src/lexer.js?v=0.10.0"></script>
+<script src="src/parser.js?v=0.10.0"></script>
+<script src="src/runtime.js?v=0.10.0"></script>
+<script src="src/lib/math.js?v=0.10.0"></script>
+<script src="src/lib/events.js?v=0.10.0"></script>
+<script src="src/world/structures.js?v=0.10.0"></script>
+<script src="src/world/mechanics.js?v=0.10.0"></script>
+<script src="src/world/machines.js?v=0.10.0"></script>
+<script src="src/world/matter.js?v=0.10.0"></script>
+<script src="src/world/electric.js?v=0.10.0"></script>
+<script src="src/world/waves.js?v=0.10.0"></script>
+<script src="src/world/space.js?v=0.10.0"></script>
+<script src="src/world/nature.js?v=0.10.0"></script>
+<script src="src/interpreter.js?v=0.10.0"></script>
 <script>
 let placed_=[];
 
@@ -199,7 +200,42 @@ let fish = population({ start: 100, rate: 0.5, years: 10, capacity: 1000 })
 
 if (fish > 900) {
   say("The pond is almost full")
-}`];
+}`,
+`function alarm(who) {
+  say("Alarm:", who)
+}
+on("fire", alarm)
+emit("fire", "kitchen")
+
+let water = 0
+function rain() {
+  water += 10
+  say("t =", now(), "water:", water)
+  if (water == 30) {
+    emit("fire", "flood")
+  }
+}
+every(5, rain)
+advance(20)`,
+`let light = machine("red", {
+  red: ["green"],
+  green: ["yellow"],
+  yellow: ["red"]
+})
+
+function next() {
+  if (light.state == "red") {
+    go(light, "green")
+  } else if (light.state == "green") {
+    go(light, "yellow")
+  } else {
+    go(light, "red")
+  }
+  say(now(), "s:", light.state)
+}
+
+every(30, next)
+advance(120)`];
 function draw(){
   const s=placed_.at(-1);
   if(!s){view.innerHTML='';return}

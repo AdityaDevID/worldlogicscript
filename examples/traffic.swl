@@ -1,0 +1,19 @@
+let light = machine("red", {
+  red: ["green"],
+  green: ["yellow"],
+  yellow: ["red"]
+})
+
+function next() {
+  if (light.state == "red") {
+    go(light, "green")
+  } else if (light.state == "green") {
+    go(light, "yellow")
+  } else {
+    go(light, "red")
+  }
+  say(now(), "s:", light.state)
+}
+
+every(30, next)
+advance(120)

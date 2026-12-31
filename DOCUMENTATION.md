@@ -40,6 +40,20 @@ say(a, len(a), pop(a))
 | `random(min, max)` | Random whole number, both ends included |
 | `pi` | 3.14159... |
 
+## Events and time
+| Function | Description |
+|---|---|
+| `on(name, fn)` | Run `fn` when the event happens |
+| `emit(name, value)` | Fire an event; returns the number of listeners |
+| `after(seconds, fn)`, `every(seconds, fn)` | Set a timer |
+| `advance(seconds)` | Move simulated time forward and run the timers |
+| `now()` | Simulated time in seconds |
+
+Time is simulated: nothing waits for real seconds.
+
+## State machines
+`machine("red", { red: ["green"], green: ["red"] })` lists where each state may go. Read `m.state`, move with `go(m, "green")`, and check with `can(m, "green")`.
+
 ## World
 | Function | Description |
 |---|---|
