@@ -1,0 +1,7 @@
+state("water", -5)
+state("water", 25)
+state("water", 120)
+state("iron", 1600)
+
+let pot = building("Pot", { mass: 2kg })
+heat(pot, { substance: "water", from: 25, to: 100 })

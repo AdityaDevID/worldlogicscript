@@ -1,0 +1,7 @@
+react(steel, "water")
+react(concrete, "water")
+
+let fire = react(wood, "fire")
+if (fire.reacts) {
+  say("Keep wood away from fire")
+}

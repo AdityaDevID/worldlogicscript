@@ -65,6 +65,17 @@ An object on a support cannot be used with `slide()` or `collide()`.
 
 An object on a support cannot be used with `tip()`, `ramp()` or `wheel()`.
 
+## States of matter and heat
+`state("water", 25)` returns `solid`, `melting`, `liquid`, `boiling` or `gas`. Temperatures are in °C at normal air pressure. Substances: `water`, `iron`, `aluminum`, `oxygen`.
+`heat(building, { substance: "water", from: 25, to: 100 })` returns `energy` (J), negative when cooling. It works for liquid water and solid iron or aluminum. Melting and boiling energy are not included.
+
+## Fluids
+`buoyancy(building, { width, depth, height, liquid: 1000 })` treats the object as a box. `liquid` is its density in kg/m³. It returns `floats`, `force` (N) and `under` (percent below the surface).
+`flow(2, { from: 0.1m, to: 0.05m })` gives the new `speed` when a round pipe changes width (ideal, incompressible liquid).
+
+## Material reactions
+`react(material, agent)` describes what happens to `steel`, `concrete` or `wood` in `"water"`, `"fire"` or `"acid"`. It returns `reacts` and `effect`. It is a short description only and does not change a support's strength.
+
 ## Physics model
 g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).
 

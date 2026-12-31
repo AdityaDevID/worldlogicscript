@@ -1,0 +1,5 @@
+let log = building("Log", { mass: 60kg })
+buoyancy(log, { width: 0.2m, depth: 0.2m, height: 2m })
+buoyancy(log, { width: 0.2m, depth: 0.2m, height: 2m, liquid: 700 })
+
+flow(2, { from: 0.1m, to: 0.05m })

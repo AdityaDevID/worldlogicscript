@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.0
+- New: `state()`, `heat()`, `buoyancy()`, `flow()` and `react()`, with examples.
+
 ## 0.5.0
 - New: `tip()`, `ramp()`, `wheel()` and `pressure()`, with examples.
 
