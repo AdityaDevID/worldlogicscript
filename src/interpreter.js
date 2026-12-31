@@ -149,6 +149,44 @@ const BUILTIN={
     BUILTIN.say(`${a.name} hits ${b.name}: ${a.name} ${speedA} m/s, ${b.name} ${speedB} m/s, energy lost ${lost} J`);
     return{kind:'collision',name:a.name+' + '+b.name,props:{speedA,speedB,lost}};
   },
+  tip:(b,o={})=>{
+    const W=free(b,'tip(building, { width, height, push, at })');
+    const w=positive(o.width,'m','width'),h=positive(o.height,'m','height'),at=o.at===undefined?h:positive(o.at,'m','at'),push=plain(o.push,'push');
+    if(push<0)fail('Logic Error','push cannot be negative');
+    if(at>h+1e-9)fail('Logic Error','at cannot be above the object');
+    const exact=W*w/2/at,tips=push>exact+1e-9,limit=two(exact),angle=two(Math.atan(w/h)*180/Math.PI),center=two(h/2);
+    BUILTIN.say(`Push ${b.name} with ${two(push)} N at ${two(at)} m: ${tips?'it TIPS OVER':'it stays upright'} (limit ${limit} N, center of mass ${center} m high, max tilt ${angle}°)`);
+    return{kind:'balance',name:b.name,props:{tips,limit,angle,center}};
+  },
+  ramp:(b,o={})=>{
+    const W=free(b,'ramp(building, { angle, friction, length })'),a=plain(o.angle,'angle'),mu=plain(o.friction??0,'friction');
+    if(!(a>0&&a<90))fail('Logic Error','angle must be between 0 and 90 degrees');
+    if(mu<0)fail('Logic Error','friction cannot be negative');
+    const r=a*Math.PI/180,down=W*Math.sin(r),grip=mu*W*Math.cos(r),slides=down>grip+1e-9;
+    const acc=slides?(down-grip)/b.props.mass.n:0,acceleration=two(acc),push=two(down+grip);
+    const props={slides,acceleration,push};
+    let more='';
+    if(o.length!==undefined){
+      const len=positive(o.length,'m','length');
+      if(slides){props.speed=two(Math.sqrt(2*acc*len));props.time=two(Math.sqrt(2*len/acc));more=`, reaches ${props.speed} m/s after ${props.time} s`}
+    }
+    BUILTIN.say(`${b.name} on a ${two(a)}° ramp: ${slides?`it slides, acceleration ${acceleration} m/s²${more}`:'it stays still'}. Push up needs ${push} N`);
+    return{kind:'machine',name:b.name,props};
+  },
+  wheel:(b,o={})=>{
+    const W=free(b,'wheel(building, { radius, axle })'),R=positive(o.radius,'m','radius'),r=positive(o.axle,'m','axle');
+    if(r>=R)fail('Logic Error','axle must be smaller than radius');
+    const force=two(W*r/R),advantage=two(R/r);
+    BUILTIN.say(`Wheel and axle on ${b.name}: turn with ${force} N, mechanical advantage ${advantage} (no friction)`);
+    return{kind:'machine',name:b.name,props:{force,advantage}};
+  },
+  pressure:(depth,o={})=>{
+    const h=positive(depth,'m','depth'),rho=plain(o.density??1000,'density');
+    if(!(rho>0))fail('Logic Error','density must be more than zero');
+    const pascal=two(rho*9.81*h),kpa=two(pascal/1000);
+    BUILTIN.say(`Pressure at ${two(h)} m deep: ${kpa} kPa (from the liquid only)`);
+    return{kind:'fluid',props:{pascal,kpa}};
+  },
   density:(b,o={})=>{
     const m=body(b,'density(building, { width, depth, height })');
     const volume=positive(o.width,'m','width')*positive(o.depth,'m','depth')*positive(o.height,'m','height');

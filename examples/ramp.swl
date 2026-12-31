@@ -1,0 +1,5 @@
+let box = building("Box", { mass: 50kg })
+
+ramp(box, { angle: 15, friction: 0.5 })
+ramp(box, { angle: 40, friction: 0.5, length: 5m })
+wheel(box, { radius: 0.5m, axle: 0.05m })

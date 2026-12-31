@@ -53,6 +53,18 @@ Results are plain read-only numbers. Friction and the weight of ropes and bars a
 
 An object on a support cannot be used with `slide()` or `collide()`.
 
+## Tipping
+`tip(building, { width: 0.5m, height: 2m, push: 150, at: 1m })` pushes a box sideways. `at` is the height of the push (default: the top). The object is assumed to be uniform and not to slide. It returns `tips`, `limit` (N), `center` (m) and `angle` (the largest tilt in degrees).
+
+## Ramp and wheel
+`ramp(building, { angle: 40, friction: 0.5, length: 5m })` puts an object on a slope. `angle` is in degrees. It returns `slides`, `acceleration` and `push` (force to push it up at a steady speed). With `length`, a sliding object also has `speed` and `time`.
+`wheel(building, { radius: 0.5m, axle: 0.05m })` is an ideal wheel and axle: force = weight x axle / radius. It returns `force` and `advantage`.
+
+## Water pressure
+`pressure(3m, { density: 1000 })` returns the pressure from the liquid at that depth: `pascal` and `kpa`. Air pressure is not included.
+
+An object on a support cannot be used with `tip()`, `ramp()` or `wheel()`.
+
 ## Physics model
 g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).
 

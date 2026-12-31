@@ -22,4 +22,9 @@ test('elastic collision', () => has('let a=building("A",{mass:1kg})\nlet b=build
 test('never meet', () => has('collide(building("A",{mass:1kg}),0,building("B",{mass:1kg}),1)', /Logic Error/));
 test('density', () => has(ex('density'), /750 kg[\s\S]*floats on water[\s\S]*2400 kg[\s\S]*does not float/));
 test('speed with unit', () => has('momentum(building("B",{mass:1kg}), 5m)', /Unit Error/));
+test('tipping', () => has(ex('tipping'), /stays upright \(limit 98\.1 N[\s\S]*TIPS OVER[\s\S]*Push lower:[\s\S]*at 0\.5 m: it stays upright/));
+test('ramp and wheel', () => has(ex('ramp'), /15° ramp: it stays still[\s\S]*40° ramp: it slides, acceleration 2\.55 m[\s\S]*5\.05 m\/s[\s\S]*turn with 49\.05 N, mechanical advantage 10/));
+test('water pressure', () => has(ex('pressure'), /29\.43 kPa[\s\S]*1005\.52 kPa[\s\S]*Safe/));
+test('bad angle', () => has('ramp(building("B",{mass:1kg}), {angle: 90})', /Logic Error/));
+test('bad axle', () => has('wheel(building("B",{mass:1kg}), {radius: 1m, axle: 1m})', /Logic Error/));
 test('bad ropes', () => has('lift(building("B",{mass:1kg}), 1m, {ropes: 0})', /Logic Error/));

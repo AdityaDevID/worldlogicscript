@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0
+- New: `tip()`, `ramp()`, `wheel()` and `pressure()`, with examples.
+
 ## 0.4.0
 - New: `slide()` for friction, `momentum()`, `collide()` and `density()`, with examples.
 

@@ -1,0 +1,9 @@
+let cabinet = building("Cabinet", { mass: 80kg })
+
+tip(cabinet, { width: 0.5m, height: 2m, push: 50 })
+let hard = tip(cabinet, { width: 0.5m, height: 2m, push: 150 })
+
+if (hard.tips) {
+  say("Push lower:")
+  tip(cabinet, { width: 0.5m, height: 2m, push: 150, at: 0.5m })
+}

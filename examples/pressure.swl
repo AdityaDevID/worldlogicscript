@@ -1,0 +1,6 @@
+let pool = pressure(3m)
+pressure(100m, { density: 1025 })
+
+if (pool.kpa < 100) {
+  say("Safe for swimming")
+}
