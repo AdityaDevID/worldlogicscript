@@ -1,0 +1,8 @@
+let truck = building("Truck", { mass: 2t })
+let car = building("Car", { mass: 1t })
+
+momentum(truck, 15)
+
+// bounce: 0 = stick together, 1 = perfect bounce
+let crash = collide(truck, 15, car, 0, { bounce: 0 })
+say("Speed after:", crash.speedA)

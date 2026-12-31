@@ -41,6 +41,18 @@ You can change `mass`, `width` and `height`.
 `lever(building, { load: 1m, effort: 4m })` takes the distances from the pivot: force = weight x load / effort. It returns `force`, `advantage`.
 Results are plain read-only numbers. Friction and the weight of ropes and bars are ignored.
 
+## Friction
+`slide(building, { push: 700, friction: 0.5 })` pushes an object on flat ground. `push` is in newtons, `friction` is the coefficient. It returns `friction` (N), `moving` (true or false) and `acceleration` (m/s²). One coefficient is used for both resting and sliding.
+
+## Momentum and collision
+`momentum(building, speed)` returns `momentum` (kg·m/s) and `energy` (J).
+`collide(a, speedA, b, speedB, { bounce: 0 })` is a straight-line collision. Speeds are plain numbers in m/s; negative means the other direction. `a` starts behind `b`, so `speedA` must be more than `speedB`. `bounce` goes from 0 (stick together, the default) to 1 (perfect bounce). It returns `speedA`, `speedB` and `lost` (J).
+
+## Density
+`density(building, { width, depth, height })` treats the object as a box. It returns `density` (kg/m³), `volume` (m³) and `floats` (true if lighter than water, 1000 kg/m³).
+
+An object on a support cannot be used with `slide()` or `collide()`.
+
 ## Physics model
 g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).
 

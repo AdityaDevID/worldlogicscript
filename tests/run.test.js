@@ -16,4 +16,10 @@ test('mass change after place', () => has('let b=building("B",{mass:1t})\nlet s=
 test('compact summary', () => has(ex('functions'), /1\. Box: COLLAPSED \(0\.1 m wood/));
 test('free fall', () => has(ex('drop'), /9810 J[\s\S]*14\.01 m\/s[\s\S]*1\.43 s[\s\S]*Too fast!/));
 test('pulley and lever', () => has(ex('machines'), /pull 245\.25 N, rope pulled 40 m[\s\S]*push 245\.25 N, mechanical advantage 4[\s\S]*One person/));
+test('friction', () => has(ex('friction'), /does not move[\s\S]*friction 490\.5 N, it moves, acceleration 2\.1 m[\s\S]*It moved/));
+test('collision', () => has(ex('collision'), /momentum 30000 kg[\s\S]*Truck 10 m\/s, Car 10 m\/s, energy lost 75000 J[\s\S]*Speed after: 10/));
+test('elastic collision', () => has('let a=building("A",{mass:1kg})\nlet b=building("B",{mass:1kg})\nlet c=collide(a,5,b,-5,{bounce:1})\nsay(c.speedA,c.speedB,c.lost)', /^-5 5 0$/m));
+test('never meet', () => has('collide(building("A",{mass:1kg}),0,building("B",{mass:1kg}),1)', /Logic Error/));
+test('density', () => has(ex('density'), /750 kg[\s\S]*floats on water[\s\S]*2400 kg[\s\S]*does not float/));
+test('speed with unit', () => has('momentum(building("B",{mass:1kg}), 5m)', /Unit Error/));
 test('bad ropes', () => has('lift(building("B",{mass:1kg}), 1m, {ropes: 0})', /Logic Error/));

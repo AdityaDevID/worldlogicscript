@@ -1,0 +1,5 @@
+let log = building("Log", { mass: 60kg })
+let rock = building("Rock", { mass: 300kg })
+
+density(log, { width: 0.2m, depth: 0.2m, height: 2m })
+density(rock, { width: 0.5m, depth: 0.5m, height: 0.5m })

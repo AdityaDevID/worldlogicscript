@@ -1,0 +1,8 @@
+let crate = building("Crate", { mass: 100kg })
+
+let weak = slide(crate, { push: 300, friction: 0.5 })
+let strong = slide(crate, { push: 700, friction: 0.5 })
+
+if (strong.moving) {
+  say("It moved!")
+}

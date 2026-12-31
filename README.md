@@ -4,7 +4,7 @@
 
 **Write a world. Run it. See if it stands.**
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.3.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
+![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.4.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
 
 </div>
 
@@ -20,6 +20,7 @@ place(tower, leg)   // → COLLAPSED, with a tip to fix it
 - Familiar logic: `let`, `if / else`, `while`, `for`, `function`
 - Real units: `m`, `cm`, `mm`, `kg`, `g`, `t`
 - Stress and buckling checks for steel, concrete and wood
+- Free fall, pulleys, levers, friction, momentum, collisions and density
 - Helpful errors with line numbers
 - Browser playground and command line, no dependencies
 
@@ -46,6 +47,7 @@ The full language guide is in **[DOCUMENTATION.md](DOCUMENTATION.md)**.
 - [ ] Tipping and center of mass
 - [x] Free fall and energy
 - [x] Pulleys and levers
+- [x] Friction, momentum, collision and density
 - [ ] Inclined plane and wheel
 - [ ] States of matter, fluids, material reactions
 

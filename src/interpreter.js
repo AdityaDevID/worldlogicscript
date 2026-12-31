@@ -121,7 +121,41 @@ const free=(b,use)=>{
   return b.props.mass.n*9.81;
 };
 const two=x=>+x.toFixed(2);
+const plain=(v,name)=>{const[n,u]=num(v);if(u||!Number.isFinite(n))fail('Unit Error',name+' must be a plain number');return n};
+const body=(b,use)=>{if(b?.kind!='building')fail('Function Failure',`use ${use}`);return b.props.mass.n};
 const BUILTIN={
+  slide:(b,o={})=>{
+    const use='slide(building, { push, friction })',W=free(b,use),m=b.props.mass.n;
+    const push=plain(o.push,'push'),mu=plain(o.friction,'friction');
+    if(push<0||mu<0)fail('Logic Error','push and friction cannot be negative');
+    const limit=mu*W,moving=push>limit+1e-9,friction=two(moving?limit:push),acceleration=moving?two((push-limit)/m):0;
+    BUILTIN.say(`Push ${b.name} with ${two(push)} N: friction ${friction} N, ${moving?`it moves, acceleration ${acceleration} m/s²`:'it does not move'}`);
+    return{kind:'motion',name:b.name,props:{friction,moving,acceleration}};
+  },
+  momentum:(b,speed)=>{
+    const m=body(b,'momentum(building, speed)'),v=plain(speed,'speed'),momentum=two(m*v),energy=two(m*v*v/2);
+    BUILTIN.say(`${b.name} at ${two(v)} m/s: momentum ${momentum} kg·m/s, kinetic energy ${energy} J`);
+    return{kind:'motion',name:b.name,props:{momentum,energy}};
+  },
+  collide:(a,va,b,vb,o={})=>{
+    const use='collide(a, speedA, b, speedB, { bounce })',m=body(a,use),n=body(b,use),u=plain(va,'speed'),w=plain(vb,'speed');
+    if(a===b)fail('Logic Error','an object cannot collide with itself');
+    free(a,use);free(b,use);
+    if(u<=w)fail('Logic Error','they never meet: speedA must be more than speedB');
+    const e=plain(o.bounce??0,'bounce');
+    if(e<0||e>1)fail('Logic Error','bounce must be from 0 to 1');
+    const p=m*u+n*w,x=(p+n*e*(w-u))/(m+n),y=(p+m*e*(u-w))/(m+n);
+    const speedA=two(x),speedB=two(y),lost=two((m*u*u+n*w*w-m*x*x-n*y*y)/2);
+    BUILTIN.say(`${a.name} hits ${b.name}: ${a.name} ${speedA} m/s, ${b.name} ${speedB} m/s, energy lost ${lost} J`);
+    return{kind:'collision',name:a.name+' + '+b.name,props:{speedA,speedB,lost}};
+  },
+  density:(b,o={})=>{
+    const m=body(b,'density(building, { width, depth, height })');
+    const volume=positive(o.width,'m','width')*positive(o.depth,'m','depth')*positive(o.height,'m','height');
+    const density=two(m/volume),floats=m/volume<1000;
+    BUILTIN.say(`${b.name}: volume ${+volume.toFixed(3)} m³, density ${density} kg/m³, ${floats?'floats on water':'does not float on water'}`);
+    return{kind:'matter',name:b.name,props:{density,volume,floats}};
+  },
   lift:(b,height,o={})=>{
     const W=free(b,'lift(building, height, { ropes })'),h=positive(height,'m','height'),n=o.ropes??1;
     if(!Number.isInteger(n)||n<1)fail('Logic Error','ropes must be a whole number, 1 or more');

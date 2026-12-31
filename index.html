@@ -22,13 +22,13 @@ svg{width:100%;height:190px}
 </style>
 <main>
 <h1>WorldLogicScript</h1>
-<nav><select id="ex" aria-label="Examples"><option value="0">Tower</option><option value="1">Find the limit</option><option value="2">Functions</option><option value="3">Free fall</option><option value="4">Pulley and lever</option></select><label>Open .swl<input type="file" id="file" accept=".swl,.txt"></label></nav>
+<nav><select id="ex" aria-label="Examples"><option value="0">Tower</option><option value="1">Find the limit</option><option value="2">Functions</option><option value="3">Free fall</option><option value="4">Pulley and lever</option><option value="5">Friction</option><option value="6">Collision</option><option value="7">Density</option></select><label>Open .swl<input type="file" id="file" accept=".swl,.txt"></label></nav>
 <textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Code"></textarea>
 <nav><button id="run">Run</button></nav>
 <pre id="out" aria-live="polite">Press Run to see the result.</pre>
 <svg id="view" viewBox="0 0 300 190" role="img" aria-label="Simulation drawing"></svg>
 </main>
-<script src="src/interpreter.js?v=0.3.0"></script>
+<script src="src/interpreter.js?v=0.4.0"></script>
 <script>
 let placed_=[];
 
@@ -73,7 +73,28 @@ let bar = lever(crate, { load: 1m, effort: 4m })
 
 if (pulley.force < 300) {
   say("One person can lift it")
-}`];
+}`,
+`let crate = building("Crate", { mass: 100kg })
+
+let weak = slide(crate, { push: 300, friction: 0.5 })
+let strong = slide(crate, { push: 700, friction: 0.5 })
+
+if (strong.moving) {
+  say("It moved!")
+}`,
+`let truck = building("Truck", { mass: 2t })
+let car = building("Car", { mass: 1t })
+
+momentum(truck, 15)
+
+// bounce: 0 = stick together, 1 = perfect bounce
+let crash = collide(truck, 15, car, 0, { bounce: 0 })
+say("Speed after:", crash.speedA)`,
+`let log = building("Log", { mass: 60kg })
+let rock = building("Rock", { mass: 300kg })
+
+density(log, { width: 0.2m, depth: 0.2m, height: 2m })
+density(rock, { width: 0.5m, depth: 0.5m, height: 0.5m })`];
 function draw(){
   const s=placed_.at(-1);
   if(!s){view.innerHTML='';return}

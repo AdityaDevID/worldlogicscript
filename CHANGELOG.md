@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0
+- New: `slide()` for friction, `momentum()`, `collide()` and `density()`, with examples.
+
 ## 0.3.0
 - New: `lift()` for pulleys and `lever()`, with an example.
 
