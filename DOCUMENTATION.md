@@ -33,6 +33,9 @@ Braces `{ }` are always required. Operators: `+ - * / % == != < > <= >= && || !`
 Readable properties: `building.name`, `building.mass`, `support.width`, `support.height`, `support.material`, `support.stress` (MPa), `support.broken`.
 You can change `mass`, `width` and `height`.
 
+## Free fall and energy
+`drop(building, height)` prints and returns a result with `energy` (J), `speed` (m/s) and `time` (s), all plain numbers. A building on a support cannot be dropped. Potential energy `m·g·h` becomes kinetic energy at impact (conservation of energy). Air resistance is ignored.
+
 ## Physics model
 g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).
 

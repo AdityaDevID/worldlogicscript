@@ -14,3 +14,4 @@ test('name error', () => has('say(nope)', /Name Error/));
 test('endless loop', () => has('while (true) {}', /Logic Error/));
 test('mass change after place', () => has('let b=building("B",{mass:1t})\nlet s=support({width:1m,material:steel})\nplace(b,s)\nb.mass=100000t\nsay(s.broken)', /^true/));
 test('compact summary', () => has(ex('functions'), /1\. Box: COLLAPSED \(0\.1 m wood/));
+test('free fall', () => has(ex('drop'), /9810 J[\s\S]*14\.01 m\/s[\s\S]*1\.43 s[\s\S]*Too fast!/));

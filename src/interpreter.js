@@ -111,10 +111,18 @@ function get(o,k){
 }
 function setProp(o,k,v){
   get(o,k);
+  if(o.kind=='fall')fail('Function Failure','drop results cannot be changed');
   if(!(k in o.props))fail('Function Failure',`"${k}" cannot be changed`);
   o.props[k]=Q(positive(v,o.props[k].u,k),o.props[k].u);
 }
 const BUILTIN={
+  drop:(b,height)=>{
+    if(b?.kind!='building')fail('Function Failure','use drop(building, height)');
+    if(placed.some(p=>p.items.includes(b)))fail('Function Failure',`"${b.name}" is on a support and cannot be dropped`);
+    const h=positive(height,'m','height'),r=x=>+x.toFixed(2),energy=r(b.props.mass.n*9.81*h),speed=r(Math.sqrt(2*9.81*h)),time=r(Math.sqrt(2*h/9.81));
+    BUILTIN.say(`Drop ${b.name} from ${r(h)} m: potential energy ${energy} J, impact speed ${speed} m/s, kinetic energy at impact ${energy} J, time ${time} s (no air resistance)`);
+    return{kind:'fall',name:b.name,props:{energy,speed,time}};
+  },
   say:(...a)=>{if(out.length>200)fail('Logic Error','too many say() lines');out.push(a.map(fmt).join(' '))},
   building:(name,o={})=>({kind:'building',name:String(name),props:{mass:Q(positive(o.mass,'kg','mass'),'kg')}}),
   support:(o={})=>{

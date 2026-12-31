@@ -4,7 +4,7 @@
 
 **Write a world. Run it. See if it stands.**
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.1.1-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
+![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.2.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
 
 </div>
 
@@ -44,7 +44,7 @@ The full language guide is in **[DOCUMENTATION.md](DOCUMENTATION.md)**.
 ## 🗺️ Roadmap
 - [x] Structures: load, stress, buckling
 - [ ] Tipping and center of mass
-- [ ] Motion and energy
+- [x] Free fall and energy
 - [ ] Simple machines and pulleys
 - [ ] States of matter, fluids, material reactions
 

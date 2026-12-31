@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.0
+- New: `drop(building, height)` for free fall and energy, with an example.
+
 ## 0.1.1
 - Fixed: changing a building mass after place() now updates the load.
 - Editor wraps long lines.

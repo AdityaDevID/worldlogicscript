@@ -22,13 +22,13 @@ svg{width:100%;height:190px}
 </style>
 <main>
 <h1>WorldLogicScript</h1>
-<nav><select id="ex" aria-label="Examples"><option value="0">Tower</option><option value="1">Find the limit</option><option value="2">Functions</option></select><label>Open .swl<input type="file" id="file" accept=".swl,.txt"></label></nav>
+<nav><select id="ex" aria-label="Examples"><option value="0">Tower</option><option value="1">Find the limit</option><option value="2">Functions</option><option value="3">Free fall</option></select><label>Open .swl<input type="file" id="file" accept=".swl,.txt"></label></nav>
 <textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Code"></textarea>
 <nav><button id="run">Run</button></nav>
 <pre id="out" aria-live="polite">Press Run to see the result.</pre>
 <svg id="view" viewBox="0 0 300 190" role="img" aria-label="Simulation drawing"></svg>
 </main>
-<script src="src/interpreter.js?v=0.1.1"></script>
+<script src="src/interpreter.js?v=0.2.0"></script>
 <script>
 let placed_=[];
 
@@ -59,6 +59,12 @@ say("Collapses at width:", leg.width)`,
 
 for (let w = 0.1m; w <= 0.4m; w += 0.1m) {
   say(w, test(w))
+}`,
+`let crate = building("Crate", { mass: 100kg })
+let fall = drop(crate, 10m)
+
+if (fall.speed > 10) {
+  say("Too fast!")
 }`];
 function draw(){
   const s=placed_.at(-1);

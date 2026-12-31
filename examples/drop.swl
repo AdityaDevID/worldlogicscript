@@ -1,0 +1,6 @@
+let crate = building("Crate", { mass: 100kg })
+let fall = drop(crate, 10m)
+
+if (fall.speed > 10) {
+  say("Too fast!")
+}
