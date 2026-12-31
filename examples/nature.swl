@@ -1,0 +1,8 @@
+dewpoint(30, 70)
+
+population({ start: 100, rate: 0.5, years: 10 })
+let fish = population({ start: 100, rate: 0.5, years: 10, capacity: 1000 })
+
+if (fish > 900) {
+  say("The pond is almost full")
+}

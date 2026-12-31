@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.0
+- New: `planet()`, `weigh()`, `orbit()`, `dilate()`, `dewpoint()` and `population()`, with examples.
+
 ## 0.8.0
 - New: `ohm()`, `series()`, `parallel()`, `wave()`, `echo()` and `refract()`, with examples.
 

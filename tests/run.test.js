@@ -41,4 +41,7 @@ test('mixed units in sum', () => has('say(sum(1m, 1kg))', /Unit Error/));
 test('circuits', () => has(ex('circuit'), /0\.5 A[\s\S]*power 6 W[\s\S]*Series: total resistance 60[\s\S]*Parallel: total resistance 5[\s\S]*Bright/));
 test('sound and light', () => has(ex('waves'), /wavelength 0\.7795 m[\s\S]*343 m away[\s\S]*bends to 22\.08°[\s\S]*total internal reflection[\s\S]*Trapped inside: true/));
 test('ohm needs two', () => has('ohm({voltage: 5})', /Function Failure/));
+test('space', () => has(ex('space'), /earth: gravity 9\.82[\s\S]*mars: gravity 3\.73[\s\S]*speed 7\.67 km\/s[\s\S]*10 on board is 16\.67 outside/));
+test('weather and population', () => has(ex('nature'), /dew point 23\.9[\s\S]*years: 14841[\s\S]*years: 943[\s\S]*almost full/));
+test('light speed limit', () => has('dilate(1, 1)', /Logic Error/));
 test('bad ropes', () => has('lift(building("B",{mass:1kg}), 1m, {ropes: 0})', /Logic Error/));

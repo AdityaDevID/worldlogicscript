@@ -1,0 +1,9 @@
+planet("earth")
+planet("mars")
+
+let rover = building("Rover", { mass: 900kg })
+weigh(rover, "earth")
+weigh(rover, "mars")
+
+orbit("earth", 400)
+dilate(0.8, 10)

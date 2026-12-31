@@ -4,7 +4,7 @@
 
 **Write a world. Run it. See if it stands.**
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.8.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
+![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.9.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
 
 </div>
 
@@ -25,6 +25,7 @@ place(tower, leg)   // → COLLAPSED, with a tip to fix it
 - States of matter, heat, buoyancy, pipe flow and material reactions
 - Lists, math, statistics and random numbers
 - Circuits, waves, sound and light
+- Planets, orbits, time dilation, dew point and population growth
 - Helpful errors with line numbers
 - Browser playground and command line, no dependencies
 
@@ -56,6 +57,7 @@ The full language guide is in **[DOCUMENTATION.md](DOCUMENTATION.md)**.
 - [x] States of matter, fluids, material reactions
 - [x] Lists, math and statistics
 - [x] Circuits, waves and light
+- [x] Space, weather and population basics
 
 ## 🤝 Contributing
 See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).

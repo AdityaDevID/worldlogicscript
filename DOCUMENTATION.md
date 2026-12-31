@@ -103,6 +103,16 @@ An object on a support cannot be used with `tip()`, `ramp()` or `wheel()`.
 `echo(2)` returns the distance to a wall from the echo time in seconds.
 `refract(30, { from: 1, to: 1.33 })` uses Snell's law with refractive indexes. It returns `angle` and `reflected`. With total internal reflection, `angle` is the reflection angle.
 
+## Space
+`planet("mars")` returns `gravity` (m/s²) and `escape` (km/s). Places: `mercury venus earth moon mars jupiter`.
+`weigh(building, "moon")` returns the weight in newtons.
+`orbit("earth", 400)` is a circular orbit at an altitude in km. It returns `speed` (km/s) and `minutes`.
+`dilate(0.8, 10)` returns the time outside when 10 units pass on board at 80% of light speed (special relativity).
+
+## Weather and population
+`dewpoint(30, 70)` takes °C and humidity in percent (Magnus formula).
+`population({ start, rate, years, capacity })` returns the size after some years. With `capacity` the growth is logistic, without it exponential. `rate` 0.5 means a continuous rate of 0.5 per year.
+
 ## Physics model
 g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).
 
