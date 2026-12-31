@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0
+- New: `lift()` for pulleys and `lever()`, with an example.
+
 ## 0.2.0
 - New: `drop(building, height)` for free fall and energy, with an example.
 

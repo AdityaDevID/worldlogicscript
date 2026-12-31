@@ -36,6 +36,11 @@ You can change `mass`, `width` and `height`.
 ## Free fall and energy
 `drop(building, height)` prints and returns a result with `energy` (J), `speed` (m/s) and `time` (s), all plain numbers. A building on a support cannot be dropped. Potential energy `m·g·h` becomes kinetic energy at impact (conservation of energy). Air resistance is ignored.
 
+## Simple machines
+`lift(building, height, { ropes: 4 })` is an ideal pulley system: force = weight / ropes, rope pulled = height x ropes. It returns `force`, `rope`, `work`.
+`lever(building, { load: 1m, effort: 4m })` takes the distances from the pivot: force = weight x load / effort. It returns `force`, `advantage`.
+Results are plain read-only numbers. Friction and the weight of ropes and bars are ignored.
+
 ## Physics model
 g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).
 

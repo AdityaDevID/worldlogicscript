@@ -1,0 +1,8 @@
+let crate = building("Crate", { mass: 100kg })
+
+let pulley = lift(crate, 10m, { ropes: 4 })
+let bar = lever(crate, { load: 1m, effort: 4m })
+
+if (pulley.force < 300) {
+  say("One person can lift it")
+}

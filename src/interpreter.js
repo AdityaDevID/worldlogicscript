@@ -111,11 +111,30 @@ function get(o,k){
 }
 function setProp(o,k,v){
   get(o,k);
-  if(o.kind=='fall')fail('Function Failure','drop results cannot be changed');
+  if(o.kind!='building'&&o.kind!='support')fail('Function Failure','results cannot be changed');
   if(!(k in o.props))fail('Function Failure',`"${k}" cannot be changed`);
   o.props[k]=Q(positive(v,o.props[k].u,k),o.props[k].u);
 }
+const free=(b,use)=>{
+  if(b?.kind!='building')fail('Function Failure',`use ${use}`);
+  if(placed.some(p=>p.items.includes(b)))fail('Function Failure',`"${b.name}" is on a support and cannot be moved`);
+  return b.props.mass.n*9.81;
+};
+const two=x=>+x.toFixed(2);
 const BUILTIN={
+  lift:(b,height,o={})=>{
+    const W=free(b,'lift(building, height, { ropes })'),h=positive(height,'m','height'),n=o.ropes??1;
+    if(!Number.isInteger(n)||n<1)fail('Logic Error','ropes must be a whole number, 1 or more');
+    const force=two(W/n),rope=two(h*n),work=two(W*h);
+    BUILTIN.say(`Lift ${b.name} ${two(h)} m with ${n} rope(s): pull ${force} N, rope pulled ${rope} m, work ${work} J (no friction)`);
+    return{kind:'machine',name:b.name,props:{force,rope,work}};
+  },
+  lever:(b,o={})=>{
+    const W=free(b,'lever(building, { load, effort })'),a=positive(o.load,'m','load'),c=positive(o.effort,'m','effort');
+    const force=two(W*a/c),advantage=two(c/a);
+    BUILTIN.say(`Lever on ${b.name}: push ${force} N, mechanical advantage ${advantage} (no friction)`);
+    return{kind:'machine',name:b.name,props:{force,advantage}};
+  },
   drop:(b,height)=>{
     if(b?.kind!='building')fail('Function Failure','use drop(building, height)');
     if(placed.some(p=>p.items.includes(b)))fail('Function Failure',`"${b.name}" is on a support and cannot be dropped`);
