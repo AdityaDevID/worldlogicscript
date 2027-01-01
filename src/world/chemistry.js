@@ -106,5 +106,5 @@ formula('deform',{stress:'0',young:'+',yield:'+',ultimate:'+'},a=>({strain:a.str
 formula('fracture',{stress:'0',crack:'+m',toughness:'+',shape:'+=1.12'},a=>{const k=a.shape*a.stress*Math.sqrt(Math.PI*a.crack);return{intensity:k,breaks:k>=a.toughness,critical:(a.toughness/(a.shape*(a.stress||1)))**2/Math.PI}});
 formula('resistance',{length:'+m',area:'+',conductivity:'+'},a=>({ohm:a.length/(a.conductivity*a.area)}));
 formula('massdensity',{mass:'+kg',volume:'+'},a=>({density:a.mass/a.volume}));
-S.MATERIAL=MATERIAL;
+S.MATERIAL=MATERIAL;S.molar=molar;S.balance=balance;
 })(globalThis.SWL ||= {});

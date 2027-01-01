@@ -1,0 +1,6 @@
+circuit([
+  { from: "a", to: "0", volts: 12 },
+  { from: "a", to: "b", ohm: 4 },
+  { from: "b", to: "0", ohm: 8 },
+  { from: "b", to: "0", ohm: 8 }
+])

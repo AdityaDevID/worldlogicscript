@@ -1,0 +1,8 @@
+limiting(["H2", "O2"], ["H2O"], [10, 32])
+gasprocess({ type: "isothermal", moles: 1, temperature: 300, v1: 1, v2: 2 })
+predatorprey({ prey: 10, predators: 5, time: 20 })
+orbitfrom({ position: [7000, 0], velocity: [0, 7.546] })
+warming({ co2: 560, years: 100 })
+lenssystem([{ at: 0, focal: 0.1 }, { at: 0.5, focal: 0.1 }], -0.2)
+let r = route(["...", "99.", "..."], [0, 0], [0, 2])
+say(r.cost, r.path)

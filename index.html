@@ -22,42 +22,43 @@ svg{width:100%;height:190px}
 </style>
 <main>
 <h1>WorldLogicScript</h1>
-<nav><select id="ex" aria-label="Examples"><option value="0">Tower</option><option value="1">Find the limit</option><option value="2">Functions</option><option value="3">Free fall</option><option value="4">Pulley and lever</option><option value="5">Friction</option><option value="6">Collision</option><option value="7">Density</option><option value="8">Tipping</option><option value="9">Ramp and wheel</option><option value="10">Water pressure</option><option value="11">States and heat</option><option value="12">Fluids</option><option value="13">Reactions</option><option value="14">Lists and statistics</option><option value="15">Math and chance</option><option value="16">Circuits</option><option value="17">Sound and light</option><option value="18">Space</option><option value="19">Weather and population</option><option value="20">Events and time</option><option value="21">Traffic light</option><option value="22">Biology</option><option value="23">Geometry</option><option value="24">Physics</option><option value="25">Chemistry</option><option value="26">Calculus</option><option value="27">Logic</option><option value="28">AI</option><option value="29">World simulation</option><option value="30">Earth and sky</option><option value="31">Life</option><option value="32">Engineering</option><option value="33">Tools</option><option value="34">Bouncing balls</option><option value="35">Spring</option><option value="36">Orbit</option></select><label>Open .swl<input type="file" id="file" accept=".swl,.txt"></label></nav>
+<nav><select id="ex" aria-label="Examples"><option value="0">Tower</option><option value="1">Find the limit</option><option value="2">Functions</option><option value="3">Free fall</option><option value="4">Pulley and lever</option><option value="5">Friction</option><option value="6">Collision</option><option value="7">Density</option><option value="8">Tipping</option><option value="9">Ramp and wheel</option><option value="10">Water pressure</option><option value="11">States and heat</option><option value="12">Fluids</option><option value="13">Reactions</option><option value="14">Lists and statistics</option><option value="15">Math and chance</option><option value="16">Circuits</option><option value="17">Sound and light</option><option value="18">Space</option><option value="19">Weather and population</option><option value="20">Events and time</option><option value="21">Traffic light</option><option value="22">Biology</option><option value="23">Geometry</option><option value="24">Physics</option><option value="25">Chemistry</option><option value="26">Calculus</option><option value="27">Logic</option><option value="28">AI</option><option value="29">World simulation</option><option value="30">Earth and sky</option><option value="31">Life</option><option value="32">Engineering</option><option value="33">Tools</option><option value="34">Bouncing balls</option><option value="35">Spring</option><option value="36">Orbit</option><option value="37">Push energy</option><option value="38">Circuit solver</option><option value="39">Lab</option></select><label>Open .swl<input type="file" id="file" accept=".swl,.txt"></label></nav>
 <textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Code"></textarea>
 <nav><button id="run">Run</button></nav>
 <pre id="out" aria-live="polite">Press Run to see the result.</pre>
 <svg id="view" viewBox="0 0 300 190" role="img" aria-label="Simulation drawing"></svg>
 </main>
-<script src="src/core.js?v=0.13.0"></script>
-<script src="src/lexer.js?v=0.13.0"></script>
-<script src="src/parser.js?v=0.13.0"></script>
-<script src="src/runtime.js?v=0.13.0"></script>
-<script src="src/lib/kit.js?v=0.13.0"></script>
-<script src="src/lib/math.js?v=0.13.0"></script>
-<script src="src/lib/calculus.js?v=0.13.0"></script>
-<script src="src/lib/logic.js?v=0.13.0"></script>
-<script src="src/lib/ai.js?v=0.13.0"></script>
-<script src="src/lib/data.js?v=0.13.0"></script>
-<script src="src/lib/events.js?v=0.13.0"></script>
-<script src="src/lib/geometry.js?v=0.13.0"></script>
-<script src="src/lib/modules.js?v=0.13.0"></script>
-<script src="src/world/structures.js?v=0.13.0"></script>
-<script src="src/world/mechanics.js?v=0.13.0"></script>
-<script src="src/world/machines.js?v=0.13.0"></script>
-<script src="src/world/matter.js?v=0.13.0"></script>
-<script src="src/world/electric.js?v=0.13.0"></script>
-<script src="src/world/waves.js?v=0.13.0"></script>
-<script src="src/world/space.js?v=0.13.0"></script>
-<script src="src/world/nature.js?v=0.13.0"></script>
-<script src="src/world/life.js?v=0.13.0"></script>
-<script src="src/world/physics.js?v=0.13.0"></script>
-<script src="src/world/quantum.js?v=0.13.0"></script>
-<script src="src/world/chemistry.js?v=0.13.0"></script>
-<script src="src/world/biosphere.js?v=0.13.0"></script>
-<script src="src/world/earth.js?v=0.13.0"></script>
-<script src="src/world/engineering.js?v=0.13.0"></script>
-<script src="src/world/simulation.js?v=0.13.0"></script>
-<script src="src/interpreter.js?v=0.13.0"></script>
+<script src="src/core.js?v=0.14.0"></script>
+<script src="src/lexer.js?v=0.14.0"></script>
+<script src="src/parser.js?v=0.14.0"></script>
+<script src="src/runtime.js?v=0.14.0"></script>
+<script src="src/lib/kit.js?v=0.14.0"></script>
+<script src="src/lib/math.js?v=0.14.0"></script>
+<script src="src/lib/calculus.js?v=0.14.0"></script>
+<script src="src/lib/logic.js?v=0.14.0"></script>
+<script src="src/lib/ai.js?v=0.14.0"></script>
+<script src="src/lib/data.js?v=0.14.0"></script>
+<script src="src/lib/events.js?v=0.14.0"></script>
+<script src="src/lib/geometry.js?v=0.14.0"></script>
+<script src="src/lib/modules.js?v=0.14.0"></script>
+<script src="src/world/structures.js?v=0.14.0"></script>
+<script src="src/world/mechanics.js?v=0.14.0"></script>
+<script src="src/world/machines.js?v=0.14.0"></script>
+<script src="src/world/matter.js?v=0.14.0"></script>
+<script src="src/world/electric.js?v=0.14.0"></script>
+<script src="src/world/waves.js?v=0.14.0"></script>
+<script src="src/world/space.js?v=0.14.0"></script>
+<script src="src/world/nature.js?v=0.14.0"></script>
+<script src="src/world/life.js?v=0.14.0"></script>
+<script src="src/world/physics.js?v=0.14.0"></script>
+<script src="src/world/quantum.js?v=0.14.0"></script>
+<script src="src/world/chemistry.js?v=0.14.0"></script>
+<script src="src/world/biosphere.js?v=0.14.0"></script>
+<script src="src/world/earth.js?v=0.14.0"></script>
+<script src="src/world/engineering.js?v=0.14.0"></script>
+<script src="src/world/simulation.js?v=0.14.0"></script>
+<script src="src/world/advanced.js?v=0.14.0"></script>
+<script src="src/interpreter.js?v=0.14.0"></script>
 <script>
 let placed_=[];
 
@@ -387,7 +388,27 @@ say("rest height:", round(entity(w, "weight").position[1] * 100) / 100)`,
 let w = world({ gravity: [0, 0], ground: false, attraction: 1 })
 spawn(w, "sun", { mass: 1000, fixed: true })
 spawn(w, "moon", { position: [10, 0], velocity: [0, 10] })
-canvas(track(w, "moon", 6, 60), 25, 13)`];
+canvas(track(w, "moon", 6, 60), 25, 13)`,
+`// energy to push a 10 kg box to 5 m/s
+pushenergy({ mass: 10kg, speed: 5 })
+// same push over 8 m with friction
+pushenergy({ mass: 10kg, speed: 5, friction: 0.3, distance: 8m })
+// a thrown ball with air drag
+flight({ speed: 30, angle: 45, mass: 0.145kg, area: 0.0043 })`,
+`circuit([
+  { from: "a", to: "0", volts: 12 },
+  { from: "a", to: "b", ohm: 4 },
+  { from: "b", to: "0", ohm: 8 },
+  { from: "b", to: "0", ohm: 8 }
+])`,
+`limiting(["H2", "O2"], ["H2O"], [10, 32])
+gasprocess({ type: "isothermal", moles: 1, temperature: 300, v1: 1, v2: 2 })
+predatorprey({ prey: 10, predators: 5, time: 20 })
+orbitfrom({ position: [7000, 0], velocity: [0, 7.546] })
+warming({ co2: 560, years: 100 })
+lenssystem([{ at: 0, focal: 0.1 }, { at: 0.5, focal: 0.1 }], -0.2)
+let r = route(["...", "99.", "..."], [0, 0], [0, 2])
+say(r.cost, r.path)`];
 function draw(){
   const s=placed_.at(-1);
   if(!s){view.innerHTML='';return}

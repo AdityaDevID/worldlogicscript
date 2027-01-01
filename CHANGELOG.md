@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.0
+- Deeper models: `pushenergy`, `flight` (air drag and wind), `circuit` (any small resistor and battery network), `limiting`, `gasprocess`, `predatorprey`, `orbitfrom`, `warming`, `lenssystem`, `route` (weighted paths).
+
 ## 0.13.0
 - New: collisions between round bodies, springs, air drag, mutual gravity, walls, fixed bodies.
 - New: `spring`, `totals`, `track`.

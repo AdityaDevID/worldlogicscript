@@ -1,8 +1,8 @@
-# Status sistem (0.13.0)
+# Status sistem (0.14.0)
 
 Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 
-✅ Sudah ada sebelumnya: 15 · ✅ Berfungsi: 30 · 🟡 Model sederhana: 99 · 🧪 Simulasi saja: 5 · ❌ Belum: 1 · Total: 150
+✅ Sudah ada sebelumnya: 15 · ✅ Berfungsi: 30 · 🔵 Diperdalam: 9 · 🟡 Model sederhana: 90 · 🧪 Simulasi saja: 5 · ❌ Belum: 1 · Total: 150
 
 | Sistem | Status | Fungsi |
 |---|---|---|
@@ -10,25 +10,25 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Gravity | 🟡 Model sederhana | gravity, planet, world |
 | Pressure | 🟡 Model sederhana | pressure, hydraulic |
 | Force | 🟡 Model sederhana | force, netforce |
-| Motion | 🟡 Model sederhana | motion, projectile |
+| Motion | 🔵 Diperdalam | flight, motion, projectile |
 | Momentum | ✅ Sudah ada sebelumnya | momentum |
 | Collision | ✅ Sudah ada sebelumnya | collide, world (tabrakan antarbenda) |
 | Friction | ✅ Sudah ada sebelumnya | slide |
 | Acceleration | ✅ Berfungsi | accelerate |
 | Velocity | ✅ Berfungsi | velocity |
-| Energy | 🟡 Model sederhana | energy, work |
-| Thermodynamics | 🟡 Model sederhana | idealgas, carnot |
+| Energy | 🔵 Diperdalam | pushenergy, energy, work |
+| Thermodynamics | 🔵 Diperdalam | gasprocess, idealgas, carnot |
 | Electromagnetic | 🟡 Model sederhana | coulomb, lorentz, induction |
 | Fluid Dynamics | 🟡 Model sederhana | bernoulli, reynolds, stokes, drag |
 | Wave | 🟡 Model sederhana | wave, interfere |
 | Sound | 🟡 Model sederhana | echo, decibel, doppler |
 | Light | 🟡 Model sederhana | refract, photon |
-| Optics | 🟡 Model sederhana | refract, lens |
+| Optics | 🔵 Diperdalam | lenssystem, lens |
 | Quantum Physics | 🟡 Model sederhana | photon, debroglie, uncertainty, quantumbox, qubit |
 | Atomic | 🟡 Model sederhana | atom (118 unsur) |
 | Molecular | ✅ Berfungsi | molecule, moles |
 | Chemistry | 🟡 Model sederhana | balance, ph, molecule |
-| Chemical Reaction | ✅ Berfungsi | balance, react |
+| Chemical Reaction | ✅ Berfungsi | limiting, balance |
 | Material | 🟡 Model sederhana | substance |
 | Substance | 🟡 Model sederhana | substance, state |
 | Density | ✅ Sudah ada sebelumnya | density, massdensity |
@@ -40,18 +40,18 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Biology | 🟡 Model sederhana | cross, cell, protein |
 | Organism | 🟡 Model sederhana | organism, live |
 | Metabolism | 🟡 Model sederhana | metabolism, respiration |
-| Ecosystem | 🟡 Model sederhana | ecosystem, foodweb |
+| Ecosystem | 🔵 Diperdalam | predatorprey, foodweb |
 | Evolution | 🟡 Model sederhana | evolve, hardyweinberg |
 | Population | ✅ Sudah ada sebelumnya | population |
 | Environment | 🟡 Model sederhana | weather, climate, world |
 | Weather | 🟡 Model sederhana | weather, dewpoint |
-| Climate | 🟡 Model sederhana | climate |
+| Climate | 🔵 Diperdalam | warming, climate |
 | Water Cycle | 🟡 Model sederhana | watercycle |
 | Geological | 🟡 Model sederhana | rock, radiodate, quake |
 | Tectonic | 🟡 Model sederhana | plate, quake |
 | Erosion | 🟡 Model sederhana | erosion |
 | Planetary | 🟡 Model sederhana | planet |
-| Orbital Mechanics | 🟡 Model sederhana | orbit, kepler, hohmann |
+| Orbital Mechanics | 🔵 Diperdalam | orbitfrom, kepler, hohmann |
 | Astronomy | 🟡 Model sederhana | star, parallax, schwarzschild |
 | Time | ✅ Sudah ada sebelumnya | after, every, advance, now |
 | Space | 🟡 Model sederhana | vadd, distance, world |
@@ -76,7 +76,7 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | State Machine | ✅ Sudah ada sebelumnya | machine, go |
 | Decision | 🟡 Model sederhana | decide |
 | Behavior | 🟡 Model sederhana | behavior (behavior tree) |
-| Artificial Intelligence | 🟡 Model sederhana | learn, pathfind, behavior |
+| Artificial Intelligence | 🔵 Diperdalam | route, learn, pathfind |
 | Neural Network | 🟡 Model sederhana | network, train, think |
 | Learning | 🟡 Model sederhana | learn, train |
 | Optimization | 🟡 Model sederhana | optimize |
@@ -134,7 +134,7 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Sensor | 🧪 Simulasi saja | sensor (bacaan dengan noise) |
 | Robotics | 🧪 Simulasi saja | robot, drive, turn |
 | Automation | 🟡 Model sederhana | automate, pid |
-| Electrical Circuit | 🟡 Model sederhana | ohm, series, parallel, rccircuit, divider |
+| Electrical Circuit | 🔵 Diperdalam | circuit (jaringan resistor + baterai) |
 | Nuclear Physics | 🟡 Model sederhana | binding, massenergy, halflife |
 | Radiation | 🟡 Model sederhana | radiation, radiate |
 | Magnetism | 🟡 Model sederhana | magnetic |

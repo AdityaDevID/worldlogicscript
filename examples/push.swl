@@ -1,0 +1,6 @@
+// energy to push a 10 kg box to 5 m/s
+pushenergy({ mass: 10kg, speed: 5 })
+// same push over 8 m with friction
+pushenergy({ mass: 10kg, speed: 5, friction: 0.3, distance: 8m })
+// a thrown ball with air drag
+flight({ speed: 30, angle: 45, mass: 0.145kg, area: 0.0043 })
