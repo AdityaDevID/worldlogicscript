@@ -1,8 +1,8 @@
-# Status sistem (0.16.0)
+# Status sistem (0.17.0)
 
 Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 
-✅ Sudah ada sebelumnya: 15 · ✅ Berfungsi: 30 · 🔵 Diperdalam: 98 · 🟡 Model sederhana: 1 · 🧪 Simulasi saja: 5 · ❌ Belum: 1 · Total: 150
+✅ Sudah ada sebelumnya: 15 · ✅ Berfungsi: 31 · 🔵 Diperdalam: 98 · 🟡 Model sederhana: 1 · 🧪 Simulasi saja: 5 · ❌ Belum: 0 · Total: 150
 
 | Sistem | Status | Fungsi |
 |---|---|---|
@@ -129,7 +129,7 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Memory Management | 🔵 Diperdalam | memoize |
 | Resource Management | 🔵 Diperdalam | knapsack |
 | Parallel Processing | ✅ Berfungsi | runParallel, bin/swl.js banyak file (Node) |
-| GPU Acceleration | ❌ Belum | belum dibuat |
+| GPU Acceleration | ✅ Berfungsi | gpumap, gpusum, gpumatmul (WebGL2 di browser, CPU di Node) |
 | Hardware Interaction | 🧪 Simulasi saja | pinwrite, pinread (pin virtual) |
 | Sensor | 🧪 Simulasi saja | sensor (bacaan dengan noise) |
 | Robotics | 🧪 Simulasi saja | robot, drive, turn |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.0
+- New: GPU computing with WebGL2 (`gpumap`, `gpusum`, `gpumatmul`, `gpuinfo`) with a CPU fallback.
+- New: `gpu-test.html` to check results and speed on your device.
+
 ## 0.16.0
 - Deeper models for 77 more systems (see SYSTEMS.md), each with a test.
 - New packages: statistics, mechanics.

@@ -4,7 +4,7 @@
 
 **Write a world. Run it. See if it stands.**
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.16.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
+![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.17.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
 
 </div>
 
@@ -64,7 +64,7 @@ The full language guide is in **[DOCUMENTATION.md](DOCUMENTATION.md)**.
 - [x] Events, time and state machines
 - [x] Biology and geometry basics
 - [x] Basic versions of the wider system list ([SYSTEMS.md](SYSTEMS.md))
-- [ ] GPU acceleration
+- [x] GPU acceleration (WebGL2, browser)
 - [ ] Real hardware and networked simulation
 
 ## 🤝 Contributing

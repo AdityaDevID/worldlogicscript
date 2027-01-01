@@ -272,6 +272,11 @@ One example call for each is in [tests/deep.cases.js](tests/deep.cases.js).
 
 Values are SI unless noted. These are teaching models with simplified constants; do not use them for real design, safety or medical decisions.
 
+### GPU computing (0.17.0)
+`gpumap(formula, count)` or `gpumap(formula, listA, listB)`, `gpusum(formula, count)`, `gpumatmul(a, b)`, `gpuinfo()`. A formula is text using `i a b pi + - * /` and `sin cos tan sqrt abs exp log floor min max pow`; angles are in degrees.
+
+It uses the GPU through WebGL2 in browsers that support it. Node has no WebGL, so it runs on the CPU there. The GPU works with about 7 digits of precision, so results can differ slightly, and invalid math such as `sqrt(-1)` is not reliably reported by a GPU. Small jobs are usually faster on the CPU.
+
 ## Physics model
 g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).
 
