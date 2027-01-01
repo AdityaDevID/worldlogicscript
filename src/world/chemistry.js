@@ -2,10 +2,9 @@
 (S => {
 const { fail, kit:{formula,def,real,pos,whole,list,text,pick,cost,out} } = S;
 // atomic number order: symbol and standard atomic weight
-const ATOMS='H1.008 He4.0026 Li6.94 Be9.0122 B10.81 C12.011 N14.007 O15.999 F18.998 Ne20.180 Na22.990 Mg24.305 Al26.982 Si28.085 P30.974 S32.06 Cl35.45 Ar39.95 K39.098 Ca40.078 Sc44.956 Ti47.867 V50.942 Cr51.996 Mn54.938 Fe55.845 Co58.933 Ni58.693 Cu63.546 Zn65.38'.split(' ');
+const ATOMS='H1.008 He4.0026 Li6.94 Be9.0122 B10.81 C12.011 N14.007 O15.999 F18.998 Ne20.180 Na22.990 Mg24.305 Al26.982 Si28.085 P30.974 S32.06 Cl35.45 Ar39.95 K39.098 Ca40.078 Sc44.956 Ti47.867 V50.942 Cr51.996 Mn54.938 Fe55.845 Co58.933 Ni58.693 Cu63.546 Zn65.38 Ga69.723 Ge72.630 As74.922 Se78.971 Br79.904 Kr83.798 Rb85.468 Sr87.62 Y88.906 Zr91.224 Nb92.906 Mo95.95 Tc97 Ru101.07 Rh102.91 Pd106.42 Ag107.87 Cd112.41 In114.82 Sn118.71 Sb121.76 Te127.60 I126.90 Xe131.29 Cs132.91 Ba137.33 La138.91 Ce140.12 Pr140.91 Nd144.24 Pm145 Sm150.36 Eu151.96 Gd157.25 Tb158.93 Dy162.50 Ho164.93 Er167.26 Tm168.93 Yb173.05 Lu174.97 Hf178.49 Ta180.95 W183.84 Re186.21 Os190.23 Ir192.22 Pt195.08 Au196.97 Hg200.59 Tl204.38 Pb207.2 Bi208.98 Po209 At210 Rn222 Fr223 Ra226 Ac227 Th232.04 Pa231.04 U238.03 Np237 Pu244 Am243 Cm247 Bk247 Cf251 Es252 Fm257 Md258 No259 Lr266 Rf267 Db268 Sg269 Bh270 Hs269 Mt278 Ds281 Rg282 Cn285 Nh286 Fl289 Mc290 Lv293 Ts294 Og294'.split(' ');
 const EL=Object.create(null);
 ATOMS.forEach((s,i)=>{const[,sym,w]=/^([A-Za-z]+)([\d.]+)$/.exec(s);EL[sym]={number:i+1,weight:+w}});
-for(const[sym,number,weight]of[['Br',35,79.904],['Ag',47,107.87],['Sn',50,118.71],['I',53,126.9],['Au',79,196.97],['Hg',80,200.59],['Pb',82,207.2],['U',92,238.03]])EL[sym]={number,weight};
 // "Ca(OH)2" -> { Ca: 1, O: 2, H: 2 }
 function parts(f){
   text(f,'formula');
@@ -56,7 +55,7 @@ const LIQUID={water:0.001,oil:0.1,honey:10,glycerin:1.4,air:1.8e-5,mercury:0.001
 const SOLUBLE={salt:36,sugar:200,baking_soda:9.6,chalk:0.0013,potassium_nitrate:32};
 const mat=n=>{const[density,young,strength,toughness,thermal,electric]=pick(MATERIAL,n,'materials');return{density,young,strength,toughness,thermal,electric}};
 def({
-  atom:sym=>{const e=EL[text(sym,'symbol')]??fail('Function Failure','atom() knows H to Zn, and Br Ag Sn I Au Hg Pb U');
+  atom:sym=>{const e=EL[text(sym,'symbol')]??fail('Function Failure','atom() needs an element symbol such as "Fe"');
     let left=e.number;const shells=[];for(const cap of e.number<=20?[2,8,8,2]:[]){if(left<=0)break;shells.push(Math.min(cap,left));left-=cap}
     return out('atom',{number:e.number,weight:e.weight,shells},`${sym}: atomic number ${e.number}, weight ${e.weight}${shells.length?', shells '+shells.join('-'):''}`)},
   molecule:f=>{const mass=molar(f);return out('molecule',{mass,atoms:Object.values(parts(f)).reduce((a,b)=>a+b,0)},`${f}: molar mass ${+mass.toFixed(3)} g/mol`)},

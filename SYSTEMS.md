@@ -1,4 +1,4 @@
-# Status sistem (0.12.0)
+# Status sistem (0.13.0)
 
 Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 
@@ -12,7 +12,7 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Force | 🟡 Model sederhana | force, netforce |
 | Motion | 🟡 Model sederhana | motion, projectile |
 | Momentum | ✅ Sudah ada sebelumnya | momentum |
-| Collision | ✅ Sudah ada sebelumnya | collide |
+| Collision | ✅ Sudah ada sebelumnya | collide, world (tabrakan antarbenda) |
 | Friction | ✅ Sudah ada sebelumnya | slide |
 | Acceleration | ✅ Berfungsi | accelerate |
 | Velocity | ✅ Berfungsi | velocity |
@@ -25,7 +25,7 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Light | 🟡 Model sederhana | refract, photon |
 | Optics | 🟡 Model sederhana | refract, lens |
 | Quantum Physics | 🟡 Model sederhana | photon, debroglie, uncertainty, quantumbox, qubit |
-| Atomic | 🟡 Model sederhana | atom |
+| Atomic | 🟡 Model sederhana | atom (118 unsur) |
 | Molecular | ✅ Berfungsi | molecule, moles |
 | Chemistry | 🟡 Model sederhana | balance, ph, molecule |
 | Chemical Reaction | ✅ Berfungsi | balance, react |
@@ -33,7 +33,7 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Substance | 🟡 Model sederhana | substance, state |
 | Density | ✅ Sudah ada sebelumnya | density, massdensity |
 | Viscosity | 🟡 Model sederhana | viscosity |
-| Elasticity | 🟡 Model sederhana | elasticity |
+| Elasticity | 🟡 Model sederhana | elasticity, spring |
 | Conductivity | 🟡 Model sederhana | substance, resistance |
 | Solubility | 🟡 Model sederhana | solubility |
 | Phase Transition | 🟡 Model sederhana | state, phase |
@@ -81,9 +81,9 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Learning | 🟡 Model sederhana | learn, train |
 | Optimization | 🟡 Model sederhana | optimize |
 | Prediction | 🟡 Model sederhana | predict (regresi linear) |
-| World Engine | 🟡 Model sederhana | world, simulate |
+| World Engine | 🟡 Model sederhana | world, simulate, spring, walls |
 | Reality Engine | 🟡 Model sederhana | world, law (bukan realitas penuh) |
-| Simulation Engine | 🟡 Model sederhana | simulate |
+| Simulation Engine | 🟡 Model sederhana | simulate, totals, track |
 | Environment Engine | 🟡 Model sederhana | world, weather |
 | Construction Engine | 🟡 Model sederhana | blueprint, support, beam |
 | Structure | ✅ Sudah ada sebelumnya | support, place, structure |
@@ -97,7 +97,7 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Voxel | ✅ Berfungsi | voxels, setvoxel, getvoxel |
 | Terrain | 🟡 Model sederhana | terrain |
 | Procedural Generation | 🟡 Model sederhana | terrain, life |
-| 2D Simulation | 🟡 Model sederhana | world |
+| 2D Simulation | 🟡 Model sederhana | world (tabrakan, pegas) |
 | 3D Simulation | 🟡 Model sederhana | world({dimensions:3}), project3d |
 | Multi-World | ✅ Berfungsi | beberapa world |
 | Multi-Universe | 🟡 Model sederhana | multiverse |
@@ -149,7 +149,7 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Atmospheric | 🟡 Model sederhana | atmosphere |
 | Oceanography | 🟡 Model sederhana | ocean |
 | Magnetic Field | 🟡 Model sederhana | magnetic |
-| Gravitational Field | 🟡 Model sederhana | gravity |
+| Gravitational Field | 🟡 Model sederhana | gravity, world({attraction}) |
 | Electric Field | 🟡 Model sederhana | coulomb |
 | Thermal Transfer | 🟡 Model sederhana | conduction, convection, radiate |
 | Chemical Equilibrium | 🟡 Model sederhana | equilibrium |

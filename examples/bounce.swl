@@ -1,0 +1,7 @@
+// two balls, no gravity, perfectly bouncy
+let w = world({ gravity: [0, 0], ground: false, bounce: 1 })
+spawn(w, "a", { position: [0, 0], velocity: [2, 0], radius: 0.5 })
+spawn(w, "b", { position: [5, 0], radius: 0.5 })
+simulate(w, 4)
+say("a:", entity(w, "a").velocity, "b:", entity(w, "b").velocity)
+say("momentum:", totals(w).momentum, "collisions:", w.collisions)

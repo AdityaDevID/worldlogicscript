@@ -178,6 +178,9 @@ Plugins run real JavaScript with full access: only register code you trust.
 
 `node bin/swl.js a.swl b.swl` runs several files at the same time.
 
+### World engine (0.13.0)
+`world({ bounce, friction, drag, attraction, walls })`: `bounce` (0 to 1) applies to ground, walls and collisions. Bodies collide only when both have a `radius`. `fixed: true` bodies never move. `spring(world, a, b, stiffness, length, damping)` links two bodies. `totals(world)` gives momentum and kinetic energy, and `track(world, name, seconds, points)` returns a path for `canvas()`. Fast, small bodies can pass through each other if the time step is too big.
+
 ## Physics model
 g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).
 

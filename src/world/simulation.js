@@ -5,38 +5,84 @@ const isWorld=w=>w?.kind=='world'?w:fail('Function Failure','expected a world fr
 const isVox=v=>v?.kind=='voxels'?v:fail('Function Failure','expected voxels from voxels()');
 const vec=(v,n,name)=>{const a=nums(v,name);if(a.length!=n)fail('Logic Error',`${name} needs ${n} numbers`);return a};
 function step(w,dt){
-  const e=w.items.filter(x=>x.alive);cost(1+e.length/10);
-  const g=w.gravity;
+  const e=w.items.filter(x=>x.alive),axes=w.props.dimensions;
+  const pairs=w.attraction||e.some(x=>x.radius>0)?e.length*(e.length-1)/2:0;
+  cost(1+e.length/10+w.springs.length/10+pairs/500);
+  const pull=(x,f)=>{if(!x.fixed)for(let i=0;i<axes;i++)x.velocity[i]+=f[i]*dt/x.mass};
+  const gap=(a,b)=>{const d=a.position.map((v,i)=>b.position[i]-v),size=Math.hypot(...d);return{size,n:size?d.map(v=>v/size):d.map((_,i)=>i?0:1)}};
+  for(const x of e)if(!x.fixed){
+    const speed=Math.hypot(...x.velocity),slow=Math.max(0,1-w.drag*speed*dt/x.mass);
+    for(let i=0;i<axes;i++)x.velocity[i]=(x.velocity[i]+(w.gravity[i]??0)*dt)*slow;
+  }
+  for(const s of w.springs){
+    const a=e.find(x=>x.name===s.a),b=e.find(x=>x.name===s.b);if(!a||!b)continue;
+    const{size,n}=gap(a,b),closing=n.reduce((t,v,i)=>t+v*(b.velocity[i]-a.velocity[i]),0),f=s.stiffness*(size-s.length)+s.damping*closing;
+    pull(a,n.map(v=>v*f));pull(b,n.map(v=>-v*f));
+  }
+  if(w.attraction)for(let i=0;i<e.length;i++)for(let j=i+1;j<e.length;j++){
+    const a=e[i],b=e[j],{size,n}=gap(a,b),f=w.attraction*a.mass*b.mass/Math.max(size,a.radius+b.radius,.001)**2;
+    pull(a,n.map(v=>v*f));pull(b,n.map(v=>-v*f));
+  }
+  for(const x of e)if(!x.fixed)for(let i=0;i<axes;i++)x.position[i]+=x.velocity[i]*dt;
+  // round bodies: push apart, then exchange momentum along the line between centers
+  if(pairs)for(let i=0;i<e.length;i++)for(let j=i+1;j<e.length;j++){
+    const a=e[i],b=e[j],reach=a.radius+b.radius;if(!a.radius||!b.radius)continue;
+    const{size,n}=gap(a,b),ia=a.fixed?0:1/a.mass,ib=b.fixed?0:1/b.mass;
+    if(size>=reach||!(ia+ib))continue;
+    const closing=n.reduce((t,v,k)=>t+v*(b.velocity[k]-a.velocity[k]),0),hit=closing<0?-(1+w.bounce)*closing/(ia+ib):0,push=(reach-size)/(ia+ib);
+    for(let k=0;k<axes;k++){a.position[k]-=n[k]*push*ia;b.position[k]+=n[k]*push*ib;a.velocity[k]-=n[k]*hit*ia;b.velocity[k]+=n[k]*hit*ib}
+    if(closing<0)w.props.collisions++;
+  }
   for(const x of e){
-    for(let i=0;i<w.props.dimensions;i++){x.velocity[i]+=(g[i]??0)*dt;x.position[i]+=x.velocity[i]*dt}
+    if(x.fixed)continue;
     // the ground is height 0 on the second axis
-    if(w.ground&&x.position[1]<0){x.position[1]=0;x.velocity[1]=-x.velocity[1]*w.bounce;const k=Math.max(0,1-w.friction*dt);for(let i=0;i<x.velocity.length;i++)if(i!=1)x.velocity[i]*=k}
+    if(w.ground&&x.position[1]<x.radius){x.position[1]=x.radius;if(x.velocity[1]<0)x.velocity[1]*=-w.bounce;const k=Math.max(0,1-w.friction*dt);for(let i=0;i<axes;i++)if(i!=1)x.velocity[i]*=k}
+    // walls: a box from 0 to the given size on each axis
+    if(w.walls)for(let i=0;i<axes;i++){const low=x.radius,high=w.walls[i]-x.radius;if(x.position[i]<low||x.position[i]>high){const under=x.position[i]<low;x.position[i]=under?low:high;if(under?x.velocity[i]<0:x.velocity[i]>0)x.velocity[i]*=-w.bounce}}
     for(const law of w.laws)law(view(x),dt);
   }
+  if(!e.every(x=>x.position.every(Number.isFinite)&&x.velocity.every(Number.isFinite)))fail('Logic Error','the simulation blew up, use a smaller step or softer springs');
   w.props.time+=dt;
 }
 // a law can change position and velocity of the entity it gets
 const view=x=>({name:x.name,mass:x.mass,position:x.position,velocity:x.velocity});
-const copy=w=>({kind:'world',props:{...w.props},gravity:[...w.gravity],ground:w.ground,bounce:w.bounce,friction:w.friction,laws:[...w.laws],items:w.items.map(x=>({...x,position:[...x.position],velocity:[...x.velocity]})),saved:[]});
+const copy=w=>({kind:'world',props:{...w.props},gravity:[...w.gravity],ground:w.ground,bounce:w.bounce,friction:w.friction,laws:[...w.laws],drag:w.drag,attraction:w.attraction,walls:w.walls,springs:w.springs.map(s=>({...s})),items:w.items.map(x=>({...x,position:[...x.position],velocity:[...x.velocity]})),saved:[]});
 const find=(w,name)=>isWorld(w).items.find(x=>x.name===name&&x.alive)??fail('Name Error',`there is no entity "${name}"`);
 def({
-  // world({ dimensions: 2, gravity: [0, -9.81], ground: true, bounce: 0.5, friction: 0 })
+  // world({ dimensions: 2, gravity: [0, -9.81], ground: true, bounce: 0.5, friction: 0, drag: 0, attraction: 0, walls: [20, 10] })
   world:(o={})=>{
-    dict(o,'world({ dimensions, gravity, ground, bounce, friction })');
+    dict(o,'world({ dimensions, gravity, ground, bounce, friction, drag, attraction, walls })');
+    const bounce=zero(o.bounce??0,'bounce');if(bounce>1)fail('Logic Error','bounce must be from 0 to 1');
     const d=whole(o.dimensions??2,'dimensions',1,8);
-    return{kind:'world',props:{time:0,dimensions:d},gravity:o.gravity===undefined?Array.from({length:d},(_,i)=>i==1?-9.81:0):vec(o.gravity,d,'gravity'),ground:o.ground===undefined?d>1:truthy(o.ground),bounce:zero(o.bounce??0,'bounce'),friction:zero(o.friction??0,'friction'),laws:[],items:[],saved:[]};
+    return{kind:'world',props:{time:0,dimensions:d,collisions:0},gravity:o.gravity===undefined?Array.from({length:d},(_,i)=>i==1?-9.81:0):vec(o.gravity,d,'gravity'),ground:o.ground===undefined?d>1:truthy(o.ground),bounce,drag:zero(o.drag??0,'drag'),attraction:zero(o.attraction??0,'attraction'),walls:o.walls===undefined?null:vec(o.walls,d,'walls'),springs:[],friction:zero(o.friction??0,'friction'),laws:[],items:[],saved:[]};
   },
   spawn:(w,name,o={})=>{
-    isWorld(w);dict(o,'spawn(world, name, { position, velocity, mass })');const d=w.props.dimensions;
+    isWorld(w);dict(o,'spawn(world, name, { position, velocity, mass, radius, fixed })');const d=w.props.dimensions;
     if(w.items.length>=500)fail('Logic Error','a world holds at most 500 entities');
     if(w.items.some(x=>x.alive&&x.name===name))fail('Logic Error',`"${name}" already exists`);
-    w.items.push({name:text(name,'name'),mass:pos(o.mass?.u=='kg'?o.mass.n:o.mass??1,'mass'),position:[...o.position===undefined?Array(d).fill(0):vec(o.position,d,'position')],velocity:[...o.velocity===undefined?Array(d).fill(0):vec(o.velocity,d,'velocity')],alive:true});
+    w.items.push({name:text(name,'name'),mass:pos(o.mass?.u=='kg'?o.mass.n:o.mass??1,'mass'),position:[...o.position===undefined?Array(d).fill(0):vec(o.position,d,'position')],velocity:[...o.velocity===undefined?Array(d).fill(0):vec(o.velocity,d,'velocity')],radius:zero(o.radius?.u=='m'?o.radius.n:o.radius??0,'radius'),fixed:truthy(o.fixed??false),alive:true});
     return w.items.length;
   },
   remove:(w,name)=>{find(w,name).alive=false},
   entity:(w,name)=>{const x=find(w,name);return{name:x.name,mass:x.mass,position:[...x.position],velocity:[...x.velocity]}},
   entities:w=>isWorld(w).items.filter(x=>x.alive).map(x=>x.name),
   push_entity:(w,name,impulse)=>{const x=find(w,name),f=vec(impulse,x.velocity.length,'impulse');x.velocity=x.velocity.map((v,i)=>v+f[i]/x.mass)},
+  // spring(world, a, b, stiffness, restLength, damping)
+  spring:(w,a,b,stiffness,length,damping=0)=>{
+    find(w,a);find(w,b);if(a===b)fail('Logic Error','a spring needs two different entities');
+    if(w.springs.length>=1000)fail('Logic Error','too many springs');
+    w.springs.push({a,b,stiffness:pos(stiffness,'stiffness'),length:zero(length?.u=='m'?length.n:length,'length'),damping:zero(damping,'damping')});
+  },
+  totals:w=>{
+    const e=isWorld(w).items.filter(x=>x.alive);
+    return out('totals',{momentum:Array.from({length:w.props.dimensions},(_,i)=>+e.reduce((s,x)=>s+x.mass*x.velocity[i],0).toFixed(9)),kinetic:e.reduce((s,x)=>s+x.mass*x.velocity.reduce((t,v)=>t+v*v,0)/2,0)},null);
+  },
+  // run the world and return the path of one entity, ready for canvas()
+  track:(w,name,seconds,points=40)=>{
+    find(w,name);const t=pos(seconds,'seconds'),n=whole(points,'points',2,200),path=[[...find(w,name).position]];
+    for(let i=1;i<n;i++){S.BUILTIN.simulate(w,t/(n-1));path.push([...find(w,name).position])}
+    return path;
+  },
   law:(w,fn)=>{isWorld(w);if(w.laws.length>=20)fail('Logic Error','too many laws');w.laws.push(func(fn,'law'))},
   simulate:(w,seconds,dt=0.01)=>{
     isWorld(w);const t=zero(seconds,'seconds'),h=pos(dt,'step'),n=Math.round(t/h);
@@ -48,7 +94,7 @@ def({
   multiverse:(worlds,seconds,dt=0.01)=>{const a=list(worlds,'worlds').map(isWorld);if(a.length>10)fail('Logic Error','at most 10 worlds');for(const w of a)S.BUILTIN.simulate(w,seconds,dt)},
   clone:w=>copy(isWorld(w)),
   snapshot:w=>{isWorld(w);if(w.saved.length>=100)fail('Logic Error','too many snapshots');cost(w.items.length/10);w.saved.push(copy(w));return w.saved.length-1},
-  rewind:(w,index)=>{const s=isWorld(w).saved[whole(index,'snapshot',0,99)]??fail('Logic Error','there is no such snapshot');const c=copy(s);w.items=c.items;w.props.time=c.props.time},
+  rewind:(w,index)=>{const s=isWorld(w).saved[whole(index,'snapshot',0,99)]??fail('Logic Error','there is no such snapshot');const c=copy(s);w.items=c.items;w.springs=c.springs;w.props=c.props},
   // random specks that move and fade
   particles:(count,speed,seconds,gravity=-9.81)=>{
     const n=whole(count,'count',1,5000),v=zero(speed,'speed'),t=zero(seconds,'seconds'),g=real(gravity,'gravity');cost(n/10);

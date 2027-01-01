@@ -1,0 +1,5 @@
+// a small body circling a heavy one
+let w = world({ gravity: [0, 0], ground: false, attraction: 1 })
+spawn(w, "sun", { mass: 1000, fixed: true })
+spawn(w, "moon", { position: [10, 0], velocity: [0, 10] })
+canvas(track(w, "moon", 6, 60), 25, 13)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0
+- New: collisions between round bodies, springs, air drag, mutual gravity, walls, fixed bodies.
+- New: `spring`, `totals`, `track`.
+- New: all 118 elements.
+- Changed: world `bounce` must now be from 0 to 1.
+
 ## 0.12.0
 - New: physics, fields, heat, fluids, optics, quantum, nuclear and radiation functions.
 - New: atoms, reaction balancing, kinetics, materials, life, earth, ocean and astronomy models.

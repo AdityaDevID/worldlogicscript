@@ -35,3 +35,13 @@ test('parallel programs', async () => {
   assert.deepStrictEqual(out.slice(0, 2), ['1', '2']);
   assert.match(out[2], /Name Error/);
 });
+
+ex('bounce', /a: \[0, 0\] b: \[2, 0\]\nmomentum: \[2, 0\] collisions: 1/);
+ex('spring', /rest height: 7\.51/);
+ex('orbit', /●/);
+test('orbit stays round', () => has('let w=world({gravity:[0,0],ground:false,attraction:1})\nspawn(w,"s",{mass:1000,fixed:true})\nspawn(w,"m",{position:[10,0],velocity:[0,10]})\nsimulate(w,60,0.01)\nlet p=entity(w,"m").position\nlet r=length(p)\nsay(r>9.8 && r<10.2)', /^true$/));
+test('balls rest on the ground without sinking', () => has('let w=world({})\nspawn(w,"a",{position:[0,3],radius:0.5})\nsimulate(w,5)\nsay(entity(w,"a").position[1])', /^0\.5$/));
+test('walls keep things inside', () => has('let w=world({gravity:[0,0],ground:false,bounce:1,walls:[10,10]})\nspawn(w,"a",{position:[5,5],velocity:[37,-23]})\nsimulate(w,10)\nlet p=entity(w,"a").position\nsay(p[0]>=0 && p[0]<=10 && p[1]>=0 && p[1]<=10)', /^true$/));
+test('rewind restores springs and counters', () => has('let w=world({ground:false})\nspawn(w,"a",{})\nspawn(w,"b",{position:[1,0]})\nsnapshot(w)\nspring(w,"a","b",1,1)\nrewind(w,0)\nsimulate(w,1)\nsay(entity(w,"a").position[0])', /^0$/));
+test('exploding spring is reported', () => has('let w=world({gravity:[0,0],ground:false})\nspawn(w,"a",{})\nspawn(w,"b",{position:[2,0]})\nspring(w,"a","b",100000000,1)\nsimulate(w,10,0.1)', /blew up/));
+test('heavy elements', () => has('molecule("UF6")\natom("Og")', /352\.0[\s\S]*atomic number 118/));

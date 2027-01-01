@@ -1,0 +1,7 @@
+// a weight hanging from a fixed hook
+let w = world({ ground: false })
+spawn(w, "hook", { position: [0, 10], fixed: true })
+spawn(w, "weight", { position: [0, 8], mass: 1 })
+spring(w, "hook", "weight", 20, 2, 1)
+simulate(w, 20)
+say("rest height:", round(entity(w, "weight").position[1] * 100) / 100)
