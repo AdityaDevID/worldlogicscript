@@ -27,3 +27,12 @@ test('every example runs', () => {
   const dir = path.join(__dirname, '..', 'examples');
   for (const f of fs.readdirSync(dir)) assert.doesNotMatch(runSWL(fs.readFileSync(path.join(dir, f), 'utf8')).text, /(Error|Failure) \(line/, f);
 });
+test('null saves, loads and has a type', () =>
+  is('say(tojson({a:null}), fromjson("null"), typeof(null))', /^\{"a":null\} null null$/));
+test('null never leaks a JavaScript error', () => {
+  for (const f of ['ohm', 'wave', 'support', 'population', 'ecosystem']) is(`${f}(null)`, /^Function Failure \(line 1\): this function cannot use/);
+});
+test('resting contact is not counted as collisions', () =>
+  is('let w=world({bounce:0.5})\nspawn(w,"base",{position:[0,1],radius:1,fixed:true})\nspawn(w,"b",{position:[0,3],radius:1})\nsimulate(w,10)\nsay(w.collisions)', /^0$/));
+test('impossibly thin support is an error', () =>
+  is(`let s=support({width:0.${'0'.repeat(200)}1m,material:"steel"})\nplace(building("b",{mass:1kg}),s)`, /too thin/));

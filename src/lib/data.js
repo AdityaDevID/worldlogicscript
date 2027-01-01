@@ -8,6 +8,7 @@ const logs=()=>S.logs??=new Map();
 function clean(v,d=0){
   cost(.05);
   if(d>20)fail('Logic Error','the data is nested too deeply');
+  if(v===null)return null;
   if(v?.u)return{value:v.n,unit:v.u};
   if(typeof v=='number'||typeof v=='string'||typeof v=='boolean')return v;
   if(Array.isArray(v))return v.map(x=>clean(x,d+1));
@@ -17,7 +18,8 @@ function clean(v,d=0){
 }
 function load(v,d=0){
   cost(.05);
-  if(d>20||v===null)fail('Logic Error','this data cannot be loaded');
+  if(v===null)return null;
+  if(d>20)fail('Logic Error','this data cannot be loaded');
   if(Array.isArray(v))return v.map(x=>load(x,d+1));
   if(typeof v!='object')return v;
   return Object.fromEntries(Object.entries(v).map(([k,x])=>[k=='kind'||k=='__proto__'?'_'+k:k,load(x,d+1)]));
@@ -38,7 +40,7 @@ def({
   decimals:(value,places)=>+real(value,'value').toFixed(whole(places,'places',0,12)),
   percenterror:(measured,actual)=>{const a=real(actual,'actual');if(!a)fail('Logic Error','actual cannot be zero');return Math.abs((real(measured,'measured')-a)/a)*100},
   assert:(ok,message='assert failed')=>{if(!truthy(ok))fail('Logic Error',fmt(message))},
-  typeof:v=>Array.isArray(v)?'list':isDict(v)?'object':v?.u?'quantity':v?.kind?v.kind:typeof v=='boolean'?'boolean':typeof v=='string'?'text':typeof v,
+  typeof:v=>v===null?'null':Array.isArray(v)?'list':isDict(v)?'object':v?.u?'quantity':v?.kind?v.kind:typeof v=='boolean'?'boolean':typeof v=='string'?'text':typeof v,
   validate:(data,shape)=>{
     dict(data,'validate(object, { name: "type" })');dict(shape,'validate(object, { name: "type" })');
     const bad=[];

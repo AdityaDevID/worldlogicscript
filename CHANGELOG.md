@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.1
+- Fixed: `null` could not be saved with `tojson`, loaded with `fromjson`, or named by `typeof`.
+- Fixed: passing `null` to some functions showed a raw JavaScript message.
+- Fixed: resting bodies were counted as collisions.
+- Fixed: an extremely thin support showed `Infinity`.
+
 ## 0.18.0
 - New: `break`, `continue`, `null`, and `\"` `\\` `\n` `\t` inside text.
 - Fixed: very small masses and sizes (below `1e-9`) were rejected.

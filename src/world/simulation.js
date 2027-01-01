@@ -4,6 +4,7 @@ const { fail, isDict, truthy, kit:{def,real,pos,zero,whole,list,nums,dict,func,t
 const isWorld=w=>w?.kind=='world'?w:fail('Function Failure','expected a world from world()');
 const isVox=v=>v?.kind=='voxels'?v:fail('Function Failure','expected voxels from voxels()');
 const vec=(v,n,name)=>{const a=nums(v,name);if(a.length!=n)fail('Logic Error',`${name} needs ${n} numbers`);return a};
+const resting=(w,dt)=>2*Math.hypot(...w.gravity)*dt+1e-9;
 // first moment in [0,limit] when two separate, approaching round bodies touch (null if never)
 function impact(a,b,limit){
   const reach=a.radius+b.radius;let qa=0,qb=0,qc=-reach*reach;
@@ -34,7 +35,7 @@ function move(w,e,dt,hits){
     const ia=a.fixed?0:1/a.mass,ib=b.fixed?0:1/b.mass;
     const closing=u.reduce((s,v,k)=>s+v*((b.fixed?0:b.velocity[k])-(a.fixed?0:a.velocity[k])),0),j=-(1+w.bounce)*closing/(ia+ib);
     for(let k=0;k<axes;k++){a.velocity[k]-=u[k]*j*ia;b.velocity[k]+=u[k]*j*ib}
-    w.props.collisions++;hits.add(a);hits.add(b);
+    if(closing<-resting(w,dt))w.props.collisions++;hits.add(a);hits.add(b);
   }
   go(left);
 }
@@ -69,7 +70,8 @@ function step(w,dt){
     if(size>=reach||!(ia+ib))continue;
     const closing=n.reduce((t,v,k)=>t+v*(b.velocity[k]-a.velocity[k]),0),hit=closing<0?-(1+w.bounce)*closing/(ia+ib):0,push=(reach-size)/(ia+ib);
     for(let k=0;k<axes;k++){a.position[k]-=n[k]*push*ia;b.position[k]+=n[k]*push*ib;a.velocity[k]-=n[k]*hit*ia;b.velocity[k]+=n[k]*hit*ib}
-    if(closing<0)w.props.collisions++;
+    // bodies that only rest on each other are not new collisions
+    if(closing<-resting(w,dt))w.props.collisions++;
   }
   for(const x of e){
     if(x.fixed)continue;

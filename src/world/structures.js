@@ -5,6 +5,7 @@ const MAT={steel:{s:250e6,E:200e9},concrete:{s:30e6,E:30e9},wood:{s:40e6,E:11e9}
 function check(s){
   const m=MAT[s.material],w=s.props.width.n,h=s.props.height.n,W=s.load*9.81;
   const stress=W/(w*w),crit=Math.PI**2*m.E*(w**4/12)/(2*h)**2;
+  if(!Number.isFinite(stress))fail('Logic Error','this support is too thin to calculate');
   const min=Math.max(Math.sqrt(W/m.s),(12*W*4*h*h/(Math.PI**2*m.E))**.25);
   return{stress,strength:m.s,buckle:W>crit,broken:stress>m.s||W>crit,min};
 }

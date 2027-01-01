@@ -99,7 +99,9 @@ function run(n,env){
     case'call':{
       const f=run(a,env),args=b.map(x=>run(x,env));S.line=c;
       if(typeof f!='function')fail('Function Failure','this is not a function');
-      const r=f(...args);return r===undefined?'':r;
+      let r;
+      try{r=f(...args)}catch(x){if(x instanceof TypeError)fail('Function Failure','this function cannot use these values (check for null or a missing value)');throw x}
+      return r===undefined?'':r;
     }
     case'let':env.v[a]=run(b,env);return;
     case'block':{const e=child(env);for(const s of a)run(s,e);return}
