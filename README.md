@@ -4,7 +4,7 @@
 
 **Write a world. Run it. See if it stands.**
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.19.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
+![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.20.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
 
 </div>
 
@@ -39,6 +39,13 @@ place(tower, leg)   // → COLLAPSED, with a tip to fix it
 ```bash
 git clone https://github.com/adityadevid/worldlogicscript.git
 cd worldlogicscript
+```
+
+**Install from npm:**
+```bash
+npm install -g worldlogicscript
+swl              # interactive prompt, .exit to leave
+swl file.swl     # run a file
 ```
 
 **Command line** (Node.js 20+, also works in Termux):

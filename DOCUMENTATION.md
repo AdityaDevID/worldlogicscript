@@ -327,3 +327,16 @@ seed(7)
 say(chance(0.5), random(1, 10))
 particles(100, 5, 2)
 ```
+
+## Interactive prompt (0.20.0)
+
+Run `swl` with no file. Variables stay until you leave.
+
+```
+swl> let h = 10m
+swl> h / 2
+5 m
+swl> .exit
+```
+
+Commands: `.help`, `.reset`, `.exit`. A line with an open bracket continues on the next line.

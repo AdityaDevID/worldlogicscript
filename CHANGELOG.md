@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.20.0
+- New: `swl` without a file opens an interactive prompt. Also `swl --version` and `swl --help`.
+- New: misspelled names and properties get a "Did you mean" suggestion.
+
 ## 0.19.0
 - New: `seed(n)` makes `chance`, `evolve`, `particles` and other random functions repeatable.
 - Fixed: stacked bodies in `world` sank into each other and never came fully to rest.
