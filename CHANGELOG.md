@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.0
+- New: `seed(n)` makes `chance`, `evolve`, `particles` and other random functions repeatable.
+- Fixed: stacked bodies in `world` sank into each other and never came fully to rest.
+- Fixed: `typeof()`, `debug()` and missing entity names showed `undefined`.
+- Changed: `law` functions now run after all contacts are resolved.
+- Changed: very slow ground rebounds (below `4 * gravity * step`) now stop instead of jittering.
+
 ## 0.18.1
 - Fixed: `null` could not be saved with `tojson`, loaded with `fromjson`, or named by `typeof`.
 - Fixed: passing `null` to some functions showed a raw JavaScript message.

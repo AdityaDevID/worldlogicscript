@@ -36,3 +36,20 @@ test('resting contact is not counted as collisions', () =>
   is('let w=world({bounce:0.5})\nspawn(w,"base",{position:[0,1],radius:1,fixed:true})\nspawn(w,"b",{position:[0,3],radius:1})\nsimulate(w,10)\nsay(w.collisions)', /^0$/));
 test('impossibly thin support is an error', () =>
   is(`let s=support({width:0.${'0'.repeat(200)}1m,material:"steel"})\nplace(building("b",{mass:1kg}),s)`, /too thin/));
+test('stacked bodies rest without sinking', () => {
+  for (const bounce of [0, 0.5]) is(`let w=world({bounce:${bounce}})\nfor(let i=0;i<5;i+=1){spawn(w,"b"+i,{position:[0,1+2*i],radius:1})}\nsimulate(w,10)\nsay(entity(w,"b4").position, entity(w,"b4").velocity, w.collisions)`, /^\[0, 9\] \[0, 0\] 0$/);
+});
+test('a dropped ball settles on another', () =>
+  is('let w=world({bounce:0.3})\nspawn(w,"a",{position:[0,1],radius:1})\nspawn(w,"b",{position:[0,6],radius:1,mass:3})\nsimulate(w,20)\nsay(entity(w,"a").position, entity(w,"b").position, entity(w,"b").velocity)', /^\[0, 1\] \[0, 3\] \[0, 0\]$/));
+test('seed repeats random results', () => {
+  const src = 'seed(7)\nsay(chance(0.5), random(1,1000))\nparticles(50,5,1)\nevolve({size:50,generations:5})';
+  assert.strictEqual(runSWL(src).text, runSWL(src).text);
+  assert.notStrictEqual(runSWL(src).text, runSWL(src.replace('seed(7)', 'seed(8)')).text);
+  is('seed(1.5)', /Logic Error/);
+});
+test('missing values are named clearly', () => {
+  is('typeof()', /needs a value/);
+  is('remove(world())', /name must be text/);
+});
+test('an off-center ball falls and pushes the lower one the other way', () =>
+  is('let w=world({bounce:0})\nspawn(w,"a",{position:[0,1],radius:1})\nspawn(w,"b",{position:[0.01,3],radius:1})\nsimulate(w,3)\nlet a=entity(w,"a")\nlet b=entity(w,"b")\nsay(a.position[0]<0, b.position[0]>1, b.position[1]<1.1, totals(w).momentum[0]<0.001 && totals(w).momentum[0]>0-0.001)', /true true true true$/));

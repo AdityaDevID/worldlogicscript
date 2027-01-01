@@ -39,7 +39,7 @@ def({
     const value=c.map(()=>0),count=c.map(()=>0);
     for(let i=0;i<n;i++){
       let k=i<c.length?i:value.indexOf(Math.max(...value));
-      if(i>=c.length&&Math.random()<0.1)k=Math.floor(Math.random()*c.length);
+      if(i>=c.length&&S.random()<0.1)k=Math.floor(S.random()*c.length);
       const r=real(reward(c[k]),'reward');value[k]+=(r-value[k])/++count[k];
     }
     const k=value.indexOf(Math.max(...value.map((v,i)=>count[i]?v:-Infinity)));

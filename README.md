@@ -4,7 +4,7 @@
 
 **Write a world. Run it. See if it stands.**
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.18.1-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
+![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.19.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
 
 </div>
 

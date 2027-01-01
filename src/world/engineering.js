@@ -27,7 +27,7 @@ def({
   structure:(name,material)=>({kind:'structure',name:text(name,'name'),props:{strength:pick(S.MATERIAL,material,'materials')[2]||1,health:100,destroyed:false}}),
   sensor:(name,value,noise=0)=>{
     const v=real(value,'value'),n=zero(noise,'noise');
-    return out('sensor',{name:text(name,'name'),reading:v+(Math.random()*2-1)*n},null);
+    return out('sensor',{name:text(name,'name'),reading:v+(S.random()*2-1)*n},null);
   },
   robot:(x=0,y=0)=>({kind:'robot',props:{x:real(x,'x'),y:real(y,'y'),heading:0,travelled:0}}),
   turn:(r,deg)=>{if(r?.kind!='robot')fail('Function Failure','use turn(robot, degrees)');return r.props.heading=((r.props.heading+real(deg,'degrees'))%360+360)%360},

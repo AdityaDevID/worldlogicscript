@@ -7,7 +7,7 @@ const { Err, check, fmt, lex, parse, run, child, BUILTIN } = S;
 function runSWL(src){
   S.line=1;S.out=[];S.placed=[];S.steps=S.depth=0;
   S.events=new Map();S.timers=[];S.clock=0;S.advancing=false;
-  S.resetGPU();S.modules=new Map();S.loaded=new Set();S.logs=new Map();S.pins=new Map();S.work=0;
+  S.resetGPU();S.modules=new Map();S.loaded=new Set();S.logs=new Map();S.pins=new Map();S.random=Math.random;S.work=0;
   const env=child(null);S.env=env;
   Object.assign(env.v,BUILTIN,{steel:'steel',concrete:'concrete',wood:'wood'});
   try{

@@ -39,7 +39,13 @@ const plain=(v,name)=>{const[n,u]=num(v);if(u||!Number.isFinite(n))fail('Unit Er
 const body=(b,use)=>{if(b?.kind!='building')fail('Function Failure',`use ${use}`);return b.props.mass.n};
 const BUILTIN={};
 Object.assign(BUILTIN, {
+  // seed(n): every random function after this gives the same results each run
+  seed:n=>{
+    const[v,u]=num(n);if(u||!Number.isInteger(v)||v<0||v>1e9)fail('Logic Error','seed must be a whole number from 0 to 1000000000');
+    let s=v%2147483646+1;for(let i=0;i<3;i++)s=s*48271%2147483647;
+    S.random=()=>(s=s*48271%2147483647)/2147483647;
+  },
   say:(...a)=>{if(S.out.length>200)fail('Logic Error','too many say() lines');S.out.push(a.map(fmt).join(' '))}
 });
-Object.assign(S,{Err,fail,Q,num,fmt,isDict,truthy,positive,free,two,plain,body,BUILTIN,line:1,out:[],placed:[],steps:0,depth:0});
+Object.assign(S,{Err,fail,Q,num,fmt,isDict,truthy,positive,free,two,plain,body,BUILTIN,random:Math.random,line:1,out:[],placed:[],steps:0,depth:0});
 })(globalThis.SWL ||= {});

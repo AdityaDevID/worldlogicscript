@@ -33,7 +33,7 @@ def({
     let p=real(o.frequency??0.5,'frequency');
     if(p<0||p>1)fail('Logic Error','frequency must be from 0 to 1');
     cost(N*g/100);
-    for(let i=0;i<g;i++){const q=p*s/(p*s+1-p);let k=0;for(let j=0;j<N;j++)if(Math.random()<q)k++;p=k/N}
+    for(let i=0;i<g;i++){const q=p*s/(p*s+1-p);let k=0;for(let j=0;j<N;j++)if(S.random()<q)k++;p=k/N}
     return out('evolution',{frequency:p,fixed:p===1,lost:p===0});
   },
   hardyweinberg:p=>{const x=real(p,'frequency');if(x<0||x>1)fail('Logic Error','frequency must be from 0 to 1');return out('hardyweinberg',{AA:x*x,Aa:2*x*(1-x),aa:(1-x)**2})},

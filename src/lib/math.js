@@ -32,7 +32,7 @@ Object.assign(BUILTIN, {
   random:(a,b)=>{
     const x=plain(a,'min'),y=plain(b,'max');
     if(!Number.isInteger(x)||!Number.isInteger(y)||x>y)fail('Logic Error','random(min, max) needs whole numbers, min first');
-    return x+Math.floor(Math.random()*(y-x+1));
+    return x+Math.floor(S.random()*(y-x+1));
   }
 });
 })(globalThis.SWL ||= {});

@@ -4,16 +4,18 @@ const { fail, isDict, truthy, kit:{def,real,pos,zero,whole,list,nums,dict,func,t
 const isWorld=w=>w?.kind=='world'?w:fail('Function Failure','expected a world from world()');
 const isVox=v=>v?.kind=='voxels'?v:fail('Function Failure','expected voxels from voxels()');
 const vec=(v,n,name)=>{const a=nums(v,name);if(a.length!=n)fail('Logic Error',`${name} needs ${n} numbers`);return a};
-const resting=(w,dt)=>2*Math.hypot(...w.gravity)*dt+1e-9;
+const resting=(w,dt)=>4*Math.hypot(...w.gravity)*dt+1e-9;
 // first moment in [0,limit] when two separate, approaching round bodies touch (null if never)
-function impact(a,b,limit){
+function impact(a,b,limit,rest){
   const reach=a.radius+b.radius;let qa=0,qb=0,qc=-reach*reach;
   for(let k=0;k<a.position.length;k++){
     const p=b.position[k]-a.position[k],v=(b.fixed?0:b.velocity[k])-(a.fixed?0:a.velocity[k]);
     qa+=v*v;qb+=p*v;qc+=p*p;
   }
-  const disc=qb*qb-qa*qc;
+  const disc=qb*qb-qa*qc,slow=rest*limit<reach/2?rest:0;
   if(qc<=0||qb>=0||disc<0)return null;
+  // slow resting contact is handled by the contact step, not as an impact
+  if(slow&&-qb/Math.sqrt(qc+reach*reach)<=slow)return null;
   const t=qc/(-qb+Math.sqrt(disc));
   return t<=limit?t:null;
 }
@@ -26,7 +28,7 @@ function move(w,e,dt,hits){
     let first=null;
     for(let i=0;i<solid.length;i++)for(let j=i+1;j<solid.length;j++){
       const a=solid[i],b=solid[j];if(a.fixed&&b.fixed)continue;
-      const t=impact(a,b,left);if(t!==null&&(!first||t<first.t))first={t,a,b};
+      const t=impact(a,b,left,resting(w,dt));if(t!==null&&(!first||t<first.t))first={t,a,b};
     }
     if(!first)break;
     if(n)cost(solid.length*solid.length/1000);
@@ -63,16 +65,6 @@ function step(w,dt){
   const free=x=>!x.fixed&&!w.drag&&!w.attraction&&!w.springs.some(s=>s.a===x.name||s.b===x.name);
   const exact=new Set(e.filter(x=>free(x)&&!hits.has(x)));
   for(const x of exact)for(let i=0;i<axes;i++)x.position[i]-=(w.gravity[i]??0)*dt*dt/2;
-  // round bodies: push apart, then exchange momentum along the line between centers
-  if(pairs)for(let i=0;i<e.length;i++)for(let j=i+1;j<e.length;j++){
-    const a=e[i],b=e[j],reach=a.radius+b.radius;if(!a.radius||!b.radius)continue;
-    const{size,n}=gap(a,b),ia=a.fixed?0:1/a.mass,ib=b.fixed?0:1/b.mass;
-    if(size>=reach||!(ia+ib))continue;
-    const closing=n.reduce((t,v,k)=>t+v*(b.velocity[k]-a.velocity[k]),0),hit=closing<0?-(1+w.bounce)*closing/(ia+ib):0,push=(reach-size)/(ia+ib);
-    for(let k=0;k<axes;k++){a.position[k]-=n[k]*push*ia;b.position[k]+=n[k]*push*ib;a.velocity[k]-=n[k]*hit*ia;b.velocity[k]+=n[k]*hit*ib}
-    // bodies that only rest on each other are not new collisions
-    if(closing<-resting(w,dt))w.props.collisions++;
-  }
   for(const x of e){
     if(x.fixed)continue;
     // the ground is height 0 on the second axis
@@ -80,18 +72,41 @@ function step(w,dt){
       // speed at the moment of touching, not after sinking below the ground
       const g=w.gravity[1]??0;
       if(exact.has(x)&&g<0&&x.velocity[1]<0)x.velocity[1]=-Math.sqrt(Math.max(0,x.velocity[1]**2+2*g*(x.radius-x.position[1])));
-      x.position[1]=x.radius;if(x.velocity[1]<0)x.velocity[1]*=-w.bounce;const k=Math.max(0,1-w.friction*dt);for(let i=0;i<axes;i++)if(i!=1)x.velocity[i]*=k}
+      x.position[1]=x.radius;if(x.velocity[1]<0){x.velocity[1]*=-w.bounce;if(x.velocity[1]<=resting(w,dt))x.velocity[1]=0}const k=Math.max(0,1-w.friction*dt);for(let i=0;i<axes;i++)if(i!=1)x.velocity[i]*=k}
     // walls: a box from 0 to the given size on each axis
     if(w.walls)for(let i=0;i<axes;i++){const low=x.radius,high=w.walls[i]-x.radius;if(x.position[i]<low||x.position[i]>high){const under=x.position[i]<low;x.position[i]=under?low:high;if(under?x.velocity[i]<0:x.velocity[i]>0)x.velocity[i]*=-w.bounce}}
-    for(const law of w.laws)law(view(x),dt);
   }
+  // round bodies: push apart, then exchange momentum along the line between centers.
+  // Lower pairs go first, and a body held by the ground or a fixed body holds up the one resting on it.
+  if(pairs){
+    const g=Math.hypot(...w.gravity),up=w.gravity.map(v=>g?-v/g:0),height=x=>x.position.reduce((t,v,k)=>t+v*up[k],0);
+    const held=new Set(e.filter(x=>x.fixed||(g&&w.ground&&x.position[1]<=x.radius+1e-9&&Math.abs(x.velocity[1])<=resting(w,dt))));
+    const solid=e.filter(x=>x.radius>0).sort((a,b)=>height(a)-height(b));
+    for(let i=0;i<solid.length;i++)for(let j=i+1;j<solid.length;j++){
+      const a=solid[i],b=solid[j],reach=a.radius+b.radius;
+      const{size,n}=gap(a,b);if(size>=reach)continue;
+      const closing=n.reduce((t,v,k)=>t+v*(b.velocity[k]-a.velocity[k]),0),slow=g&&closing>=-resting(w,dt);
+      const lift=n.reduce((t,v,k)=>t+v*up[k],0),onA=slow&&held.has(a)&&lift>.5,onB=slow&&held.has(b)&&lift<-.5;
+      const ia=a.fixed?0:1/a.mass,ib=b.fixed?0:1/b.mass;
+      // a held body cannot be pushed into its support, but it can still slide sideways
+      const side=n.map((v,k)=>v-lift*up[k]),da=onA?side:n,db=onB?side:n;
+      const give=ia*da.reduce((t,v,k)=>t+v*n[k],0)+ib*db.reduce((t,v,k)=>t+v*n[k],0);
+      if(!(give>1e-12))continue;
+      const hit=closing<0?-(1+(slow?0:w.bounce))*closing/give:0,push=(reach-size)/give;
+      for(let k=0;k<axes;k++){a.position[k]-=da[k]*push*ia;b.position[k]+=db[k]*push*ib;a.velocity[k]-=da[k]*hit*ia;b.velocity[k]+=db[k]*hit*ib}
+      if(onA)held.add(b);if(onB)held.add(a);
+      // bodies that only rest on each other are not new collisions
+      if(closing<-resting(w,dt))w.props.collisions++;
+    }
+  }
+  for(const x of e)if(!x.fixed)for(const law of w.laws)law(view(x),dt);
   if(!e.every(x=>x.position.every(Number.isFinite)&&x.velocity.every(Number.isFinite)))fail('Logic Error','the simulation blew up, use a smaller step or softer springs');
   w.props.time+=dt;
 }
 // a law can change position and velocity of the entity it gets
 const view=x=>({name:x.name,mass:x.mass,position:x.position,velocity:x.velocity});
 const copy=w=>({kind:'world',props:{...w.props},gravity:[...w.gravity],ground:w.ground,bounce:w.bounce,friction:w.friction,laws:[...w.laws],drag:w.drag,attraction:w.attraction,walls:w.walls,springs:w.springs.map(s=>({...s})),items:w.items.map(x=>({...x,position:[...x.position],velocity:[...x.velocity]})),saved:[]});
-const find=(w,name)=>isWorld(w).items.find(x=>x.name===name&&x.alive)??fail('Name Error',`there is no entity "${name}"`);
+const find=(w,name)=>(isWorld(w),text(name,'name'),w.items.find(x=>x.name===name&&x.alive))??fail('Name Error',`there is no entity "${name}"`);
 def({
   // world({ dimensions: 2, gravity: [0, -9.81], ground: true, bounce: 0.5, friction: 0, drag: 0, attraction: 0, walls: [20, 10] })
   world:(o={})=>{
@@ -143,7 +158,7 @@ def({
   particles:(count,speed,seconds,gravity=-9.81)=>{
     const n=whole(count,'count',1,5000),v=zero(speed,'speed'),t=zero(seconds,'seconds'),g=real(gravity,'gravity');cost(n/10);
     let far=0,high=0;
-    for(let i=0;i<n;i++){const a=Math.random()*2*Math.PI,s=Math.random()*v,x=Math.cos(a)*s*t,y=Math.sin(a)*s*t+g*t*t/2;far=Math.max(far,Math.abs(x));high=Math.max(high,y)}
+    for(let i=0;i<n;i++){const a=S.random()*2*Math.PI,s=S.random()*v,x=Math.cos(a)*s*t,y=Math.sin(a)*s*t+g*t*t/2;far=Math.max(far,Math.abs(x));high=Math.max(high,y)}
     return out('particles',{count:n,spread:far,highest:high});
   },
   voxels:(x,y,z)=>({kind:'voxels',size:[x,y,z].map(v=>whole(v,'size',1,64)),cells:new Map(),props:{count:0}}),

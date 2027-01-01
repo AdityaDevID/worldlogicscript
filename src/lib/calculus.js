@@ -76,6 +76,6 @@ def({
   choose:(n,k)=>{const a=whole(n,'n',0,1000);return Math.round(choose(a,whole(k,'k',0,a)))},
   binomial:(n,k,p)=>{const a=whole(n,'n',0,1000),b=whole(k,'k',0,a),q=real(p,'p');if(q<0||q>1)fail('Logic Error','p must be from 0 to 1');return choose(a,b)*q**b*(1-q)**(a-b)},
   normal:(x,mean=0,dev=1)=>{const d=pos(dev,'deviation'),z=(real(x,'x')-real(mean,'mean'))/d;return Math.exp(-z*z/2)/(d*Math.sqrt(2*Math.PI))},
-  chance:p=>{const q=real(p,'p');if(q<0||q>1)fail('Logic Error','p must be from 0 to 1');return Math.random()<q}
+  chance:p=>{const q=real(p,'p');if(q<0||q>1)fail('Logic Error','p must be from 0 to 1');return S.random()<q}
 });
 })(globalThis.SWL ||= {});

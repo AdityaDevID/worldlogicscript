@@ -16,7 +16,7 @@ def({
   qubit:(a,b)=>{
     const x=+a,y=+b,n=x*x+y*y;
     if(typeof a!='number'||typeof b!='number'||!(n>0)||!Number.isFinite(n))fail('Logic Error','use qubit(a, b) with two plain numbers, not both zero');
-    return out('qubit',{zero:x*x/n,one:y*y/n,measured:Math.random()<x*x/n?0:1});
+    return out('qubit',{zero:x*x/n,one:y*y/n,measured:S.random()<x*x/n?0:1});
   }
 });
 })(globalThis.SWL ||= {});

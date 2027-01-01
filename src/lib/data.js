@@ -40,7 +40,7 @@ def({
   decimals:(value,places)=>+real(value,'value').toFixed(whole(places,'places',0,12)),
   percenterror:(measured,actual)=>{const a=real(actual,'actual');if(!a)fail('Logic Error','actual cannot be zero');return Math.abs((real(measured,'measured')-a)/a)*100},
   assert:(ok,message='assert failed')=>{if(!truthy(ok))fail('Logic Error',fmt(message))},
-  typeof:v=>v===null?'null':Array.isArray(v)?'list':isDict(v)?'object':v?.u?'quantity':v?.kind?v.kind:typeof v=='boolean'?'boolean':typeof v=='string'?'text':typeof v,
+  typeof:v=>v===undefined?fail('Function Failure','typeof() needs a value'):v===null?'null':Array.isArray(v)?'list':isDict(v)?'object':v?.u?'quantity':v?.kind?v.kind:typeof v=='boolean'?'boolean':typeof v=='string'?'text':typeof v,
   validate:(data,shape)=>{
     dict(data,'validate(object, { name: "type" })');dict(shape,'validate(object, { name: "type" })');
     const bad=[];
@@ -53,7 +53,7 @@ def({
     try{return{ok:true,value:func(fn,'attempt')(...args),error:''}}
     catch(e){if(!(e instanceof S.Err)||/never stops|too much|too many/.test(e.msg))throw e;S.depth=depth;return{ok:false,value:'',error:`${e.type}: ${e.msg}`}}
   },
-  debug:(label,value)=>S.BUILTIN.say(`[debug] ${fmt(label)} (${S.BUILTIN.typeof(value)}) =`,value),
+  debug:(label,value)=>value===undefined?fail('Function Failure','debug(label, value) needs a value'):S.BUILTIN.say(`[debug] ${fmt(label)} (${S.BUILTIN.typeof(value)}) =`,value),
   resources:()=>({steps:S.steps,timers:S.timers.length,records:[...logs().values()].reduce((s,a)=>s+a.length,0),output:S.out.length}),
   forget:name=>logs().delete(text(name,'name')),
   record:(name,value)=>{

@@ -317,3 +317,13 @@ say("She said \"hi\"")        // also \\ \n \t
 
 - A body whose only force is gravity (no drag, attraction or spring) follows `x + v*t + g*t*t/2`.
 - Collisions need a `radius` on both bodies. At most 50 impacts are resolved per step.
+
+## Repeatable randomness (0.19.0)
+
+`seed(n)`: `n` is a whole number from 0 to 1000000000 (no unit). Every random function called after it gives the same results on each run.
+
+```
+seed(7)
+say(chance(0.5), random(1, 10))
+particles(100, 5, 2)
+```
