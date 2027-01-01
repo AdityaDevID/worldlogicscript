@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.1
+- Fixed: on the GPU, `pow` of a negative number with a fractional power and `log` of a negative number gave a number instead of an error.
+- `gpu-test.html` now checks answers on your device, not only speed.
+
 ## 0.17.0
 - New: GPU computing with WebGL2 (`gpumap`, `gpusum`, `gpumatmul`, `gpuinfo`) with a CPU fallback.
 - New: `gpu-test.html` to check results and speed on your device.

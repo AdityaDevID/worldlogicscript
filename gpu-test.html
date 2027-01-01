@@ -6,46 +6,46 @@
 <h2>GPU test</h2>
 <button id="run">Run test</button>
 <pre id="log"></pre>
-<script src="src/core.js?v=0.17.0"></script>
-<script src="src/lexer.js?v=0.17.0"></script>
-<script src="src/parser.js?v=0.17.0"></script>
-<script src="src/runtime.js?v=0.17.0"></script>
-<script src="src/lib/kit.js?v=0.17.0"></script>
-<script src="src/lib/math.js?v=0.17.0"></script>
-<script src="src/lib/calculus.js?v=0.17.0"></script>
-<script src="src/lib/logic.js?v=0.17.0"></script>
-<script src="src/lib/ai.js?v=0.17.0"></script>
-<script src="src/lib/data.js?v=0.17.0"></script>
-<script src="src/lib/events.js?v=0.17.0"></script>
-<script src="src/lib/geometry.js?v=0.17.0"></script>
-<script src="src/lib/modules.js?v=0.17.0"></script>
-<script src="src/world/structures.js?v=0.17.0"></script>
-<script src="src/world/mechanics.js?v=0.17.0"></script>
-<script src="src/world/machines.js?v=0.17.0"></script>
-<script src="src/world/matter.js?v=0.17.0"></script>
-<script src="src/world/electric.js?v=0.17.0"></script>
-<script src="src/world/waves.js?v=0.17.0"></script>
-<script src="src/world/space.js?v=0.17.0"></script>
-<script src="src/world/nature.js?v=0.17.0"></script>
-<script src="src/world/life.js?v=0.17.0"></script>
-<script src="src/world/physics.js?v=0.17.0"></script>
-<script src="src/world/quantum.js?v=0.17.0"></script>
-<script src="src/world/chemistry.js?v=0.17.0"></script>
-<script src="src/world/biosphere.js?v=0.17.0"></script>
-<script src="src/world/earth.js?v=0.17.0"></script>
-<script src="src/world/engineering.js?v=0.17.0"></script>
-<script src="src/world/simulation.js?v=0.17.0"></script>
-<script src="src/world/advanced.js?v=0.17.0"></script>
-<script src="src/world/advanced2.js?v=0.17.0"></script>
-<script src="src/deep/common.js?v=0.17.0"></script>
-<script src="src/deep/physics.js?v=0.17.0"></script>
-<script src="src/deep/matter.js?v=0.17.0"></script>
-<script src="src/deep/nature.js?v=0.17.0"></script>
-<script src="src/deep/engine.js?v=0.17.0"></script>
-<script src="src/deep/logic.js?v=0.17.0"></script>
-<script src="src/deep/system.js?v=0.17.0"></script>
-<script src="src/deep/gpu.js?v=0.17.0"></script>
-<script src="src/interpreter.js?v=0.17.0"></script>
+<script src="src/core.js?v=0.17.1"></script>
+<script src="src/lexer.js?v=0.17.1"></script>
+<script src="src/parser.js?v=0.17.1"></script>
+<script src="src/runtime.js?v=0.17.1"></script>
+<script src="src/lib/kit.js?v=0.17.1"></script>
+<script src="src/lib/math.js?v=0.17.1"></script>
+<script src="src/lib/calculus.js?v=0.17.1"></script>
+<script src="src/lib/logic.js?v=0.17.1"></script>
+<script src="src/lib/ai.js?v=0.17.1"></script>
+<script src="src/lib/data.js?v=0.17.1"></script>
+<script src="src/lib/events.js?v=0.17.1"></script>
+<script src="src/lib/geometry.js?v=0.17.1"></script>
+<script src="src/lib/modules.js?v=0.17.1"></script>
+<script src="src/world/structures.js?v=0.17.1"></script>
+<script src="src/world/mechanics.js?v=0.17.1"></script>
+<script src="src/world/machines.js?v=0.17.1"></script>
+<script src="src/world/matter.js?v=0.17.1"></script>
+<script src="src/world/electric.js?v=0.17.1"></script>
+<script src="src/world/waves.js?v=0.17.1"></script>
+<script src="src/world/space.js?v=0.17.1"></script>
+<script src="src/world/nature.js?v=0.17.1"></script>
+<script src="src/world/life.js?v=0.17.1"></script>
+<script src="src/world/physics.js?v=0.17.1"></script>
+<script src="src/world/quantum.js?v=0.17.1"></script>
+<script src="src/world/chemistry.js?v=0.17.1"></script>
+<script src="src/world/biosphere.js?v=0.17.1"></script>
+<script src="src/world/earth.js?v=0.17.1"></script>
+<script src="src/world/engineering.js?v=0.17.1"></script>
+<script src="src/world/simulation.js?v=0.17.1"></script>
+<script src="src/world/advanced.js?v=0.17.1"></script>
+<script src="src/world/advanced2.js?v=0.17.1"></script>
+<script src="src/deep/common.js?v=0.17.1"></script>
+<script src="src/deep/physics.js?v=0.17.1"></script>
+<script src="src/deep/matter.js?v=0.17.1"></script>
+<script src="src/deep/nature.js?v=0.17.1"></script>
+<script src="src/deep/engine.js?v=0.17.1"></script>
+<script src="src/deep/logic.js?v=0.17.1"></script>
+<script src="src/deep/system.js?v=0.17.1"></script>
+<script src="src/deep/gpu.js?v=0.17.1"></script>
+<script src="src/interpreter.js?v=0.17.1"></script>
 <script>
 const log=t=>document.getElementById('log').textContent+=t+'\n';
 const big=(n,k)=>Array.from({length:n},(_,y)=>Array.from({length:n},(_,x)=>((x*k+y)%9)-4));
@@ -53,11 +53,26 @@ const jobs=[
   ['gpusum, 4 million values',()=>SWL.BUILTIN.gpusum('sin(i)*sin(i)+sqrt(i)/1000',4000000),(a,b)=>Math.abs(a-b)/Math.abs(b)],
   ['gpumatmul, 256 x 256',()=>SWL.BUILTIN.gpumatmul(big(256,7),big(256,5)),(a,b)=>Math.max(...a.map((r,y)=>Math.max(...r.map((v,x)=>Math.abs(v-b[y][x])))))]
 ];
+const checks=[
+  ['say(gpumap("i * i", 5))','[0, 1, 4, 9, 16]'],
+  ['say(gpumap("a * b + 1", [1,2,3], [4,5,6]))','[5, 11, 19]'],
+  ['say(gpumap("pow(0-2, i)", 4))','[1, -2, 4, -8]'],
+  ['say(gpumatmul([[1,2],[3,4]], [[5,6],[7,8]]))','[[19, 22], [43, 50]]'],
+  ['say(gpumap("pow(0-8, 0.5)", 1))',/not a usable number/],
+  ['say(gpumap("log(0-1)", 1))',/not a usable number/],
+  ['say(gpumap("sqrt(0-1)", 1))',/not a usable number/],
+  ['say(gpumap("1 / i", 2))',/not a usable number/]
+];
 function timed(job,off){runSWL('');SWL.gpuOff=off;const t=performance.now(),value=job();const ms=performance.now()-t;const used=off?'cpu':SWL.BUILTIN.gpuinfo().props.last;SWL.gpuOff=false;return{value,ms,used}}
 document.getElementById('run').onclick=()=>{
   document.getElementById('log').textContent='';
   try{
     const info=SWL.BUILTIN.gpuinfo().props;log('WebGL2 GPU: '+(info.available?info.device:'not available'));
+    log('\nChecks (GPU must give the right answer or the right error)');
+    for(const[code,want]of checks){
+      const got=runSWL(code+'\nsay(gpuinfo().last)').text,good=want instanceof RegExp?want.test(got):got===want+'\n'+(info.available?'gpu':'cpu');
+      log(`  ${good?'PASS':'FAIL'}  ${code}${good?'':'  ->  '+got}`);
+    }
     for(const[name,job,diff]of jobs){
       timed(job,false); // first run compiles the shader
       const g=timed(job,false),c=timed(job,true);

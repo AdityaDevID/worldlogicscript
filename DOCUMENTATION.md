@@ -275,7 +275,7 @@ Values are SI unless noted. These are teaching models with simplified constants;
 ### GPU computing (0.17.0)
 `gpumap(formula, count)` or `gpumap(formula, listA, listB)`, `gpusum(formula, count)`, `gpumatmul(a, b)`, `gpuinfo()`. A formula is text using `i a b pi + - * /` and `sin cos tan sqrt abs exp log floor min max pow`; angles are in degrees.
 
-It uses the GPU through WebGL2 in browsers that support it. Node has no WebGL, so it runs on the CPU there. The GPU works with about 7 digits of precision, so results can differ slightly, and invalid math such as `sqrt(-1)` is not reliably reported by a GPU. Small jobs are usually faster on the CPU.
+It uses the GPU through WebGL2 in browsers that support it. Node has no WebGL, so it runs on the CPU there. The GPU works with about 7 digits of precision, so results can differ slightly, and invalid math such as `sqrt(-1)` is an error on both GPU and CPU. Small jobs are usually faster on the CPU.
 
 ## Physics model
 g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).

@@ -4,8 +4,9 @@
 const { fail, kit:{def,real,whole,list,nums,text,cost}, deep:{res} } = S;
 const FUNCS={sin:1,cos:1,tan:1,sqrt:1,abs:1,exp:1,log:1,floor:1,min:2,max:2,pow:2};
 const RAD=Math.PI/180;
-const power=(x,y)=>Math.pow(x,y);
-const JS={sin:x=>Math.sin(x*RAD),cos:x=>Math.cos(x*RAD),tan:x=>Math.tan(x*RAD),sqrt:Math.sqrt,abs:Math.abs,exp:Math.exp,log:Math.log,floor:Math.floor,min:Math.min,max:Math.max,pow:power};
+// every step must give a real number, the same rule the shader follows
+const ok=v=>Number.isFinite(v)?v:fail('Logic Error','the result is not a usable number');
+const JS={sin:x=>Math.sin(x*RAD),cos:x=>Math.cos(x*RAD),tan:x=>Math.tan(x*RAD),sqrt:Math.sqrt,abs:Math.abs,exp:Math.exp,log:Math.log,floor:Math.floor,min:Math.min,max:Math.max,pow:Math.pow};
 const OPS={'+':(a,b)=>a+b,'-':(a,b)=>a-b,'*':(a,b)=>a*b,'/':(a,b)=>a/b};
 // "a * a + sin(b)" -> { run(i, a, b), glsl }
 function compile(source){
@@ -22,7 +23,7 @@ function compile(source){
     depth--;return l;
   };
   const term=()=>{let l=unary();while(tokens[at]=='*'||tokens[at]=='/')l=both(tokens[at++],l,unary());return l};
-  const both=(op,a,b)=>({glsl:`(${a.glsl}${op}${b.glsl})`,run:(i,x,y)=>OPS[op](a.run(i,x,y),b.run(i,x,y))});
+  const both=(op,a,b)=>({glsl:op=='/'?`sdiv(${a.glsl},${b.glsl})`:`(${a.glsl}${op}${b.glsl})`,run:(i,x,y)=>ok(OPS[op](a.run(i,x,y),b.run(i,x,y)))});
   const unary=()=>{
     if(tokens[at]=='-'){at++;if(++depth>30)bad('nested too deeply');const v=unary();depth--;return{glsl:`(-${v.glsl})`,run:(i,x,y)=>-v.run(i,x,y)}}
     const t=tokens[at++];
@@ -36,8 +37,8 @@ function compile(source){
     if(!Object.hasOwn(FUNCS,t))bad(`unknown name "${t}" (use i, a, b, pi or ${Object.keys(FUNCS).join(' ')})`);
     take('(');const args=[expr()];while(tokens[at]==','){at++;args.push(expr())}take(')');
     if(args.length!=FUNCS[t])bad(`${t}() needs ${FUNCS[t]} value(s)`);
-    const name=['sin','cos','tan'].includes(t)?'d'+t:t=='pow'?'spow':t,[p,q]=args;
-    return{glsl:`${name}(${args.map(v=>v.glsl).join(',')})`,run:q?(i,x,y)=>JS[t](p.run(i,x,y),q.run(i,x,y)):(i,x,y)=>JS[t](p.run(i,x,y))};
+    const name={sin:'dsin',cos:'dcos',tan:'dtan',pow:'spow',sqrt:'ssqrt',log:'slog'}[t]??t,[p,q]=args;
+    return{glsl:`${name}(${args.map(v=>v.glsl).join(',')})`,run:q?(i,x,y)=>ok(JS[t](p.run(i,x,y),q.run(i,x,y))):(i,x,y)=>ok(JS[t](p.run(i,x,y)))};
   };
   const tree=expr();
   if(at<tokens.length)bad(`unexpected "${tokens[at]}"`);
@@ -47,8 +48,18 @@ const HEAD=`#version 300 es
 precision highp float;precision highp int;precision highp sampler2D;
 out vec4 o;
 `;
-const HELPERS=`float dsin(float x){return sin(radians(x));}float dcos(float x){return cos(radians(x));}float dtan(float x){return tan(radians(x));}
-float spow(float x,float y){if(x>=0.0)return pow(x,y);float r=pow(-x,y);return mod(floor(y),2.0)==0.0?r:-r;}
+// a GPU does not report invalid math by itself, so these helpers raise a flag
+const HELPERS=`float bad=0.0;
+float dsin(float x){return sin(radians(x));}float dcos(float x){return cos(radians(x));}float dtan(float x){return tan(radians(x));}
+float sdiv(float x,float y){if(y==0.0){bad=1.0;return 0.0;}return x/y;}
+float ssqrt(float x){if(x<0.0){bad=1.0;return 0.0;}return sqrt(x);}
+float slog(float x){if(x<=0.0){bad=1.0;return 0.0;}return log(x);}
+float spow(float x,float y){
+  if(x>0.0)return pow(x,y);
+  if(x==0.0){if(y>0.0)return 0.0;if(y==0.0)return 1.0;bad=1.0;return 0.0;}
+  if(floor(y)!=y){bad=1.0;return 0.0;}
+  float r=pow(-x,y);return mod(y,2.0)==0.0?r:-r;
+}
 `;
 let gpu; // undefined = not tried yet, null = not available
 function device(){
@@ -84,12 +95,13 @@ function draw(body,width,height,inputs,uniforms){
   const{gl}=d,made=[];
   try{
     const p=program(d,body);gl.useProgram(p);
-    const texture=(unit,w,h,data)=>{
+    const texture=(unit,w,h,data,inner=gl.R32F,format=gl.RED)=>{
       const t=gl.createTexture();made.push(t);gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,w,h,0,gl.RED,gl.FLOAT,data);return t;
+      gl.texImage2D(gl.TEXTURE_2D,0,inner,w,h,0,format,gl.FLOAT,data);return t;
     };
-    const target=texture(7,width,height,null),frame=gl.createFramebuffer();
+    // two channels: the value and the invalid-math flag. RGBA + FLOAT is the read format WebGL2 always allows
+    const target=texture(7,width,height,null,gl.RG32F,gl.RG),frame=gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER,frame);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,target,0);
     inputs.forEach(([name,w,h,data],unit)=>{texture(unit,w,h,data);gl.uniform1i(gl.getUniformLocation(p,name),unit)});
     for(const[name,v]of Object.entries(uniforms))gl.uniform1i(gl.getUniformLocation(p,name),v);
@@ -112,11 +124,11 @@ function evaluate(source,n,a,b){
   const body=`${HELPERS}uniform int width,count;${a?'uniform sampler2D A;':''}${b?'uniform sampler2D B;':''}
 void main(){ivec2 at=ivec2(gl_FragCoord.xy);int k=min(at.y*width+at.x,count-1);float i=float(k);
 float a=${a?'texelFetch(A,ivec2(k%width,k/width),0).r':'0.0'};float b=${b?'texelFetch(B,ivec2(k%width,k/width),0).r':'0.0'};
-o=vec4(${f.glsl},0.0,0.0,1.0);}`;
+float v=${f.glsl};o=vec4(v,bad,0.0,1.0);}`;
   const pad=v=>{const r=new Float32Array(width*height);r.set(v);return r};
   const pixels=draw(body,width,height,[...a?[['A',width,height,pad(a)]]:[],...b?[['B',width,height,pad(b)]]:[]],{width,count:n});
   const out=new Array(n);
-  if(pixels){last='gpu';for(let k=0;k<n;k++)out[k]=finite(pixels[k*4])}
+  if(pixels){last='gpu';for(let k=0;k<n;k++){if(pixels[k*4+1]>0)ok(NaN);out[k]=finite(pixels[k*4])}}
   else{last='cpu';for(let k=0;k<n;k++)out[k]=finite(f.run(k,a?a[k]:0,b?b[k]:0))}
   return out;
 }
