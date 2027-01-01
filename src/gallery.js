@@ -21,7 +21,17 @@ simulate(w, 5)` },
 let w = world({ gravity: [0, 0], ground: false, attraction: 1 })
 spawn(w, "sun", { mass: 1000, fixed: true, radius: 1 })
 spawn(w, "moon", { position: [10, 0], velocity: [0, 10], radius: 0.4 })
-simulate(w, 12)` }
+simulate(w, 12)` },
+  { id: 'rolling', title: 'Rolling ramp', code: `// with grip, a ball rolls down the ramp instead of sliding
+let w = world({ grip: 0.5, bounce: 0.2 })
+slope(w, [0, 5], [10, 0])
+spawn(w, "ball", { position: [1, 5.1], radius: 0.6 })
+simulate(w, 3)` },
+  { id: 'boxes', title: 'Boxes', code: `// a sliding box pushes another one, friction stops them
+let w = world({ grip: 0.3 })
+spawn(w, "a", { position: [0, 0.5], shape: "box", size: [1, 1], velocity: [6, 0] })
+spawn(w, "b", { position: [4, 0.5], shape: "box", size: [1, 1] })
+simulate(w, 4)` }
 ];
 if (typeof module !== 'undefined') module.exports = S.gallery;
 })(globalThis.SWL ||= {});

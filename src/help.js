@@ -253,6 +253,7 @@ const HELP = {
   entity: ["Read one body", "let w = world({})\nspawn(w, \"ball\", { position: [0, 10], velocity: [2, 0] })\nsay(entity(w, \"ball\").position)"],
   entities: ["Names of all bodies", "let w = world({})\nspawn(w, \"ball\", { position: [0, 10], velocity: [2, 0] })\nsay(entities(w))"],
   push_entity: ["Give a body a kick", "let w = world({})\nspawn(w, \"ball\", { position: [0, 10], velocity: [2, 0] })\npush_entity(w, \"ball\", [5, 0])\nsay(entity(w, \"ball\").velocity)"],
+  slope: ["Add a ramp to a world", "let w = world({ grip: 0.5 })\nslope(w, [0, 5], [10, 0])\nspawn(w, \"ball\", { position: [1, 5.1], radius: 0.6 })\nsimulate(w, 2)\nsay(entity(w, \"ball\").position)"],
   spring: ["Link two bodies", "let w = world({ ground: false })\nspawn(w, \"hook\", { position: [0, 10], fixed: true })\nspawn(w, \"weight\", { position: [0, 8] })\nspring(w, \"hook\", \"weight\", 20, 2, 1)\nsimulate(w, 5)\nsay(entity(w, \"weight\").position)"],
   totals: ["Momentum and energy of a world", "let w = world({})\nspawn(w, \"ball\", { position: [0, 10], velocity: [2, 0] })\nsay(totals(w))"],
   track: ["Record the path of a body", "let w = world({})\nspawn(w, \"ball\", { position: [0, 10], velocity: [2, 0] })\ncanvas(track(w, \"ball\", 2, 30), 25, 10)"],

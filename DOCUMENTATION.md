@@ -1,5 +1,18 @@
 # WorldLogicScript Documentation
 
+## Rolling, boxes and ramps (2D)
+```
+let w = world({ grip: 0.5 })          // friction coefficient against ground, ramps and boxes
+slope(w, [0, 5], [10, 0])             // a ramp between two points
+spawn(w, "ball", { position: [1, 5.1], radius: 0.6 })
+spawn(w, "crate", { position: [14, 0.5], shape: "box", size: [1, 1] })
+simulate(w, 3)
+say(entity(w, "ball").spin)           // radians per second, negative is clockwise
+```
+- Balls are solid spheres: on a ramp they roll with acceleration 5/7 g sin θ while grip is at least 2/7 tan θ.
+- Without `grip` bodies slide. `friction` is the older simple slow-down and is separate.
+- Limits: boxes do not tip or tumble. A box turns to match the surface it rests on, but box-to-box and box-to-ball hits treat it as level.
+
 ## Finding a function
 `swl help drop` prints what `drop` does and an example. In the prompt use `.help drop`. In the playground, type in "Find a function".
 

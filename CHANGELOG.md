@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.0
+- New: `world({ grip })` adds real friction, so balls roll.
+- New: boxes (`shape: "box", size: [width, height]`) and ramps (`slope(world, from, to)`).
+- New: gallery animations "Rolling ramp" and "Boxes".
+- Worlds without grip, boxes or slopes behave as before.
+
 ## 0.24.0
 - Fixed: `ohm`, `series`, `parallel` and the mechanics functions rounded small answers to 2 decimals (0.005 A became 0.01 A). Answers below 1 now keep 4 significant digits.
 - New: PHYSICS.md lists inputs, units, formula and a checked example for every mechanics and electricity function.

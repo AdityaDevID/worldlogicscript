@@ -19,6 +19,70 @@ function impact(a,b,limit,rest){
   const t=qc/(-qb+Math.sqrt(disc));
   return t<=limit?t:null;
 }
+// boxes, slopes and gripping worlds use the contact model below; plain balls keep the simple ground
+const rigid=(w,x)=>w.props.dimensions==2&&(w.grip>0||w.slopes.length>0||!!x.size);
+const half=(x,i)=>x.size?x.size[i]/2:x.radius;
+// ground and slopes: push out, bounce, then friction. A ball that gets friction starts to roll.
+function surfaces(w,x,dt){
+  x.touch=false;
+  const list=w.ground?[{from:[0,0],u:[1,0],n:[0,1],length:Infinity,ground:true},...w.slopes]:w.slopes;
+  const r=x.size?0:x.radius,reach=x.size?x.size[1]/2:x.radius;
+  for(const s of list){
+    const px=x.position[0]-s.from[0],py=x.position[1]-s.from[1],along=px*s.u[0]+py*s.u[1],d=px*s.n[0]+py*s.n[1];
+    if(!s.ground&&(along<0||along>s.length))continue;
+    const[nx,ny]=s.n,vn=x.velocity[0]*nx+x.velocity[1]*ny;
+    // under the line counts only if the body was above it a step ago (the ground has no underside)
+    if(d>reach+1e-9||(!s.ground&&d< -reach&&d-vn*dt<0))continue;
+    x.position[0]+=nx*(reach-d);x.position[1]+=ny*(reach-d);
+    x.touch=true;
+    if(x.size)x.angle=Math.atan2(-nx,ny);
+    if(vn>=0)continue;
+    let up=-vn*w.bounce;if(up<=resting(w,dt))up=0;
+    const push=(up-vn)*x.mass;
+    x.velocity[0]+=nx*push/x.mass;x.velocity[1]+=ny*push/x.mass;
+    if(!w.grip)continue;
+    // solid ball: moment of inertia 2/5 m r², so stopping a slip moves 2/7 of it into spin
+    const tx=ny,ty=-nx,slip=x.velocity[0]*tx+x.velocity[1]*ty+x.spin*r,need=-slip*x.mass/(r?3.5:1);
+    const j=Math.max(-w.grip*push,Math.min(w.grip*push,need));
+    x.velocity[0]+=tx*j/x.mass;x.velocity[1]+=ty*j/x.mass;
+    if(r)x.spin+=j*r/(0.4*x.mass*r*r);
+  }
+}
+// where a box meets a box or a ball: the direction from a to b and how deep (boxes are level here)
+function overlap(a,b){
+  const dx=b.position[0]-a.position[0],dy=b.position[1]-a.position[1];
+  if(a.size&&b.size){
+    const ox=half(a,0)+half(b,0)-Math.abs(dx),oy=half(a,1)+half(b,1)-Math.abs(dy);
+    if(ox<=0||oy<=0)return null;
+    return ox<oy?{n:[Math.sign(dx)||1,0],depth:ox}:{n:[0,Math.sign(dy)||1],depth:oy};
+  }
+  const box=a.size?a:b,ball=a.size?b:a,flip=a.size?1:-1,cx=dx*flip,cy=dy*flip,hw=half(box,0),hh=half(box,1);
+  const ex=cx-Math.max(-hw,Math.min(hw,cx)),ey=cy-Math.max(-hh,Math.min(hh,cy)),far=Math.hypot(ex,ey);
+  if(far>0)return far<ball.radius?{n:[ex/far*flip,ey/far*flip],depth:ball.radius-far}:null;
+  const ox=hw-Math.abs(cx),oy=hh-Math.abs(cy);
+  return ox<oy?{n:[(Math.sign(cx)||1)*flip,0],depth:ox+ball.radius}:{n:[0,(Math.sign(cy)||1)*flip],depth:oy+ball.radius};
+}
+function boxes(w,e,dt){
+  const solid=e.filter(x=>x.size||x.radius>0).sort((a,b)=>a.position[1]-b.position[1]);
+  const held=new Set(solid.filter(x=>x.fixed||x.touch));
+  for(let i=0;i<solid.length;i++)for(let k=i+1;k<solid.length;k++){
+    const a=solid[i],b=solid[k];if((!a.size&&!b.size)||(a.fixed&&b.fixed))continue;
+    const hit=overlap(a,b);if(!hit)continue;
+    const{n,depth}=hit,closing=(b.velocity[0]-a.velocity[0])*n[0]+(b.velocity[1]-a.velocity[1])*n[1],slow=closing>=-resting(w,dt);
+    // a body that already rests on something holds up the one above it
+    const onA=slow&&held.has(a)&&n[1]>.5,onB=slow&&held.has(b)&&n[1]< -.5;
+    const ia=a.fixed||onA?0:1/a.mass,ib=b.fixed||onB?0:1/b.mass;
+    if(!(ia+ib))continue;
+    const push=closing<0?-(1+(slow?0:w.bounce))*closing/(ia+ib):0;
+    const slip=(b.velocity[0]-a.velocity[0])*n[1]-(b.velocity[1]-a.velocity[1])*n[0];
+    const j=Math.max(-w.grip*push,Math.min(w.grip*push,-slip/(ia+ib))),jx=n[0]*push+n[1]*j,jy=n[1]*push-n[0]*j;
+    a.position[0]-=n[0]*depth*ia/(ia+ib);a.position[1]-=n[1]*depth*ia/(ia+ib);
+    b.position[0]+=n[0]*depth*ib/(ia+ib);b.position[1]+=n[1]*depth*ib/(ia+ib);
+    a.velocity[0]-=jx*ia;a.velocity[1]-=jy*ia;b.velocity[0]+=jx*ib;b.velocity[1]+=jy*ib;
+    if(onA)held.add(b);if(onB)held.add(a);
+    if(!slow)w.props.collisions++;
+  }
+}
 // move everything for dt, stopping at each impact so fast bodies do not pass through each other
 function move(w,e,dt,hits){
   const axes=w.props.dimensions,solid=e.filter(x=>x.radius>0);
@@ -45,11 +109,15 @@ function move(w,e,dt,hits){
 function record(w,force){
   if(w.props.dimensions<2)return;
   let r=S.recordings.get(w);
-  if(!r)S.recordings.set(w,r={frames:[],every:1/60,walls:w.walls,ground:w.ground});
+  if(!r)S.recordings.set(w,r={frames:[],every:1/60,walls:w.walls,ground:w.ground,slopes:w.slopes});
   const t=w.props.time,last=r.frames.at(-1);
   if(last&&!force&&t>=last.t&&t-last.t<r.every-1e-9)return;
   const balls=[];
-  w.items.forEach((x,id)=>{if(x.alive)balls.push([id,x.position[0],x.position[1],x.radius])});
+  w.items.forEach((x,id)=>{
+    if(!x.alive)return;
+    const b=[id,x.position[0],x.position[1],x.radius];
+    if(rigid(w,x))b.push(x.angle,...(x.size??[]));
+    balls.push(b)});
   const at=name=>w.items.findIndex(x=>x.alive&&x.name===name);
   const frame={t,balls,springs:w.springs.map(s=>[at(s.a),at(s.b)])};
   if(last&&last.t===t)r.frames[r.frames.length-1]=frame;else r.frames.push(frame);
@@ -59,7 +127,7 @@ function record(w,force){
 function step(w,dt){
   const e=w.items.filter(x=>x.alive),axes=w.props.dimensions;
   const pairs=w.attraction||e.some(x=>x.radius>0)?e.length*(e.length-1)/2:0;
-  cost(1+e.length/10+w.springs.length/10+pairs/500);
+  cost(1+e.length/10+w.springs.length/10+w.slopes.length/10+pairs/500);
   const pull=(x,f)=>{if(!x.fixed)for(let i=0;i<axes;i++)x.velocity[i]+=f[i]*dt/x.mass};
   const gap=(a,b)=>{const d=a.position.map((v,i)=>b.position[i]-v),size=Math.hypot(...d);return{size,n:size?d.map(v=>v/size):d.map((_,i)=>i?0:1)}};
   for(const x of e)if(!x.fixed){
@@ -77,20 +145,26 @@ function step(w,dt){
   }
   const hits=new Set();move(w,e,dt,hits);
   // with gravity as the only force, use the exact formula x + v*t + g*t*t/2
-  const free=x=>!x.fixed&&!w.drag&&!w.attraction&&!w.springs.some(s=>s.a===x.name||s.b===x.name);
+  const free=x=>!x.fixed&&!x.touch&&!w.drag&&!w.attraction&&!w.springs.some(s=>s.a===x.name||s.b===x.name);
   const exact=new Set(e.filter(x=>free(x)&&!hits.has(x)));
   for(const x of exact)for(let i=0;i<axes;i++)x.position[i]-=(w.gravity[i]??0)*dt*dt/2;
   for(const x of e){
     if(x.fixed)continue;
     // the ground is height 0 on the second axis
-    if(w.ground&&x.position[1]<x.radius){
+    if(!rigid(w,x)&&w.ground&&x.position[1]<x.radius){
       // speed at the moment of touching, not after sinking below the ground
       const g=w.gravity[1]??0;
       if(exact.has(x)&&g<0&&x.velocity[1]<0)x.velocity[1]=-Math.sqrt(Math.max(0,x.velocity[1]**2+2*g*(x.radius-x.position[1])));
       x.position[1]=x.radius;if(x.velocity[1]<0){x.velocity[1]*=-w.bounce;if(x.velocity[1]<=resting(w,dt))x.velocity[1]=0}const k=Math.max(0,1-w.friction*dt);for(let i=0;i<axes;i++)if(i!=1)x.velocity[i]*=k}
     // walls: a box from 0 to the given size on each axis
-    if(w.walls)for(let i=0;i<axes;i++){const low=x.radius,high=w.walls[i]-x.radius;if(x.position[i]<low||x.position[i]>high){const under=x.position[i]<low;x.position[i]=under?low:high;if(under?x.velocity[i]<0:x.velocity[i]>0)x.velocity[i]*=-w.bounce}}
+    if(w.walls)for(let i=0;i<axes;i++){const low=half(x,i),high=w.walls[i]-half(x,i);if(x.position[i]<low||x.position[i]>high){const under=x.position[i]<low;x.position[i]=under?low:high;if(under?x.velocity[i]<0:x.velocity[i]>0)x.velocity[i]*=-w.bounce}}
   }
+  for(const x of e)if(!x.fixed&&rigid(w,x)){
+    surfaces(w,x,dt);
+    if(x.touch&&w.friction){const k=Math.max(0,1-w.friction*dt);x.velocity[0]*=k}
+    x.angle+=x.size?0:x.spin*dt;
+  }
+  if(e.some(x=>x.size))boxes(w,e,dt);
   // round bodies: push apart, then exchange momentum along the line between centers.
   // Lower pairs go first, and a body held by the ground or a fixed body holds up the one resting on it.
   if(pairs){
@@ -120,25 +194,40 @@ function step(w,dt){
 }
 // a law can change position and velocity of the entity it gets
 const view=x=>({name:x.name,mass:x.mass,position:x.position,velocity:x.velocity});
-const copy=w=>({kind:'world',props:{...w.props},gravity:[...w.gravity],ground:w.ground,bounce:w.bounce,friction:w.friction,laws:[...w.laws],drag:w.drag,attraction:w.attraction,walls:w.walls,springs:w.springs.map(s=>({...s})),items:w.items.map(x=>({...x,position:[...x.position],velocity:[...x.velocity]})),saved:[]});
+const copy=w=>({kind:'world',props:{...w.props},gravity:[...w.gravity],ground:w.ground,bounce:w.bounce,friction:w.friction,grip:w.grip,slopes:[...w.slopes],laws:[...w.laws],drag:w.drag,attraction:w.attraction,walls:w.walls,springs:w.springs.map(s=>({...s})),items:w.items.map(x=>({...x,position:[...x.position],velocity:[...x.velocity]})),saved:[]});
 const find=(w,name)=>(isWorld(w),text(name,'name'),w.items.find(x=>x.name===name&&x.alive))??fail('Name Error',`there is no entity "${name}"`);
 def({
-  // world({ dimensions: 2, gravity: [0, -9.81], ground: true, bounce: 0.5, friction: 0, drag: 0, attraction: 0, walls: [20, 10] })
+  // world({ dimensions: 2, gravity: [0, -9.81], ground: true, bounce: 0.5, friction: 0, drag: 0, attraction: 0, walls: [20, 10], grip: 0 })
   world:(o={})=>{
-    dict(o,'world({ dimensions, gravity, ground, bounce, friction, drag, attraction, walls })');
+    dict(o,'world({ dimensions, gravity, ground, bounce, friction, drag, attraction, walls, grip })');
     const bounce=zero(o.bounce??0,'bounce');if(bounce>1)fail('Logic Error','bounce must be from 0 to 1');
     const d=whole(o.dimensions??2,'dimensions',1,8);
-    return{kind:'world',props:{time:0,dimensions:d,collisions:0},gravity:o.gravity===undefined?Array.from({length:d},(_,i)=>i==1?-9.81:0):vec(o.gravity,d,'gravity'),ground:o.ground===undefined?d>1:truthy(o.ground),bounce,drag:zero(o.drag??0,'drag'),attraction:zero(o.attraction??0,'attraction'),walls:o.walls===undefined?null:vec(o.walls,d,'walls'),springs:[],friction:zero(o.friction??0,'friction'),laws:[],items:[],saved:[]};
+    return{kind:'world',props:{time:0,dimensions:d,collisions:0},gravity:o.gravity===undefined?Array.from({length:d},(_,i)=>i==1?-9.81:0):vec(o.gravity,d,'gravity'),ground:o.ground===undefined?d>1:truthy(o.ground),bounce,drag:zero(o.drag??0,'drag'),attraction:zero(o.attraction??0,'attraction'),walls:o.walls===undefined?null:vec(o.walls,d,'walls'),springs:[],friction:zero(o.friction??0,'friction'),grip:zero(o.grip??0,'grip'),slopes:[],laws:[],items:[],saved:[]};
   },
   spawn:(w,name,o={})=>{
-    isWorld(w);dict(o,'spawn(world, name, { position, velocity, mass, radius, fixed })');const d=w.props.dimensions;
+    isWorld(w);dict(o,'spawn(world, name, { position, velocity, mass, radius, fixed, shape, size, spin })');const d=w.props.dimensions;
     if(w.items.length>=500)fail('Logic Error','a world holds at most 500 entities');
     if(w.items.some(x=>x.alive&&x.name===name))fail('Logic Error',`"${name}" already exists`);
-    w.items.push({name:text(name,'name'),mass:pos(o.mass?.u=='kg'?o.mass.n:o.mass??1,'mass'),position:[...o.position===undefined?Array(d).fill(0):vec(o.position,d,'position')],velocity:[...o.velocity===undefined?Array(d).fill(0):vec(o.velocity,d,'velocity')],radius:zero(o.radius?.u=='m'?o.radius.n:o.radius??0,'radius'),fixed:truthy(o.fixed??false),alive:true});
+    const shape=o.shape??'ball';
+    if(shape!=='ball'&&shape!=='box')fail('Logic Error','shape must be "ball" or "box"');
+    if(shape==='box'&&(d!=2||o.radius!==undefined))fail('Logic Error','a box needs a 2D world and a size, not a radius');
+    if(shape==='ball'&&o.size!==undefined)fail('Logic Error','size is for boxes, balls use radius');
+    const size=shape==='box'?list(o.size??[1,1],'size',2).map(v=>pos(v?.u=='m'?v.n:v,'size')):null;
+    if(size&&size.length!=2)fail('Logic Error','size needs [width, height]');
+    w.items.push({size,angle:0,spin:real(o.spin??0,'spin'),touch:false,name:text(name,'name'),mass:pos(o.mass?.u=='kg'?o.mass.n:o.mass??1,'mass'),position:[...o.position===undefined?Array(d).fill(0):vec(o.position,d,'position')],velocity:[...o.velocity===undefined?Array(d).fill(0):vec(o.velocity,d,'velocity')],radius:zero(o.radius?.u=='m'?o.radius.n:o.radius??0,'radius'),fixed:truthy(o.fixed??false),alive:true});
     return w.items.length;
   },
+  // a straight ramp or floor piece from one point to another
+  slope:(w,from,to)=>{
+    isWorld(w);if(w.props.dimensions!=2)fail('Logic Error','slopes need a 2D world');
+    if(w.slopes.length>=50)fail('Logic Error','at most 50 slopes');
+    const a=vec(from,2,'from'),b=vec(to,2,'to'),length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    if(!length)fail('Logic Error','a slope needs two different points');
+    const u=[(b[0]-a[0])/length,(b[1]-a[1])/length],up=u[0]<0?-1:1;
+    w.slopes.push({from:a,to:b,u,n:[-u[1]*up+0,u[0]*up+0],length});
+  },
   remove:(w,name)=>{find(w,name).alive=false},
-  entity:(w,name)=>{const x=find(w,name);return{name:x.name,mass:x.mass,position:[...x.position],velocity:[...x.velocity]}},
+  entity:(w,name)=>{const x=find(w,name);return{name:x.name,mass:x.mass,position:[...x.position],velocity:[...x.velocity],...(rigid(w,x)?{angle:x.angle,spin:x.spin}:{})}},
   entities:w=>isWorld(w).items.filter(x=>x.alive).map(x=>x.name),
   push_entity:(w,name,impulse)=>{const x=find(w,name),f=vec(impulse,x.velocity.length,'impulse');x.velocity=x.velocity.map((v,i)=>v+f[i]/x.mass)},
   // spring(world, a, b, stiffness, restLength, damping)
@@ -149,7 +238,7 @@ def({
   },
   totals:w=>{
     const e=isWorld(w).items.filter(x=>x.alive);
-    return out('totals',{momentum:Array.from({length:w.props.dimensions},(_,i)=>+e.reduce((s,x)=>s+x.mass*x.velocity[i],0).toFixed(9)),kinetic:e.reduce((s,x)=>s+x.mass*x.velocity.reduce((t,v)=>t+v*v,0)/2,0)},null);
+    return out('totals',{momentum:Array.from({length:w.props.dimensions},(_,i)=>+e.reduce((s,x)=>s+x.mass*x.velocity[i],0).toFixed(9)),kinetic:e.reduce((s,x)=>s+x.mass*x.velocity.reduce((t,v)=>t+v*v,0)/2+0.2*x.mass*x.radius**2*x.spin**2,0)},null);
   },
   // run the world and return the path of one entity, ready for canvas()
   track:(w,name,seconds,points=40)=>{
