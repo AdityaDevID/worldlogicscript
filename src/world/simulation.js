@@ -50,7 +50,8 @@ function record(w,force){
   if(last&&!force&&t>=last.t&&t-last.t<r.every-1e-9)return;
   const balls=[];
   w.items.forEach((x,id)=>{if(x.alive)balls.push([id,x.position[0],x.position[1],x.radius])});
-  const frame={t,balls};
+  const at=name=>w.items.findIndex(x=>x.alive&&x.name===name);
+  const frame={t,balls,springs:w.springs.map(s=>[at(s.a),at(s.b)])};
   if(last&&last.t===t)r.frames[r.frames.length-1]=frame;else r.frames.push(frame);
   if(r.frames.length>1200||r.frames.length*balls.length>60000){r.frames=r.frames.filter((_,i)=>i%2==0||i==r.frames.length-1);r.every*=2}
   S.recorded=r;

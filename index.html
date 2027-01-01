@@ -15,6 +15,7 @@ textarea,pre{font:14px/1.5 ui-monospace,monospace;padding:12px;margin:0;width:10
 textarea{height:300px;white-space:pre-wrap;tab-size:2}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;min-height:80px}
 nav{display:flex;flex-wrap:wrap;gap:8px}
+button[hidden]{display:none}
 select,button,label{padding:10px 14px}
 button{background:var(--go);color:var(--bg);border:0;font-weight:700;flex:1}
 input{display:none}
@@ -27,48 +28,48 @@ svg{width:100%;height:190px}
 <nav><button id="run">Run</button></nav>
 <pre id="out" aria-live="polite">Press Run to see the result.</pre>
 <svg id="view" viewBox="0 0 300 190" role="img" aria-label="Simulation drawing"></svg>
-<nav><button id="replay" hidden>Replay</button></nav>
+<nav><button id="pause" hidden>Pause</button><button id="replay" hidden>Replay</button></nav>
 </main>
-<script src="src/core.js?v=0.21.0"></script>
-<script src="src/lexer.js?v=0.21.0"></script>
-<script src="src/parser.js?v=0.21.0"></script>
-<script src="src/runtime.js?v=0.21.0"></script>
-<script src="src/lib/kit.js?v=0.21.0"></script>
-<script src="src/lib/math.js?v=0.21.0"></script>
-<script src="src/lib/calculus.js?v=0.21.0"></script>
-<script src="src/lib/logic.js?v=0.21.0"></script>
-<script src="src/lib/ai.js?v=0.21.0"></script>
-<script src="src/lib/data.js?v=0.21.0"></script>
-<script src="src/lib/events.js?v=0.21.0"></script>
-<script src="src/lib/geometry.js?v=0.21.0"></script>
-<script src="src/lib/modules.js?v=0.21.0"></script>
-<script src="src/world/structures.js?v=0.21.0"></script>
-<script src="src/world/mechanics.js?v=0.21.0"></script>
-<script src="src/world/machines.js?v=0.21.0"></script>
-<script src="src/world/matter.js?v=0.21.0"></script>
-<script src="src/world/electric.js?v=0.21.0"></script>
-<script src="src/world/waves.js?v=0.21.0"></script>
-<script src="src/world/space.js?v=0.21.0"></script>
-<script src="src/world/nature.js?v=0.21.0"></script>
-<script src="src/world/life.js?v=0.21.0"></script>
-<script src="src/world/physics.js?v=0.21.0"></script>
-<script src="src/world/quantum.js?v=0.21.0"></script>
-<script src="src/world/chemistry.js?v=0.21.0"></script>
-<script src="src/world/biosphere.js?v=0.21.0"></script>
-<script src="src/world/earth.js?v=0.21.0"></script>
-<script src="src/world/engineering.js?v=0.21.0"></script>
-<script src="src/world/simulation.js?v=0.21.0"></script>
-<script src="src/world/advanced.js?v=0.21.0"></script>
-<script src="src/world/advanced2.js?v=0.21.0"></script>
-<script src="src/deep/common.js?v=0.21.0"></script>
-<script src="src/deep/physics.js?v=0.21.0"></script>
-<script src="src/deep/matter.js?v=0.21.0"></script>
-<script src="src/deep/nature.js?v=0.21.0"></script>
-<script src="src/deep/engine.js?v=0.21.0"></script>
-<script src="src/deep/logic.js?v=0.21.0"></script>
-<script src="src/deep/system.js?v=0.21.0"></script>
-<script src="src/deep/gpu.js?v=0.21.0"></script>
-<script src="src/interpreter.js?v=0.21.0"></script>
+<script src="src/core.js?v=0.22.0"></script>
+<script src="src/lexer.js?v=0.22.0"></script>
+<script src="src/parser.js?v=0.22.0"></script>
+<script src="src/runtime.js?v=0.22.0"></script>
+<script src="src/lib/kit.js?v=0.22.0"></script>
+<script src="src/lib/math.js?v=0.22.0"></script>
+<script src="src/lib/calculus.js?v=0.22.0"></script>
+<script src="src/lib/logic.js?v=0.22.0"></script>
+<script src="src/lib/ai.js?v=0.22.0"></script>
+<script src="src/lib/data.js?v=0.22.0"></script>
+<script src="src/lib/events.js?v=0.22.0"></script>
+<script src="src/lib/geometry.js?v=0.22.0"></script>
+<script src="src/lib/modules.js?v=0.22.0"></script>
+<script src="src/world/structures.js?v=0.22.0"></script>
+<script src="src/world/mechanics.js?v=0.22.0"></script>
+<script src="src/world/machines.js?v=0.22.0"></script>
+<script src="src/world/matter.js?v=0.22.0"></script>
+<script src="src/world/electric.js?v=0.22.0"></script>
+<script src="src/world/waves.js?v=0.22.0"></script>
+<script src="src/world/space.js?v=0.22.0"></script>
+<script src="src/world/nature.js?v=0.22.0"></script>
+<script src="src/world/life.js?v=0.22.0"></script>
+<script src="src/world/physics.js?v=0.22.0"></script>
+<script src="src/world/quantum.js?v=0.22.0"></script>
+<script src="src/world/chemistry.js?v=0.22.0"></script>
+<script src="src/world/biosphere.js?v=0.22.0"></script>
+<script src="src/world/earth.js?v=0.22.0"></script>
+<script src="src/world/engineering.js?v=0.22.0"></script>
+<script src="src/world/simulation.js?v=0.22.0"></script>
+<script src="src/world/advanced.js?v=0.22.0"></script>
+<script src="src/world/advanced2.js?v=0.22.0"></script>
+<script src="src/deep/common.js?v=0.22.0"></script>
+<script src="src/deep/physics.js?v=0.22.0"></script>
+<script src="src/deep/matter.js?v=0.22.0"></script>
+<script src="src/deep/nature.js?v=0.22.0"></script>
+<script src="src/deep/engine.js?v=0.22.0"></script>
+<script src="src/deep/logic.js?v=0.22.0"></script>
+<script src="src/deep/system.js?v=0.22.0"></script>
+<script src="src/deep/gpu.js?v=0.22.0"></script>
+<script src="src/interpreter.js?v=0.22.0"></script>
 <script>
 let placed_=[];
 
@@ -454,9 +455,9 @@ function draw(){
   view.innerHTML=`<path d="M20 170H280" stroke="var(--ink)" stroke-width="3"/><rect x="${150-w/2}" y="${bad?150:120}" width="${w}" height="${bad?20:50}" fill="${col}"/><rect x="90" y="${bad?70:40}" width="120" height="80" fill="var(--line)" stroke="${col}" stroke-width="3" ${bad?'transform="rotate(18 150 110)"':''}/>`;
 }
 // play the recorded movement of the last simulated world
-let motion_=null,playing=0;
+let motion_=null,playing=0,paused=false,clock=null;
 function animate(){
-  cancelAnimationFrame(playing);
+  cancelAnimationFrame(playing);paused=false;pause.textContent='Pause';
   const m=motion_,f=m.frames,all=f.flatMap(x=>x.balls);
   if(!all.length){view.innerHTML='';return}
   const xs=all.flatMap(b=>[b[1]-b[3],b[1]+b[3]]),ys=all.flatMap(b=>[b[2]-b[3],b[2]+b[3]]);
@@ -467,25 +468,31 @@ function animate(){
   const span=Math.max(x1-x0,y1-y0)||1,pad=span*.05,dot=span*.012,line='stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"';
   view.setAttribute('viewBox',`${x0-pad} ${-y1-pad} ${x1-x0+2*pad} ${y1-y0+2*pad}`);
   const start=f[0].t,length=f.at(-1).t-start,speed=Math.max(1,length/15);
-  let begin,i=0;
+  const color=id=>['var(--go)','var(--ok)','var(--ink)'][id%3];
+  let i=0,gone=0,before=null;
   const show=now=>{
-    begin??=now;
-    const t=start+(now-begin)/1000*speed;
+    if(!paused&&before!==null)gone+=(now-before)/1000*speed;
+    before=now;
+    const t=start+gone;
     while(i<f.length-1&&f[i+1].t<=t)i++;
     view.innerHTML=(m.walls?`<rect x="0" y="${-m.walls[1]}" width="${m.walls[0]}" height="${m.walls[1]}" ${line}/>`:'')
       +(m.ground?`<path d="M${x0-pad} 0H${x1+pad}" ${line}/>`:'')
-      +f[i].balls.map(([id,x,y,r])=>`<circle cx="${x}" cy="${-y}" r="${Math.max(r,dot)}" fill="${['var(--go)','var(--ok)','var(--ink)'][id%3]}" fill-opacity=".85"/>`).join('');
-    if(i<f.length-1)playing=requestAnimationFrame(show);
+      +f[i].balls.map(([id])=>`<polyline points="${f.slice(0,i+1).flatMap(q=>q.balls.filter(b=>b[0]===id).map(b=>b[1]+','+-b[2])).join(' ')}" stroke="${color(id)}" stroke-opacity=".4" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"/>`).join('')
+      +f[i].springs.map(([p,q])=>{const a=f[i].balls.find(b=>b[0]===p),b=f[i].balls.find(x=>x[0]===q);return a&&b?`<path d="M${a[1]} ${-a[2]}L${b[1]} ${-b[2]}" stroke-dasharray="4 3" ${line}/>`:''}).join('')
+      +f[i].balls.map(([id,x,y,r])=>`<circle cx="${x}" cy="${-y}" r="${Math.max(r,dot)}" fill="${color(id)}" fill-opacity=".85"/>`).join('');
+    if(i<f.length-1)playing=requestAnimationFrame(show);else pause.hidden=true;
   };
+  pause.hidden=false;
   playing=requestAnimationFrame(show);
 }
 function go(){
   const r=runSWL(code.value);placed_=r.placed;
-  document.getElementById('out').textContent=r.text;
+  document.getElementById('out').textContent=r.motion&&r.text==='Done. Nothing to show.'?'Done. The movement is drawn below.':r.text;
   cancelAnimationFrame(playing);motion_=r.motion;
-  replay.hidden=!motion_;view.setAttribute('viewBox','0 0 300 190');
+  replay.hidden=!motion_;pause.hidden=true;view.setAttribute('viewBox','0 0 300 190');
   if(motion_)animate();else draw();
 }
+const pause=document.getElementById('pause');pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Resume':'Pause'};
 const replay=document.getElementById('replay');replay.onclick=animate;
 const code=document.getElementById('code'),view=document.getElementById('view');
 const save=()=>{try{localStorage.setItem('swl',code.value)}catch(e){}};

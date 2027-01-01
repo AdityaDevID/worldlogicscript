@@ -4,7 +4,7 @@
 
 **Write a world. Run it. See if it stands.**
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.21.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
+![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.22.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
 
 </div>
 
@@ -46,6 +46,7 @@ cd worldlogicscript
 npm install -g worldlogicscript
 swl              # interactive prompt, .exit to leave
 swl file.swl     # run a file
+swl --animate file.swl   # watch a world move
 ```
 
 **Command line** (Node.js 20+, also works in Termux):

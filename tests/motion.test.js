@@ -19,3 +19,10 @@ test('the prompt hides spawn and simulate numbers', () => {
   assert.strictEqual(s.eval('spawn(w,"b")'), '');
   assert.strictEqual(s.eval('simulate(w,1)'), '');
 });
+test('the terminal picture shows balls, springs and ground', () => {
+  const { view } = require('../src/animate.js');
+  const m = runSWL('let w=world({gravity:[0,0]})\nspawn(w,"a",{position:[0,1]})\nspawn(w,"b",{position:[10,1]})\nspring(w,"a","b",1,10)\nsimulate(w,1)').motion;
+  const text = view(m, 40, 10)(m.frames.at(-1)).join('\n');
+  assert.match(text, /o\.+@/);
+  assert.match(text, /=+\nt = 1\.00 s$/);
+});

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.22.0
+- New: `swl --animate file.swl` draws `world` movement in the terminal.
+- New: the playground draws springs and paths, and has a Pause button.
+- Changed: a program that only moves things now says where to see the movement.
+
 ## 0.21.0
 - New: the playground animates `world` simulations, with a Replay button.
 - Changed: the interactive prompt no longer shows the numbers returned by `spawn` and `simulate`.

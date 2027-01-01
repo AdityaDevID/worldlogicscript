@@ -1,18 +1,26 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const { runSWL } = require('../src/interpreter.js');
-const files = process.argv.slice(2);
+const args = process.argv.slice(2);
+const animate = args.includes('--animate');
+const files = args.filter(a => a !== '--animate');
 const { version } = require('../package.json');
 if (files[0] === '--version' || files[0] === '-v') { console.log(version); process.exit(0); }
-if (files[0] === '--help' || files[0] === '-h') { console.log('Usage: swl [file.swl ...]\nWithout a file, an interactive prompt starts.'); process.exit(0); }
+if (files[0] === '--help' || files[0] === '-h') { console.log('Usage: swl [file.swl ...]\nWithout a file, an interactive prompt starts.\n  --animate   draw the last world simulation of one file in the terminal'); process.exit(0); }
 const read = file => {
   try { return fs.readFileSync(file, 'utf8'); }
   catch (e) { console.error(`Cannot read "${file}": ${e.code === 'ENOENT' ? 'file not found' : e.message}`); process.exit(1); }
 };
+if (animate && files.length !== 1) { console.error('Usage: swl --animate <file.swl>'); process.exit(1); }
 if (!files.length) require('../src/repl.js').startRepl(version);
 else {
   const sources = files.map(read);
-  if (sources.length === 1) console.log(runSWL(sources[0]).text);
+  if (sources.length === 1) {
+    const { text, motion } = runSWL(sources[0]);
+    const quiet = motion && text === 'Done. Nothing to show.';
+    if (animate && motion) { if (!quiet) console.log(text); require('../src/animate.js').play(motion); }
+    else console.log(quiet ? 'Done. Add --animate to watch the movement.' : animate ? `${text}\nThere is no world movement to draw.` : text);
+  }
   else require('../src/parallel.js').runParallel(sources)
     .then(results => results.forEach((text, i) => console.log(`== ${files[i]} ==\n${text}`)));
 }
