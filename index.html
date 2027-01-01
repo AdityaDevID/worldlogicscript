@@ -22,29 +22,42 @@ svg{width:100%;height:190px}
 </style>
 <main>
 <h1>WorldLogicScript</h1>
-<nav><select id="ex" aria-label="Examples"><option value="0">Tower</option><option value="1">Find the limit</option><option value="2">Functions</option><option value="3">Free fall</option><option value="4">Pulley and lever</option><option value="5">Friction</option><option value="6">Collision</option><option value="7">Density</option><option value="8">Tipping</option><option value="9">Ramp and wheel</option><option value="10">Water pressure</option><option value="11">States and heat</option><option value="12">Fluids</option><option value="13">Reactions</option><option value="14">Lists and statistics</option><option value="15">Math and chance</option><option value="16">Circuits</option><option value="17">Sound and light</option><option value="18">Space</option><option value="19">Weather and population</option><option value="20">Events and time</option><option value="21">Traffic light</option><option value="22">Biology</option><option value="23">Geometry</option></select><label>Open .swl<input type="file" id="file" accept=".swl,.txt"></label></nav>
+<nav><select id="ex" aria-label="Examples"><option value="0">Tower</option><option value="1">Find the limit</option><option value="2">Functions</option><option value="3">Free fall</option><option value="4">Pulley and lever</option><option value="5">Friction</option><option value="6">Collision</option><option value="7">Density</option><option value="8">Tipping</option><option value="9">Ramp and wheel</option><option value="10">Water pressure</option><option value="11">States and heat</option><option value="12">Fluids</option><option value="13">Reactions</option><option value="14">Lists and statistics</option><option value="15">Math and chance</option><option value="16">Circuits</option><option value="17">Sound and light</option><option value="18">Space</option><option value="19">Weather and population</option><option value="20">Events and time</option><option value="21">Traffic light</option><option value="22">Biology</option><option value="23">Geometry</option><option value="24">Physics</option><option value="25">Chemistry</option><option value="26">Calculus</option><option value="27">Logic</option><option value="28">AI</option><option value="29">World simulation</option><option value="30">Earth and sky</option><option value="31">Life</option><option value="32">Engineering</option><option value="33">Tools</option></select><label>Open .swl<input type="file" id="file" accept=".swl,.txt"></label></nav>
 <textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Code"></textarea>
 <nav><button id="run">Run</button></nav>
 <pre id="out" aria-live="polite">Press Run to see the result.</pre>
 <svg id="view" viewBox="0 0 300 190" role="img" aria-label="Simulation drawing"></svg>
 </main>
-<script src="src/core.js?v=0.11.1"></script>
-<script src="src/lexer.js?v=0.11.1"></script>
-<script src="src/parser.js?v=0.11.1"></script>
-<script src="src/runtime.js?v=0.11.1"></script>
-<script src="src/lib/math.js?v=0.11.1"></script>
-<script src="src/lib/events.js?v=0.11.1"></script>
-<script src="src/lib/geometry.js?v=0.11.1"></script>
-<script src="src/world/structures.js?v=0.11.1"></script>
-<script src="src/world/mechanics.js?v=0.11.1"></script>
-<script src="src/world/machines.js?v=0.11.1"></script>
-<script src="src/world/matter.js?v=0.11.1"></script>
-<script src="src/world/electric.js?v=0.11.1"></script>
-<script src="src/world/waves.js?v=0.11.1"></script>
-<script src="src/world/space.js?v=0.11.1"></script>
-<script src="src/world/nature.js?v=0.11.1"></script>
-<script src="src/world/life.js?v=0.11.1"></script>
-<script src="src/interpreter.js?v=0.11.1"></script>
+<script src="src/core.js?v=0.12.0"></script>
+<script src="src/lexer.js?v=0.12.0"></script>
+<script src="src/parser.js?v=0.12.0"></script>
+<script src="src/runtime.js?v=0.12.0"></script>
+<script src="src/lib/kit.js?v=0.12.0"></script>
+<script src="src/lib/math.js?v=0.12.0"></script>
+<script src="src/lib/calculus.js?v=0.12.0"></script>
+<script src="src/lib/logic.js?v=0.12.0"></script>
+<script src="src/lib/ai.js?v=0.12.0"></script>
+<script src="src/lib/data.js?v=0.12.0"></script>
+<script src="src/lib/events.js?v=0.12.0"></script>
+<script src="src/lib/geometry.js?v=0.12.0"></script>
+<script src="src/lib/modules.js?v=0.12.0"></script>
+<script src="src/world/structures.js?v=0.12.0"></script>
+<script src="src/world/mechanics.js?v=0.12.0"></script>
+<script src="src/world/machines.js?v=0.12.0"></script>
+<script src="src/world/matter.js?v=0.12.0"></script>
+<script src="src/world/electric.js?v=0.12.0"></script>
+<script src="src/world/waves.js?v=0.12.0"></script>
+<script src="src/world/space.js?v=0.12.0"></script>
+<script src="src/world/nature.js?v=0.12.0"></script>
+<script src="src/world/life.js?v=0.12.0"></script>
+<script src="src/world/physics.js?v=0.12.0"></script>
+<script src="src/world/quantum.js?v=0.12.0"></script>
+<script src="src/world/chemistry.js?v=0.12.0"></script>
+<script src="src/world/biosphere.js?v=0.12.0"></script>
+<script src="src/world/earth.js?v=0.12.0"></script>
+<script src="src/world/engineering.js?v=0.12.0"></script>
+<script src="src/world/simulation.js?v=0.12.0"></script>
+<script src="src/interpreter.js?v=0.12.0"></script>
 <script>
 let placed_=[];
 
@@ -251,7 +264,111 @@ sphere(1m)
 
 let a = [0, 0]
 let b = [3, 4]
-say("Distance:", distance(a, b))`];
+say("Distance:", distance(a, b))`,
+`force({ mass: 10kg, acceleration: 2 })
+projectile({ speed: 20, angle: 45 })
+netforce([[3, 0], [0, 4]])
+coulomb({ charge1: 0.000001, charge2: 0.000001, distance: 1m })
+idealgas({ moles: 1, temperature: 273.15, volume: 0.0224 })
+reynolds({ speed: 1, size: 0.05m })
+lens({ focal: 10cm, object: 30cm })
+photon({ wavelength: 500 })
+halflife({ amount: 100, half: 5730, time: 11460 })`,
+`atom("Na")
+molecule("Ca(OH)2")
+balance(["H2", "O2"], ["H2O"])
+balance(["Fe", "O2"], ["Fe2O3"])
+combustion(1, 4)
+ph({ hydrogen: 0.001 })
+solubility("salt", 100, 50)
+fracture({ stress: 200, crack: 0.01m, toughness: 24 })`,
+`function f(x) { return x * x }
+say("slope at 3:", derivative(f, 3))
+say("area 0..3:", integrate(f, 0, 3))
+
+function g(x) { return x * x - 2 }
+say("root:", root(g, 0, 2))
+
+function decay(t, y) { return -y }
+say("y(1):", ode(decay, 1, 1))
+
+say(solve([[2, 1], [1, 3]], [5, 10]))
+stats([2, 4, 4, 4, 5, 5, 7, 9])`,
+`function rule(a, b) { return and(a, not_(b)) }
+function not_(x) { return !x }
+truthtable(rule, 2)
+
+say(causes({ rain: ["wet"], wet: ["slippery"] }, "rain"))
+say(infer(["bird"], [{ if: ["bird"], then: "animal" }]))
+say(depends({ app: ["lib"], lib: ["core"] }))
+decide({ a: { price: 9, quality: 3 }, b: { price: 5, quality: 2 } }, { price: -1, quality: 3 })`,
+`let net = network(2, 4, 1, 7)
+let data = [[[0, 0], [0]], [[0, 1], [1]], [[1, 0], [1]], [[1, 1], [0]]]
+train(net, data, 4000, 0.8)
+for (let i = 0; i < len(data); i += 1) {
+  say(data[i][0], "->", round(think(net, data[i][0])[0]))
+}
+
+say(pathfind(["...", ".#.", "..."], [0, 0], [2, 2]))
+predict([1, 2, 3], [2, 4, 6], 10)
+
+function cost(x) { return pow(x - 3, 2) }
+optimize(cost, 0, 10)`,
+`let w = world({ bounce: 0.8 })
+spawn(w, "ball", { position: [0, 10], velocity: [2, 0] })
+snapshot(w)
+simulate(w, 1)
+say("after 1 s:", entity(w, "ball").position)
+rewind(w, 0)
+say("rewound:", entity(w, "ball").position)
+
+function wind(e, dt) { e.velocity[0] += 1 * dt }
+law(w, wind)
+simulate(w, 1)
+say("with wind:", entity(w, "ball").velocity)
+
+say(terrain(8, 42))
+say(life([".....", "..#..", "..#..", "..#..", "....."]))`,
+`atmosphere({ altitude: 3000m })
+weather({ temperature: 28, humidity: 90, pressure: 995 })
+climate({})
+watercycle(1000, 10, 50, 100)
+quake({ magnitude: 6 })
+kepler({ axis: 1.524 })
+say(rock("igneous", "weathering"))`,
+`let cat = organism("Mimi", { energy: 50 })
+say("alive:", live(cat, 10, 5))
+protein("ATGGCCTGGTAA")
+foodweb({ grass: [], rabbit: ["grass"], fox: ["rabbit"] })
+enzyme({ substrate: 2, vmax: 10, km: 2 })
+evolve({ size: 200, fitness: 1.2, generations: 30 })`,
+`beam({ load: 10000, span: 4m, width: 0.1m, height: 0.2m })
+
+let wall = structure("wall", "wood")
+damage(wall, 2000)
+say("health:", wall.health)
+
+let r = robot()
+drive(r, 3)
+turn(r, 90)
+drive(r, 4)
+say("robot:", r.x, r.y)
+
+pid({ target: 100, p: 0.4, i: 0.01, d: 0.1 })
+pinwrite(13, 1)
+say("pin 13:", pinread(13))`,
+`say(convert(100, "km/h", "m/s"), convert(100, "C", "F"))
+measure([9.8, 9.81, 9.79, 9.82])
+use("space")
+say(square(4), boxvolume(2))
+
+function double(x) { return x * 2 }
+experiment("double", double, [1, 2, 3])
+chart([3, 7, 5], ["a", "b", "c"])
+
+let saved = tojson({ name: "Tower", mass: 5t })
+say(saved)
+say(fromjson(saved).name)`];
 function draw(){
   const s=placed_.at(-1);
   if(!s){view.innerHTML='';return}

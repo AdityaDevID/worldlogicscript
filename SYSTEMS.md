@@ -1,0 +1,158 @@
+# Status sistem (0.12.0)
+
+Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
+
+✅ Sudah ada sebelumnya: 15 · ✅ Berfungsi: 30 · 🟡 Model sederhana: 99 · 🧪 Simulasi saja: 5 · ❌ Belum: 1 · Total: 150
+
+| Sistem | Status | Fungsi |
+|---|---|---|
+| Physics | 🟡 Model sederhana | semua formula fisika |
+| Gravity | 🟡 Model sederhana | gravity, planet, world |
+| Pressure | 🟡 Model sederhana | pressure, hydraulic |
+| Force | 🟡 Model sederhana | force, netforce |
+| Motion | 🟡 Model sederhana | motion, projectile |
+| Momentum | ✅ Sudah ada sebelumnya | momentum |
+| Collision | ✅ Sudah ada sebelumnya | collide |
+| Friction | ✅ Sudah ada sebelumnya | slide |
+| Acceleration | ✅ Berfungsi | accelerate |
+| Velocity | ✅ Berfungsi | velocity |
+| Energy | 🟡 Model sederhana | energy, work |
+| Thermodynamics | 🟡 Model sederhana | idealgas, carnot |
+| Electromagnetic | 🟡 Model sederhana | coulomb, lorentz, induction |
+| Fluid Dynamics | 🟡 Model sederhana | bernoulli, reynolds, stokes, drag |
+| Wave | 🟡 Model sederhana | wave, interfere |
+| Sound | 🟡 Model sederhana | echo, decibel, doppler |
+| Light | 🟡 Model sederhana | refract, photon |
+| Optics | 🟡 Model sederhana | refract, lens |
+| Quantum Physics | 🟡 Model sederhana | photon, debroglie, uncertainty, quantumbox, qubit |
+| Atomic | 🟡 Model sederhana | atom |
+| Molecular | ✅ Berfungsi | molecule, moles |
+| Chemistry | 🟡 Model sederhana | balance, ph, molecule |
+| Chemical Reaction | ✅ Berfungsi | balance, react |
+| Material | 🟡 Model sederhana | substance |
+| Substance | 🟡 Model sederhana | substance, state |
+| Density | ✅ Sudah ada sebelumnya | density, massdensity |
+| Viscosity | 🟡 Model sederhana | viscosity |
+| Elasticity | 🟡 Model sederhana | elasticity |
+| Conductivity | 🟡 Model sederhana | substance, resistance |
+| Solubility | 🟡 Model sederhana | solubility |
+| Phase Transition | 🟡 Model sederhana | state, phase |
+| Biology | 🟡 Model sederhana | cross, cell, protein |
+| Organism | 🟡 Model sederhana | organism, live |
+| Metabolism | 🟡 Model sederhana | metabolism, respiration |
+| Ecosystem | 🟡 Model sederhana | ecosystem, foodweb |
+| Evolution | 🟡 Model sederhana | evolve, hardyweinberg |
+| Population | ✅ Sudah ada sebelumnya | population |
+| Environment | 🟡 Model sederhana | weather, climate, world |
+| Weather | 🟡 Model sederhana | weather, dewpoint |
+| Climate | 🟡 Model sederhana | climate |
+| Water Cycle | 🟡 Model sederhana | watercycle |
+| Geological | 🟡 Model sederhana | rock, radiodate, quake |
+| Tectonic | 🟡 Model sederhana | plate, quake |
+| Erosion | 🟡 Model sederhana | erosion |
+| Planetary | 🟡 Model sederhana | planet |
+| Orbital Mechanics | 🟡 Model sederhana | orbit, kepler, hohmann |
+| Astronomy | 🟡 Model sederhana | star, parallax, schwarzschild |
+| Time | ✅ Sudah ada sebelumnya | after, every, advance, now |
+| Space | 🟡 Model sederhana | vadd, distance, world |
+| Dimension | ✅ Berfungsi | world({dimensions}), distance |
+| Natural Law | 🟡 Model sederhana | world (gravitasi, pantulan, gesekan) |
+| Custom Law | ✅ Berfungsi | law |
+| Logic | ✅ Sudah ada sebelumnya | if, while, operator |
+| Boolean Logic | ✅ Berfungsi | and, or, xor, truthtable |
+| Causal Logic | 🟡 Model sederhana | causes |
+| Probability | ✅ Berfungsi | chance, binomial, normal |
+| Statistics | ✅ Berfungsi | stats, correlation, average |
+| Mathematical | ✅ Berfungsi | matmul, det, solve, log |
+| Geometry | 🟡 Model sederhana | triangle, polygon, circle, sphere |
+| Trigonometry | ✅ Berfungsi | sin, cos, asin, atan2 |
+| Calculus | ✅ Berfungsi | derivative, integrate |
+| Numerical Computation | ✅ Berfungsi | root, integrate, solve |
+| Differential Equation | ✅ Berfungsi | ode |
+| Constraint | 🟡 Model sederhana | constrain, clamp |
+| Dependency | ✅ Berfungsi | depends |
+| Rule Engine | 🟡 Model sederhana | rules, infer |
+| Event | ✅ Sudah ada sebelumnya | on, emit |
+| State Machine | ✅ Sudah ada sebelumnya | machine, go |
+| Decision | 🟡 Model sederhana | decide |
+| Behavior | 🟡 Model sederhana | behavior (behavior tree) |
+| Artificial Intelligence | 🟡 Model sederhana | learn, pathfind, behavior |
+| Neural Network | 🟡 Model sederhana | network, train, think |
+| Learning | 🟡 Model sederhana | learn, train |
+| Optimization | 🟡 Model sederhana | optimize |
+| Prediction | 🟡 Model sederhana | predict (regresi linear) |
+| World Engine | 🟡 Model sederhana | world, simulate |
+| Reality Engine | 🟡 Model sederhana | world, law (bukan realitas penuh) |
+| Simulation Engine | 🟡 Model sederhana | simulate |
+| Environment Engine | 🟡 Model sederhana | world, weather |
+| Construction Engine | 🟡 Model sederhana | blueprint, support, beam |
+| Structure | ✅ Sudah ada sebelumnya | support, place, structure |
+| Architecture | 🟡 Model sederhana | blueprint |
+| Building Material | 🟡 Model sederhana | buildingmaterial |
+| Structural Integrity | 🟡 Model sederhana | support, beam |
+| Destruction | 🟡 Model sederhana | damage |
+| Object | ✅ Sudah ada sebelumnya | { } object |
+| Entity | ✅ Berfungsi | spawn, entity, remove |
+| Particle | 🟡 Model sederhana | particles |
+| Voxel | ✅ Berfungsi | voxels, setvoxel, getvoxel |
+| Terrain | 🟡 Model sederhana | terrain |
+| Procedural Generation | 🟡 Model sederhana | terrain, life |
+| 2D Simulation | 🟡 Model sederhana | world |
+| 3D Simulation | 🟡 Model sederhana | world({dimensions:3}), project3d |
+| Multi-World | ✅ Berfungsi | beberapa world |
+| Multi-Universe | 🟡 Model sederhana | multiverse |
+| Time Dilation | ✅ Sudah ada sebelumnya | dilate, gravitytime |
+| Parallel Simulation | ✅ Berfungsi | runParallel (Node) |
+| Distributed Simulation | 🧪 Simulasi saja | split, merge (tanpa jaringan) |
+| Real-Time Simulation | 🧪 Simulasi saja | realtime (frame simulasi, tidak menunggu jam asli) |
+| Historical Simulation | 🟡 Model sederhana | snapshot, rewind, history |
+| Unit Conversion | ✅ Berfungsi | convert |
+| Measurement | ✅ Berfungsi | measure, percenterror |
+| Precision | ✅ Berfungsi | precision, decimals |
+| Error Detection | 🟡 Model sederhana | attempt, pesan error per baris |
+| Validation | 🟡 Model sederhana | validate, assert |
+| Debugging | 🟡 Model sederhana | debug, typeof |
+| Visualization | 🟡 Model sederhana | chart, canvas (teks), gambar penyangga |
+| Data Analysis | 🟡 Model sederhana | stats, correlation, predict |
+| Data Recording | ✅ Berfungsi | record, history |
+| Experiment | 🟡 Model sederhana | experiment |
+| Laboratory | 🟡 Model sederhana | experiment, measure, record |
+| Scenario | ✅ Berfungsi | scenario |
+| Sandbox | ✅ Sudah ada sebelumnya | playground, batas langkah |
+| Plugin | ✅ Berfungsi | registerPlugin, use |
+| Module | ✅ Berfungsi | module, importing |
+| Package Manager | 🟡 Model sederhana | packages, use (registry lokal, tanpa unduh) |
+| Library | 🟡 Model sederhana | package bawaan shapes, finance, space |
+| API | ✅ Berfungsi | runSWL, registerPlugin, registerPackage |
+| Serialization | ✅ Berfungsi | tojson, fromjson |
+| Import/Export | 🟡 Model sederhana | tojson, tocsv, buka file .swl |
+| Memory Management | 🟡 Model sederhana | resources, forget, batas ukuran |
+| Resource Management | 🟡 Model sederhana | resources, batas langkah |
+| Parallel Processing | ✅ Berfungsi | runParallel, bin/swl.js banyak file (Node) |
+| GPU Acceleration | ❌ Belum | belum dibuat |
+| Hardware Interaction | 🧪 Simulasi saja | pinwrite, pinread (pin virtual) |
+| Sensor | 🧪 Simulasi saja | sensor (bacaan dengan noise) |
+| Robotics | 🧪 Simulasi saja | robot, drive, turn |
+| Automation | 🟡 Model sederhana | automate, pid |
+| Electrical Circuit | 🟡 Model sederhana | ohm, series, parallel, rccircuit, divider |
+| Nuclear Physics | 🟡 Model sederhana | binding, massenergy, halflife |
+| Radiation | 🟡 Model sederhana | radiation, radiate |
+| Magnetism | 🟡 Model sederhana | magnetic |
+| Combustion | 🟡 Model sederhana | combustion |
+| Combustion Reaction | ✅ Berfungsi | combustion |
+| Corrosion | 🟡 Model sederhana | corrosion |
+| Biological Reaction | 🟡 Model sederhana | enzyme, photosynthesis, respiration |
+| Food Chain | ✅ Sudah ada sebelumnya | foodchain |
+| Genetic | 🟡 Model sederhana | cross, protein |
+| Cellular | 🟡 Model sederhana | cell, divide |
+| Fluid Pressure | ✅ Sudah ada sebelumnya | pressure, hydraulic |
+| Atmospheric | 🟡 Model sederhana | atmosphere |
+| Oceanography | 🟡 Model sederhana | ocean |
+| Magnetic Field | 🟡 Model sederhana | magnetic |
+| Gravitational Field | 🟡 Model sederhana | gravity |
+| Electric Field | 🟡 Model sederhana | coulomb |
+| Thermal Transfer | 🟡 Model sederhana | conduction, convection, radiate |
+| Chemical Equilibrium | 🟡 Model sederhana | equilibrium |
+| Reaction Kinetics | 🟡 Model sederhana | kinetics, arrhenius |
+| Material Deformation | 🟡 Model sederhana | deform |
+| Fracture Mechanics | 🟡 Model sederhana | fracture |

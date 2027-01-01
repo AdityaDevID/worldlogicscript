@@ -1,0 +1,8 @@
+function rule(a, b) { return and(a, not_(b)) }
+function not_(x) { return !x }
+truthtable(rule, 2)
+
+say(causes({ rain: ["wet"], wet: ["slippery"] }, "rain"))
+say(infer(["bird"], [{ if: ["bird"], then: "animal" }]))
+say(depends({ app: ["lib"], lib: ["core"] }))
+decide({ a: { price: 9, quality: 3 }, b: { price: 5, quality: 2 } }, { price: -1, quality: 3 })

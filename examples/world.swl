@@ -1,0 +1,15 @@
+let w = world({ bounce: 0.8 })
+spawn(w, "ball", { position: [0, 10], velocity: [2, 0] })
+snapshot(w)
+simulate(w, 1)
+say("after 1 s:", entity(w, "ball").position)
+rewind(w, 0)
+say("rewound:", entity(w, "ball").position)
+
+function wind(e, dt) { e.velocity[0] += 1 * dt }
+law(w, wind)
+simulate(w, 1)
+say("with wind:", entity(w, "ball").velocity)
+
+say(terrain(8, 42))
+say(life([".....", "..#..", "..#..", "..#..", "....."]))

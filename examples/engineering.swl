@@ -1,0 +1,15 @@
+beam({ load: 10000, span: 4m, width: 0.1m, height: 0.2m })
+
+let wall = structure("wall", "wood")
+damage(wall, 2000)
+say("health:", wall.health)
+
+let r = robot()
+drive(r, 3)
+turn(r, 90)
+drive(r, 4)
+say("robot:", r.x, r.y)
+
+pid({ target: 100, p: 0.4, i: 0.01, d: 0.1 })
+pinwrite(13, 1)
+say("pin 13:", pinread(13))

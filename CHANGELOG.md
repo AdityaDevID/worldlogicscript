@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0
+- New: physics, fields, heat, fluids, optics, quantum, nuclear and radiation functions.
+- New: atoms, reaction balancing, kinetics, materials, life, earth, ocean and astronomy models.
+- New: calculus, matrices, probability, logic, rules, small neural networks and pathfinding.
+- New: worlds with entities and custom laws, voxels, terrain, snapshots, robots and virtual pins.
+- New: unit conversion, records, text charts, JSON/CSV, packages, plugins and parallel runs (Node).
+- New: SYSTEMS.md with the status of every system.
+
 ## 0.11.1
 - Fixed: `return` with no value, object properties (`obj.a`) and `%` with mixed units.
 - Fixed: `==` now compares real values (`"5" == 5` is false, no more 3-decimal rounding).

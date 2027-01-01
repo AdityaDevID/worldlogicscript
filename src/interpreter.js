@@ -1,13 +1,14 @@
 // WorldLogicScript interpreter: loads the modules and runs a program (MIT)
 if (typeof require === 'function') {
-  for (const file of ['core', 'lexer', 'parser', 'runtime', 'lib/math', 'lib/events', 'lib/geometry', 'world/structures', 'world/mechanics', 'world/machines', 'world/matter', 'world/electric', 'world/waves', 'world/space', 'world/nature', 'world/life']) require(`./${file}.js`);
+  for (const file of ['core', 'lexer', 'parser', 'runtime', 'lib/kit', 'lib/math', 'lib/calculus', 'lib/logic', 'lib/ai', 'lib/data', 'lib/events', 'lib/geometry', 'lib/modules', 'world/structures', 'world/mechanics', 'world/machines', 'world/matter', 'world/electric', 'world/waves', 'world/space', 'world/nature', 'world/life', 'world/physics', 'world/quantum', 'world/chemistry', 'world/biosphere', 'world/earth', 'world/engineering', 'world/simulation']) require(`./${file}.js`);
 }
 (S => {
 const { Err, check, fmt, lex, parse, run, child, BUILTIN } = S;
 function runSWL(src){
   S.line=1;S.out=[];S.placed=[];S.steps=S.depth=0;
   S.events=new Map();S.timers=[];S.clock=0;S.advancing=false;
-  const env=child(null);
+  S.modules=new Map();S.loaded=new Set();S.logs=new Map();S.pins=new Map();S.work=0;
+  const env=child(null);S.env=env;
   Object.assign(env.v,BUILTIN,{steel:'steel',concrete:'concrete',wood:'wood'});
   try{
     run(parse(lex(src)),env);
@@ -28,6 +29,7 @@ function runSWL(src){
   }
   return { text: S.out.join('\n') || 'Done. Nothing to show.', placed: S.placed };
 }
+const { registerPlugin, registerPackage } = S;
 Object.assign(globalThis, { runSWL, check });
-if (typeof module !== 'undefined') module.exports = { runSWL };
+if (typeof module !== 'undefined') module.exports = { runSWL, registerPlugin, registerPackage };
 })(globalThis.SWL);

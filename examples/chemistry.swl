@@ -1,0 +1,8 @@
+atom("Na")
+molecule("Ca(OH)2")
+balance(["H2", "O2"], ["H2O"])
+balance(["Fe", "O2"], ["Fe2O3"])
+combustion(1, 4)
+ph({ hydrogen: 0.001 })
+solubility("salt", 100, 50)
+fracture({ stress: 200, crack: 0.01m, toughness: 24 })

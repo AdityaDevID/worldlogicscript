@@ -1,0 +1,12 @@
+let net = network(2, 4, 1, 7)
+let data = [[[0, 0], [0]], [[0, 1], [1]], [[1, 0], [1]], [[1, 1], [0]]]
+train(net, data, 4000, 0.8)
+for (let i = 0; i < len(data); i += 1) {
+  say(data[i][0], "->", round(think(net, data[i][0])[0]))
+}
+
+say(pathfind(["...", ".#.", "..."], [0, 0], [2, 2]))
+predict([1, 2, 3], [2, 4, 6], 10)
+
+function cost(x) { return pow(x - 3, 2) }
+optimize(cost, 0, 10)

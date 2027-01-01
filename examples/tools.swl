@@ -1,0 +1,12 @@
+say(convert(100, "km/h", "m/s"), convert(100, "C", "F"))
+measure([9.8, 9.81, 9.79, 9.82])
+use("space")
+say(square(4), boxvolume(2))
+
+function double(x) { return x * 2 }
+experiment("double", double, [1, 2, 3])
+chart([3, 7, 5], ["a", "b", "c"])
+
+let saved = tojson({ name: "Tower", mass: 5t })
+say(saved)
+say(fromjson(saved).name)

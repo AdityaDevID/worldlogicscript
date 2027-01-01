@@ -1,0 +1,6 @@
+let cat = organism("Mimi", { energy: 50 })
+say("alive:", live(cat, 10, 5))
+protein("ATGGCCTGGTAA")
+foodweb({ grass: [], rabbit: ["grass"], fox: ["rabbit"] })
+enzyme({ substrate: 2, vmax: 10, km: 2 })
+evolve({ size: 200, fitness: 1.2, generations: 30 })

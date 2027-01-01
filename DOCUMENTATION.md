@@ -144,6 +144,40 @@ An object on a support cannot be used with `tip()`, `ramp()` or `wheel()`.
 ## Geometry
 `circle(2m)` returns `area` and `around`. `sphere(1m)` returns `volume` and `surface`. `distance([0, 0], [3, 4])` works with any number of dimensions.
 
+## New in 0.12.0
+Formula functions take one object, for example `force({ mass: 10kg, acceleration: 2 })`. Plain numbers are SI units unless stated. Trigonometry and angles use degrees.
+
+| Topic | Functions |
+|---|---|
+| Motion and forces | `force accelerate velocity motion projectile netforce energy work gravity` |
+| Fields and circuits | `coulomb magnetic lorentz induction rccircuit divider` |
+| Heat and fluids | `idealgas carnot conduction convection radiate bernoulli reynolds stokes drag hydraulic` |
+| Waves and optics | `decibel doppler interfere lens` |
+| Quantum and nuclear | `photon debroglie uncertainty quantumbox qubit halflife binding massenergy radiation` |
+| Chemistry | `atom molecule moles balance combustion ph kinetics arrhenius equilibrium solubility phase` |
+| Materials | `substance buildingmaterial viscosity corrosion elasticity deform fracture resistance massdensity` |
+| Life | `organism live cell metabolism photosynthesis respiration enzyme protein evolve hardyweinberg foodweb` |
+| Earth and sky | `atmosphere weather climate ocean watercycle rock erosion plate quake radiodate kepler hohmann star parallax schwarzschild gravitytime` |
+| Engineering | `beam blueprint structure damage sensor robot turn drive automate pid pinwrite pinread` |
+| Math | `log log10 exp asin acos atan atan2 triangle polygon rotate project3d vadd vscale dot cross3 length matmul det solve derivative integrate root ode stats correlation factorial choose binomial normal chance` |
+| Logic | `and or xor nand nor implies truthtable causes infer rules constrain clamp depends decide behavior` |
+| AI | `network train think learn optimize predict pathfind` |
+| Worlds | `world spawn remove entity entities push_entity law simulate multiverse clone snapshot rewind particles voxels setvoxel getvoxel terrain life realtime` |
+| Data | `convert measure precision decimals percenterror assert typeof validate attempt debug resources record history forget chart canvas tojson fromjson tocsv experiment scenario` |
+| Modules | `packages use module importing tasks split merge` |
+
+Each example in `examples/` shows how to call them. [SYSTEMS.md](SYSTEMS.md) lists every system and how complete it is.
+
+### JavaScript API
+```js
+const { runSWL, registerPlugin, registerPackage } = require('./src/interpreter.js');
+const { runParallel } = require('./src/parallel.js');   // Node only, CPU threads
+registerPlugin('hello', { greet: () => 'hi' });         // then use("hello") in .swl
+```
+Plugins run real JavaScript with full access: only register code you trust.
+
+`node bin/swl.js a.swl b.swl` runs several files at the same time.
+
 ## Physics model
 g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).
 

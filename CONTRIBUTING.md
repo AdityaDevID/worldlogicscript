@@ -14,6 +14,9 @@ Bug reports are welcome: include your `.swl` code, what you expected and what ha
 | `src/lib/math.js` | math, lists, statistics and chance |
 | `src/lib/events.js` | events, time and state machines |
 | `src/lib/geometry.js` | shapes and distance |
+| `src/lib/kit.js` | shared helpers for new built-ins |
+| `src/lib/logic.js`, `ai.js`, `data.js`, `calculus.js`, `modules.js` | logic, AI, data tools, math, packages |
+| `src/parallel.js` | threads (Node only) |
 | `src/world/*.js` | built-in world functions, grouped by topic |
 | `src/interpreter.js` | loads the modules and provides `runSWL()` |
 

@@ -1,0 +1,7 @@
+atmosphere({ altitude: 3000m })
+weather({ temperature: 28, humidity: 90, pressure: 995 })
+climate({})
+watercycle(1000, 10, 50, 100)
+quake({ magnitude: 6 })
+kepler({ axis: 1.524 })
+say(rock("igneous", "weathering"))
