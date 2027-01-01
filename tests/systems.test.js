@@ -45,3 +45,12 @@ test('walls keep things inside', () => has('let w=world({gravity:[0,0],ground:fa
 test('rewind restores springs and counters', () => has('let w=world({ground:false})\nspawn(w,"a",{})\nspawn(w,"b",{position:[1,0]})\nsnapshot(w)\nspring(w,"a","b",1,1)\nrewind(w,0)\nsimulate(w,1)\nsay(entity(w,"a").position[0])', /^0$/));
 test('exploding spring is reported', () => has('let w=world({gravity:[0,0],ground:false})\nspawn(w,"a",{})\nspawn(w,"b",{position:[2,0]})\nspring(w,"a","b",100000000,1)\nsimulate(w,10,0.1)', /blew up/));
 test('heavy elements', () => has('molecule("UF6")\natom("Og")', /352\.0[\s\S]*atomic number 118/));
+
+test('simulate runs exactly the asked time', () => has('let w=world({})\nsay(simulate(w,0.015)*1000)', /^15$/));
+test('rewind also removes laws added later', () => has('let w=world({gravity:[0,0],ground:false})\nspawn(w,"a",{})\nsnapshot(w)\nfunction push(e,dt){e.velocity[0]+=1}\nlaw(w,push)\nrewind(w,0)\nsimulate(w,0.1)\nsay(entity(w,"a").velocity)', /^\[0, 0\]$/));
+test('syntax error points at the right line', () => has('say(1)\nfunction f(a,\nb,\n5) { }', /line 4/));
+test('CSV keeps double quotes', () => {
+  registerPlugin('quoted', { quoted: () => 'say "hi", ok' });
+  has('use("quoted")\nsay(fromcsv(tocsv([["t"],[quoted()]]))[0].t)', /^say "hi", ok$/);
+});
+test('loadworld keeps the collision count', () => has('let w=world({gravity:[0,0],ground:false,bounce:1})\nspawn(w,"a",{velocity:[2,0],radius:1})\nspawn(w,"b",{position:[4,0],radius:1})\nsimulate(w,3)\nsay(loadworld(saveworld(w)).collisions)', /^1$/));

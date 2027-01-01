@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.2
+- Fixed: `simulate` could run longer or shorter than asked.
+- Fixed: `rewind` kept laws added after the snapshot.
+- Fixed: some syntax errors showed the wrong line.
+- Fixed: `tocsv` changed double quotes into apostrophes.
+- Fixed: `loadworld` lost the collision count.
+- `gpu-test.html` now fails when the CPU fallback answered or the difference is over a limit.
+
 ## 0.17.1
 - Fixed: on the GPU, `pow` of a negative number with a fractional power and `log` of a negative number gave a number instead of an error.
 - `gpu-test.html` now checks answers on your device, not only speed.

@@ -74,7 +74,7 @@ def({
   },
   tojson:save,
   fromjson:s=>{let v;try{v=JSON.parse(text(s,'JSON'))}catch{fail('Syntax Error','this is not valid JSON')}return load(v)},
-  tocsv:rows=>{const a=list(rows,'rows').map(r=>list(r,'row').map(c=>{const s=fmt(c);return/[",\n]/.test(s)?'"'+s.replaceAll('"',"'")+'"':s}).join(','));return a.join('\n')},
+  tocsv:rows=>{const a=list(rows,'rows').map(r=>list(r,'row').map(c=>{const s=fmt(c);return/[",\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s}).join(','));return a.join('\n')},
   // experiment(name, fn, inputs): run fn for each input and record the results
   experiment:(name,fn,inputs)=>{
     func(fn,'experiment');const a=list(inputs,'inputs');if(a.length>100)fail('Logic Error','at most 100 trials');

@@ -6,8 +6,8 @@ function parse(T){
   let i=0;
   const at=v=>T[i].k!='str'&&T[i].v===v;
   const eat=v=>at(v)&&!!++i;
-  const need=v=>{line=T[i].l;if(!eat(v))fail('Syntax Error',`expected "${v}" but found "${T[i].v}"`)};
-  const id=()=>{line=T[i].l;if(T[i].k!='id')fail('Syntax Error','expected a name');return T[i++].v};
+  const need=v=>{S.line=T[i].l;if(!eat(v))fail('Syntax Error',`expected "${v}" but found "${T[i].v}"`)};
+  const id=()=>{S.line=T[i].l;if(T[i].k!='id')fail('Syntax Error','expected a name');return T[i++].v};
   const name=()=>{const n=id();if(KEYWORDS.includes(n))fail('Syntax Error',`"${n}" is a reserved word`);return n};
   const key=k=>{if(k=='kind'||k=='__proto__')fail('Syntax Error',`"${k}" is a reserved property name`);return k};
   const list=(end,fn)=>{const a=[];while(!eat(end)){a.push(fn());if(!eat(',')){need(end);break}}return a};

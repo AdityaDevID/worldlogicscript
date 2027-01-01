@@ -85,16 +85,16 @@ def({
   },
   law:(w,fn)=>{isWorld(w);if(w.laws.length>=20)fail('Logic Error','too many laws');w.laws.push(func(fn,'law'))},
   simulate:(w,seconds,dt=0.01)=>{
-    isWorld(w);const t=zero(seconds,'seconds'),h=pos(dt,'step'),n=Math.round(t/h);
+    isWorld(w);const t=zero(seconds,'seconds'),h=pos(dt,'step'),n=Math.ceil(t/h-1e-9); // whole steps that add up to exactly t, none longer than dt
     if(n>10000)fail('Logic Error','use a shorter time or a bigger step');
-    for(let i=0;i<n;i++)step(w,h);
+    for(let i=0;i<n;i++)step(w,t/n);
     return w.props.time;
   },
   // simulate several worlds in step with each other
   multiverse:(worlds,seconds,dt=0.01)=>{const a=list(worlds,'worlds').map(isWorld);if(a.length>10)fail('Logic Error','at most 10 worlds');for(const w of a)S.BUILTIN.simulate(w,seconds,dt)},
   clone:w=>copy(isWorld(w)),
   snapshot:w=>{isWorld(w);if(w.saved.length>=100)fail('Logic Error','too many snapshots');cost(w.items.length/10);w.saved.push(copy(w));return w.saved.length-1},
-  rewind:(w,index)=>{const s=isWorld(w).saved[whole(index,'snapshot',0,99)]??fail('Logic Error','there is no such snapshot');const c=copy(s);w.items=c.items;w.springs=c.springs;w.props=c.props},
+  rewind:(w,index)=>{const s=isWorld(w).saved[whole(index,'snapshot',0,99)]??fail('Logic Error','there is no such snapshot');const c=copy(s);w.items=c.items;w.springs=c.springs;w.props=c.props;w.laws=c.laws},
   // random specks that move and fade
   particles:(count,speed,seconds,gravity=-9.81)=>{
     const n=whole(count,'count',1,5000),v=zero(speed,'speed'),t=zero(seconds,'seconds'),g=real(gravity,'gravity');cost(n/10);

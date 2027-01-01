@@ -14,7 +14,7 @@ def({
     const w=S.BUILTIN.world({dimensions:d.props.dimensions,gravity:d.gravity,ground:d.ground,bounce:d.bounce,friction:d.friction,drag:d.drag,attraction:d.attraction,...d.walls&&{walls:d.walls}});
     for(const x of list(d.items,'items',0))S.BUILTIN.spawn(w,x.name,{position:x.position,velocity:x.velocity,mass:x.mass,radius:x.radius,fixed:x.fixed});
     for(const s of list(d.springs,'springs',0)){if(alive(w).some(x=>x.name===s.a)&&alive(w).some(x=>x.name===s.b))S.BUILTIN.spring(w,s.a,s.b,s.stiffness,s.length,s.damping)}
-    w.props.time=zero(d.props.time,'time');return w;
+    w.props.time=zero(d.props.time,'time');w.props.collisions=zero(d.props.collisions??0,'collisions');return w;
   },
   // how much energy and momentum change over a run
   lawcheck:(w,seconds,dt=0.01)=>{
