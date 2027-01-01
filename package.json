@@ -11,11 +11,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adityadevid/worldlogicscript.git"
+    "url": "git+https://github.com/AdityaDevID/worldlogicscript.git"
   },
-  "homepage": "https://github.com/adityadevid/worldlogicscript#readme",
+  "homepage": "https://github.com/AdityaDevID/worldlogicscript#readme",
   "bugs": {
-    "url": "https://github.com/adityadevid/worldlogicscript/issues"
+    "url": "https://github.com/AdityaDevID/worldlogicscript/issues"
   },
   "engines": {
     "node": ">=18"

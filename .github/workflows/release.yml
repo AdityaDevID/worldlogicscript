@@ -1,26 +1,45 @@
 name: release
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+  workflow_dispatch:
+concurrency: release
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write   # npm trusted publishing
     env:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
-      - run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+          node-version: 24
+      - name: Check what is already published
+        id: check
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if npm view "worldlogicscript@$VERSION" version 2>/dev/null | grep -q .; then
+            echo "$VERSION is already on npm"
+          elif npm view worldlogicscript name >/dev/null 2>&1 || [ -n "$NPM_TOKEN" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The package is not on npm yet. Publish the first version by hand, or add the NPM_TOKEN secret."
+          fi
       - run: npm test
-      - run: gh release create "$GITHUB_REF_NAME" --generate-notes
+      - name: Publish to npm
+        if: steps.check.outputs.publish == 'true'
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" > ~/.npmrc
+          fi
+          npm publish --access public
+      - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: npm publish
-        if: env.NPM_TOKEN != ''
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          TAG: v${{ steps.check.outputs.version }}
+        run: gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --generate-notes
