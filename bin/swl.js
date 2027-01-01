@@ -21,11 +21,15 @@ if (!files.length) require('../src/repl.js').startRepl(version);
 else {
   const sources = files.map(read);
   if (sources.length === 1) {
-    const { text, motion } = runSWL(sources[0]);
+    const { text, motion, failed } = runSWL(sources[0]);
+    if (failed) process.exitCode = 1;
     const quiet = motion && text === 'Done. Nothing to show.';
     if (animate && motion) { if (!quiet) console.log(text); require('../src/animate.js').play(motion); }
     else console.log(quiet ? 'Done. Add --animate to watch the movement.' : animate ? `${text}\nThere is no world movement to draw.` : text);
   }
   else require('../src/parallel.js').runParallel(sources)
-    .then(results => results.forEach((text, i) => console.log(`== ${files[i]} ==\n${text}`)));
+    .then(results => results.forEach((text, i) => {
+      if (/^\w+ (Error|Failure)\b/m.test(text)) process.exitCode = 1;
+      console.log(`== ${files[i]} ==\n${text}`);
+    }));
 }

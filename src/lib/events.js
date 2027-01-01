@@ -45,6 +45,7 @@ Object.assign(BUILTIN, {
     if(!isDict(rules))fail('Function Failure','use machine("start", { start: ["next"] })');
     for(const[from,to]of Object.entries(rules))
       if(!Array.isArray(to)||to.some(x=>!Object.hasOwn(rules,x)))fail('Logic Error',`state "${from}" needs a list of states that are all defined`);
+    if(typeof start!='string')fail('Logic Error','the first state must be text');
     if(!Object.hasOwn(rules,start))fail('Logic Error',`there is no state "${start}"`);
     // keep a private copy so later edits cannot break the machine
     const copy=Object.fromEntries(Object.entries(rules).map(([from,to])=>[from,[...to]]));

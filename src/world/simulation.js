@@ -2,6 +2,8 @@
 (S => {
 const { fail, isDict, truthy, kit:{def,real,pos,zero,whole,list,nums,dict,func,text,cost,out} } = S;
 const isWorld=w=>w?.kind=='world'?w:fail('Function Failure','expected a world from world()');
+// a misspelled option is an error, not silently ignored
+const only=(o,use,keys)=>{dict(o,use);for(const k of Object.keys(o))if(!keys.includes(k))fail('Function Failure',`${use} does not use "${k}"`)};
 const isVox=v=>v?.kind=='voxels'?v:fail('Function Failure','expected voxels from voxels()');
 const vec=(v,n,name)=>{const a=nums(v,name);if(a.length!=n)fail('Logic Error',`${name} needs ${n} numbers`);return a};
 const resting=(w,dt)=>4*Math.hypot(...w.gravity)*dt+1e-9;
@@ -30,10 +32,11 @@ function surfaces(w,x,dt){
   for(const s of list){
     const px=x.position[0]-s.from[0],py=x.position[1]-s.from[1],along=px*s.u[0]+py*s.u[1],d=px*s.n[0]+py*s.n[1];
     if(!s.ground&&(along<0||along>s.length))continue;
-    const[nx,ny]=s.n,vn=x.velocity[0]*nx+x.velocity[1]*ny;
-    // under the line counts only if the body was above it a step ago (the ground has no underside)
-    if(d>reach+1e-9||(!s.ground&&d< -reach&&d-vn*dt<0))continue;
-    x.position[0]+=nx*(reach-d);x.position[1]+=ny*(reach-d);
+    // a ramp is solid from both sides: the side is where the body was one step ago
+    const side=s.ground||d-(x.velocity[0]*s.n[0]+x.velocity[1]*s.n[1])*dt>= -1e-7?1:-1;
+    if(side*d>reach+1e-9)continue;
+    const nx=s.n[0]*side,ny=s.n[1]*side,vn=x.velocity[0]*nx+x.velocity[1]*ny;
+    x.position[0]+=nx*(reach-side*d);x.position[1]+=ny*(reach-side*d);
     x.touch=true;
     if(x.size)x.angle=Math.atan2(-nx,ny);
     if(vn>=0)continue;
@@ -126,6 +129,17 @@ function record(w,force){
 }
 function step(w,dt){
   const e=w.items.filter(x=>x.alive),axes=w.props.dimensions;
+  // box contacts are only checked after moving, so fast bodies take smaller steps and cannot jump through
+  if(e.some(x=>x.size)){
+    const thin=Math.min(...e.filter(x=>x.size||x.radius>0).map(x=>x.size?Math.min(...x.size):2*x.radius));
+    const fast=Math.max(...e.map(x=>x.fixed?0:Math.hypot(...x.velocity)));
+    const parts=Math.min(100,Math.ceil(2*fast*dt/(thin||1)-1e-9));
+    if(parts>1){
+      const end=w.props.time+dt;
+      for(let i=0;i<parts;i++)step(w,dt/parts);
+      w.props.time=end;return;
+    }
+  }
   const pairs=w.attraction||e.some(x=>x.radius>0)?e.length*(e.length-1)/2:0;
   cost(1+e.length/10+w.springs.length/10+w.slopes.length/10+pairs/500);
   const pull=(x,f)=>{if(!x.fixed)for(let i=0;i<axes;i++)x.velocity[i]+=f[i]*dt/x.mass};
@@ -199,13 +213,13 @@ const find=(w,name)=>(isWorld(w),text(name,'name'),w.items.find(x=>x.name===name
 def({
   // world({ dimensions: 2, gravity: [0, -9.81], ground: true, bounce: 0.5, friction: 0, drag: 0, attraction: 0, walls: [20, 10], grip: 0 })
   world:(o={})=>{
-    dict(o,'world({ dimensions, gravity, ground, bounce, friction, drag, attraction, walls, grip })');
+    only(o,'world({ dimensions, gravity, ground, bounce, friction, drag, attraction, walls, grip })',['dimensions','gravity','ground','bounce','friction','drag','attraction','walls','grip']);
     const bounce=zero(o.bounce??0,'bounce');if(bounce>1)fail('Logic Error','bounce must be from 0 to 1');
     const d=whole(o.dimensions??2,'dimensions',1,8);
     return{kind:'world',props:{time:0,dimensions:d,collisions:0},gravity:o.gravity===undefined?Array.from({length:d},(_,i)=>i==1?-9.81:0):vec(o.gravity,d,'gravity'),ground:o.ground===undefined?d>1:truthy(o.ground),bounce,drag:zero(o.drag??0,'drag'),attraction:zero(o.attraction??0,'attraction'),walls:o.walls===undefined?null:vec(o.walls,d,'walls'),springs:[],friction:zero(o.friction??0,'friction'),grip:zero(o.grip??0,'grip'),slopes:[],laws:[],items:[],saved:[]};
   },
   spawn:(w,name,o={})=>{
-    isWorld(w);dict(o,'spawn(world, name, { position, velocity, mass, radius, fixed, shape, size, spin })');const d=w.props.dimensions;
+    isWorld(w);only(o,'spawn(world, name, { position, velocity, mass, radius, fixed, shape, size, spin })',['position','velocity','mass','radius','fixed','shape','size','spin']);const d=w.props.dimensions;
     if(w.items.length>=500)fail('Logic Error','a world holds at most 500 entities');
     if(w.items.some(x=>x.alive&&x.name===name))fail('Logic Error',`"${name}" already exists`);
     const shape=o.shape??'ball';
@@ -258,7 +272,7 @@ def({
   multiverse:(worlds,seconds,dt=0.01)=>{const a=list(worlds,'worlds').map(isWorld);if(a.length>10)fail('Logic Error','at most 10 worlds');for(const w of a)S.BUILTIN.simulate(w,seconds,dt)},
   clone:w=>copy(isWorld(w)),
   snapshot:w=>{isWorld(w);if(w.saved.length>=100)fail('Logic Error','too many snapshots');cost(w.items.length/10);w.saved.push(copy(w));return w.saved.length-1},
-  rewind:(w,index)=>{const s=isWorld(w).saved[whole(index,'snapshot',0,99)]??fail('Logic Error','there is no such snapshot');const c=copy(s);w.items=c.items;w.springs=c.springs;w.props=c.props;w.laws=c.laws},
+  rewind:(w,index)=>{const s=isWorld(w).saved[whole(index,'snapshot',0,99)]??fail('Logic Error','there is no such snapshot');const c=copy(s);w.items=c.items;w.springs=c.springs;w.slopes=c.slopes;w.props=c.props;w.laws=c.laws},
   // random specks that move and fade
   particles:(count,speed,seconds,gravity=-9.81)=>{
     const n=whole(count,'count',1,5000),v=zero(speed,'speed'),t=zero(seconds,'seconds'),g=real(gravity,'gravity');cost(n/10);

@@ -11,7 +11,7 @@ module.exports = [
 ['Material','selectmaterial','say(selectmaterial(60,9000))','[aluminum, steel, copper]'],
 ['Substance','mixture','say(mixture([[1,1000],[1,500]]).density)','666.667'],
 ['Viscosity','waterviscosity','say(round(waterviscosity(20)*100000))','100'],
-['Elasticity','hooke3d','say(hooke3d([200000000,0,0],200,0.3).strain)','[0.001, 0, 0]'],
+['Elasticity','hooke3d','say(hooke3d([200000000,0,0],200,0.3).strain)','[0.001, -0.0003, -0.0003]'],
 ['Conductivity','resistanceat','say(resistanceat(100,"copper",120))','139.3'],
 ['Solubility','ksp','say(round(ksp(0.0000000001,1,1).solubility*1000000))','10'],
 ['Phase Transition','heatwater','say(heatwater(1,-10,110).total)','3049700'],

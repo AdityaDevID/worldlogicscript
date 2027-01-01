@@ -4,6 +4,16 @@ if (typeof require === 'function') {
 }
 (S => {
 const { Err, check, fmt, lex, parse, run, child, BUILTIN } = S;
+// functions whose options are a { } value: a misspelled name is an error, not silently ignored
+const OPTIONS={building:'mass',support:'material width height',slide:'push friction',collide:'bounce',tip:'width height at push',lift:'ropes',lever:'load effort',ramp:'angle friction length',wheel:'radius axle',heat:'substance from to',pressure:'density',density:'width depth height',buoyancy:'width depth height liquid',flow:'from to',ohm:'voltage current resistance',wave:'frequency speed',refract:'from to',population:'start rate years capacity',ecosystem:'prey predators years',organism:'energy age',evolve:'size frequency fitness generations',blueprint:'rooms',pid:'target start p i d steps'};
+for(const[name,list]of Object.entries(OPTIONS)){
+  const inner=BUILTIN[name],keys=list.split(' ');
+  BUILTIN[name]=(...args)=>{
+    for(const a of args)if(a&&Object.getPrototypeOf(a)!==Array.prototype&&typeof a=='object'&&!a.kind&&!('u'in a&&'n'in a))
+      for(const k of Object.keys(a))if(!keys.includes(k))S.fail('Function Failure',`${name}() does not use "${k}". It uses: ${keys.join(', ')}`);
+    return inner(...args);
+  };
+}
 // a fresh program state and its top-level variables
 function start(){
   S.line=1;S.out=[];S.placed=[];S.steps=S.depth=0;
@@ -27,14 +37,16 @@ function report(){
     }
 }
 function explain(e){
+  S.failed=true;
   if(e&&'ret'in e)S.out.push(`Syntax Error (line ${S.line}): return only works inside a function`);
   else if(e instanceof Err)S.out.push(`${e.type} (line ${e.line}): ${e.msg}`);
   else S.out.push(`Function Failure (line ${S.line}): ${e instanceof RangeError?'the code or value is nested too deeply':e.message}`);
 }
 function runSWL(src){
   const env=start();
+  S.failed=false;
   try{run(parse(lex(src)),env);report()}catch(e){explain(e)}
-  return { text: S.out.join('\n') || 'Done. Nothing to show.', placed: S.placed, motion: S.recorded };
+  return { text: S.out.join('\n') || 'Done. Nothing to show.', placed: S.placed, motion: S.recorded, failed: S.failed };
 }
 // keeps variables between calls, for the interactive prompt. Only one session can be active at a time.
 const VALUES=['lit','var','bin','call','get','index','list','obj','not','neg'];

@@ -12,8 +12,9 @@ function fmt(value){
     if(--nodes<0||depth>20)tooBig();
     let s;
     if(Array.isArray(v))return '['+v.map(x=>go(x,depth+1)).join(', ')+']';
-    if(v&&v.u)s=+v.n.toFixed(3)+' '+v.u;
-    else if(typeof v=='number')s=String(+v.toFixed(3));
+    if(v&&v.u)s=(Math.abs(v.n)<0.001&&Math.abs(v.n)>1e-9?+v.n.toPrecision(3):+v.n.toFixed(3))+' '+v.u;
+    // tiny numbers keep 3 digits; leftovers of rounding (like cos(90)) still show as 0
+    else if(typeof v=='number')s=String(Math.abs(v)<0.001&&Math.abs(v)>1e-9?+v.toPrecision(3):+v.toFixed(3));
     else if(typeof v=='function')s='function';
     else if(v===undefined)s='';
     else if(v&&v.kind)s=v.kind+(v.name!==undefined?' "'+v.name+'"':'');
@@ -47,7 +48,7 @@ Object.assign(BUILTIN, {
     let s=v%2147483646+1;for(let i=0;i<3;i++)s=s*48271%2147483647;
     S.random=()=>(s=s*48271%2147483647)/2147483647;
   },
-  say:(...a)=>{if(S.out.length>200)fail('Logic Error','too many say() lines');S.out.push(a.map(fmt).join(' '))}
+  say:(...a)=>{if(S.out.length>200)fail('Logic Error','too many say() lines');const line=a.map(fmt).join(' ');if(S.out.reduce((n,l)=>n+l.length,line.length)>200000)fail('Logic Error','say() has printed too much text');S.out.push(line)}
 });
 Object.assign(S,{Err,fail,Q,num,fmt,isDict,truthy,positive,free,two,keep,plain,body,BUILTIN,random:Math.random,line:1,out:[],placed:[],steps:0,depth:0});
 })(globalThis.SWL ||= {});

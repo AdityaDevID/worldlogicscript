@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.27.0
+- Fixed: fast bodies jumped through thin boxes.
+- Fixed: a point resting on a ramp fell through it, and a ball from below was moved to the top. Ramps are now solid on both sides.
+- Fixed: numbers below 0.001 were shown as 0.
+- Fixed: misspelled option names were silently ignored. They are errors now, so old code with extra keys must remove them.
+- Fixed: `swl file.swl` exits with code 1 when the program has an error.
+- Fixed: `rewind` keeps ramps in step with the snapshot.
+- Fixed: very large `say` output is stopped.
+
 ## 0.26.0
 - New: neural networks with several hidden layers: `network(2, [4, 4], 1)`.
 - New: `gpuparticles` works out particle positions on the GPU.
