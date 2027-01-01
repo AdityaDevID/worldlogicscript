@@ -80,7 +80,7 @@ def({
   // run the world and return the path of one entity, ready for canvas()
   track:(w,name,seconds,points=40)=>{
     find(w,name);const t=pos(seconds,'seconds'),n=whole(points,'points',2,200),path=[[...find(w,name).position]];
-    for(let i=1;i<n;i++){S.BUILTIN.simulate(w,t/(n-1));path.push([...find(w,name).position])}
+    for(let i=1;i<n;i++){S.BUILTIN.simulate(w,t/(n-1),t/(n-1)/Math.ceil(t/(n-1)/0.01-1e-9));path.push([...find(w,name).position])}
     return path;
   },
   law:(w,fn)=>{isWorld(w);if(w.laws.length>=20)fail('Logic Error','too many laws');w.laws.push(func(fn,'law'))},

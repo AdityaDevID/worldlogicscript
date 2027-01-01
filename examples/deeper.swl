@@ -1,0 +1,6 @@
+say(electrons("Fe").config)
+say(selectmaterial(60, 9000))
+say(heatwater(1kg, -10, 110).total)
+say(rocket(100kg, 300kg, 2500, 60).deltaV)
+say(maze(15, 9, 7))
+say(schedulejobs({ build: [3, []], paint: [2, ["build"]], wire: [4, []] }, 2).plan)

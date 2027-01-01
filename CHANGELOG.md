@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0
+- Deeper models for 77 more systems (see SYSTEMS.md), each with a test.
+- New packages: statistics, mechanics.
+- Fixed: `track` could drift in time or not move at all when frames were very short.
+
 ## 0.15.0
 - Deeper models: multi-gene crosses, reaction networks, weak acids, decay chains, layered walls and cooling, cantilever and simple beams, pipe flow, harmonics and room echo, 2D terrain erosion, seeded weather chains.
 

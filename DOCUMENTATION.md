@@ -187,6 +187,91 @@ See `examples/push.swl`, `circuit-solver.swl` and `lab.swl`. `pushenergy` starts
 ### Deeper models (0.15.0)
 `genes reactionnetwork weakacid decaychain heatwall cooling beamload pipeflow harmonics reverb heightmap erode showmap forecast`. See `examples/deep-*.swl`. Units are SI (beam `young` in GPa, `strength` in MPa). `forecast` is a random chain for stories and games, not a real weather forecast.
 
+### Deeper models (0.16.0)
+One example call for each is in [tests/deep.cases.js](tests/deep.cases.js).
+
+| System | Functions |
+|---|---|
+| Physics | `newton` |
+| Gravity | `fall` |
+| Pressure | `pressurecolumn` |
+| Force | `torque` |
+| Electromagnetic | `chargemotion` |
+| Light | `snellstack` |
+| Quantum Physics | `tunneling` |
+| Atomic | `electrons` |
+| Material | `selectmaterial` |
+| Substance | `mixture` |
+| Viscosity | `waterviscosity` |
+| Elasticity | `hooke3d` |
+| Conductivity | `resistanceat` |
+| Solubility | `ksp` |
+| Phase Transition | `heatwater` |
+| Chemical Equilibrium | `icetable` |
+| Material Deformation | `stretchtest` |
+| Fracture Mechanics | `fatigue` |
+| Combustion | `burnfuel` |
+| Corrosion | `galvanic` |
+| Building Material | `requiredheight` |
+| Magnetic Field | `wirefield` |
+| Magnetism | `solenoid` |
+| Radiation | `shielding` |
+| Gravitational Field | `gravityfield` |
+| Electric Field | `electricfield` |
+| Planetary | `planetinfo` |
+| Astronomy | `starmagnitude` |
+| Space | `rocket` |
+| Environment | `pollution` |
+| Environment Engine | `daycycle` |
+| Biology | `mutate` |
+| Organism | `growth` |
+| Metabolism | `glucoseyield` |
+| Evolution | `diploidselection` |
+| Water Cycle | `waterbalance` |
+| Geological | `strata` |
+| Tectonic | `boundary` |
+| Cellular | `cellculture` |
+| Biological Reaction | `inhibition` |
+| Atmospheric | `standardatmosphere` |
+| Oceanography | `shorewave` |
+| World Engine | `saveworld, loadworld` |
+| Natural Law | `lawcheck` |
+| Multi-Universe | `sweep` |
+| Historical Simulation | `replay, replayat` |
+| Construction Engine | `brickwork` |
+| Architecture | `floorplan` |
+| Destruction | `shatter` |
+| Particle | `emitter` |
+| Procedural Generation | `maze` |
+| 2D Simulation | `raycast` |
+| 3D Simulation | `mesh` |
+| Simulation Engine | `lawcheck, sweep` |
+| Causal Logic | `causalmodel` |
+| Geometry | `convexhull` |
+| Constraint | `satisfy` |
+| Rule Engine | `runrules` |
+| Decision | `expectedvalue` |
+| Behavior | `utilityai` |
+| Neural Network | `savenet, loadnet` |
+| Learning | `qlearn` |
+| Optimization | `minimize` |
+| Prediction | `polyfit` |
+| Error Detection | `checkcode` |
+| Validation | `checkschema` |
+| Debugging | `profile` |
+| Visualization | `histogram` |
+| Data Analysis | `analyze` |
+| Experiment | `repeatexperiment` |
+| Laboratory | `titration` |
+| Package Manager | `installplan` |
+| Library | `use("statistics"), use("mechanics")` |
+| Import/Export | `fromcsv` |
+| Memory Management | `memoize` |
+| Resource Management | `knapsack` |
+| Automation | `schedulejobs` |
+
+Values are SI unless noted. These are teaching models with simplified constants; do not use them for real design, safety or medical decisions.
+
 ## Physics model
 g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).
 
