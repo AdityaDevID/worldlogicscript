@@ -8,7 +8,7 @@ const { Err, check, fmt, lex, parse, run, child, BUILTIN } = S;
 function start(){
   S.line=1;S.out=[];S.placed=[];S.steps=S.depth=0;
   S.events=new Map();S.timers=[];S.clock=0;S.advancing=false;
-  S.resetGPU();S.modules=new Map();S.loaded=new Set();S.logs=new Map();S.pins=new Map();S.random=Math.random;S.work=0;
+  S.resetGPU();S.modules=new Map();S.loaded=new Set();S.logs=new Map();S.pins=new Map();S.random=Math.random;S.work=0;S.recordings=new Map();S.recorded=null;
   const env=child(null);S.env=env;
   Object.assign(env.v,BUILTIN,{steel:'steel',concrete:'concrete',wood:'wood'});
   return env;
@@ -34,7 +34,7 @@ function explain(e){
 function runSWL(src){
   const env=start();
   try{run(parse(lex(src)),env);report()}catch(e){explain(e)}
-  return { text: S.out.join('\n') || 'Done. Nothing to show.', placed: S.placed };
+  return { text: S.out.join('\n') || 'Done. Nothing to show.', placed: S.placed, motion: S.recorded };
 }
 // keeps variables between calls, for the interactive prompt. Only one session can be active at a time.
 const VALUES=['lit','var','bin','call','get','index','list','obj','not','neg'];
@@ -53,7 +53,9 @@ function createSession(){
         let last,value;
         for(const n of parse(lex(src))[1]){last=n;value=run(n,env)}
         // show the value of a bare expression, like a calculator
-        if(!S.out.length&&last&&VALUES.includes(last[0])&&value!==''&&value!==undefined&&!value?.kind)S.out.push(fmt(value));
+        // spawn and simulate return bookkeeping numbers that only add noise here
+        const quiet=last&&last[0]=='call'&&last[1][0]=='var'&&['spawn','simulate'].includes(last[1][1]);
+        if(!quiet&&!S.out.length&&last&&VALUES.includes(last[0])&&value!==''&&value!==undefined&&!value?.kind)S.out.push(fmt(value));
         if(load()!==before)report();
       }catch(e){explain(e)}
       return S.out.join('\n').replace(/^\n/,'');

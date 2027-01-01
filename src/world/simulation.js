@@ -41,6 +41,20 @@ function move(w,e,dt,hits){
   }
   go(left);
 }
+// positions over time for the playground animation: at most about 60000 points are kept
+function record(w,force){
+  if(w.props.dimensions<2)return;
+  let r=S.recordings.get(w);
+  if(!r)S.recordings.set(w,r={frames:[],every:1/60,walls:w.walls,ground:w.ground});
+  const t=w.props.time,last=r.frames.at(-1);
+  if(last&&!force&&t>=last.t&&t-last.t<r.every-1e-9)return;
+  const balls=[];
+  w.items.forEach((x,id)=>{if(x.alive)balls.push([id,x.position[0],x.position[1],x.radius])});
+  const frame={t,balls};
+  if(last&&last.t===t)r.frames[r.frames.length-1]=frame;else r.frames.push(frame);
+  if(r.frames.length>1200||r.frames.length*balls.length>60000){r.frames=r.frames.filter((_,i)=>i%2==0||i==r.frames.length-1);r.every*=2}
+  S.recorded=r;
+}
 function step(w,dt){
   const e=w.items.filter(x=>x.alive),axes=w.props.dimensions;
   const pairs=w.attraction||e.some(x=>x.radius>0)?e.length*(e.length-1)/2:0;
@@ -146,7 +160,8 @@ def({
   simulate:(w,seconds,dt=0.01)=>{
     isWorld(w);const t=zero(seconds,'seconds'),h=pos(dt,'step'),n=Math.ceil(t/h-1e-9); // whole steps that add up to exactly t, none longer than dt
     if(n>10000)fail('Logic Error','use a shorter time or a bigger step');
-    for(let i=0;i<n;i++)step(w,t/n);
+    record(w,true);
+    for(let i=0;i<n;i++){step(w,t/n);record(w,i==n-1)}
     return w.props.time;
   },
   // simulate several worlds in step with each other

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.21.0
+- New: the playground animates `world` simulations, with a Replay button.
+- Changed: the interactive prompt no longer shows the numbers returned by `spawn` and `simulate`.
+
 ## 0.20.0
 - New: `swl` without a file opens an interactive prompt. Also `swl --version` and `swl --help`.
 - New: misspelled names and properties get a "Did you mean" suggestion.
