@@ -150,5 +150,5 @@ function run(n,env){
     case'return':throw{ret:run(a,env)};
   }
 }
-Object.assign(S,{child,run});
+Object.assign(S,{child,run,hint});
 })(globalThis.SWL ||= {});

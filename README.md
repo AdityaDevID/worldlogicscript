@@ -4,7 +4,7 @@
 
 **Write a world. Run it. See if it stands.**
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.22.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
+![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-0.23.0-blue) ![File](https://img.shields.io/badge/file-.swl-orange)
 
 </div>
 
@@ -30,6 +30,8 @@ place(tower, leg)   // → COLLAPSED, with a tip to fix it
 - Genetics, cells, food chains, ecosystems and geometry
 - Calculus, logic, small AI, chemistry, earth science, custom worlds and more ([status of every system](SYSTEMS.md))
 - Helpful errors with line numbers
+- `swl help` and function search with a runnable example for every function
+- Shareable code links and an animation gallery
 - Browser playground and command line, no dependencies
 
 ## 🚀 Quick start
@@ -46,6 +48,7 @@ cd worldlogicscript
 npm install -g worldlogicscript
 swl              # interactive prompt, .exit to leave
 swl file.swl     # run a file
+swl help drop    # what a function does, with an example
 swl --animate file.swl   # watch a world move
 ```
 

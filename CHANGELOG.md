@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.0
+- New: `swl help <function>` (and `.help name` in the prompt) explains a function with a runnable example.
+- New: function search in the playground, with a "Try it" button.
+- New: Share button that turns the code into a link.
+- New: animation gallery: bouncing ball, spring, collision, orbit.
+
 ## 0.22.0
 - New: `swl --animate file.swl` draws `world` movement in the terminal.
 - New: the playground draws springs and paths, and has a Pause button.

@@ -3,6 +3,7 @@ const readline = require('readline');
 const { createSession } = require('./interpreter.js');
 const HELP = `Type code and press Enter. A value on its own is shown.
   .help   show this help
+  .help name   explain a function, with an example
   .reset  forget all variables
   .exit   leave (or Ctrl+D)`;
 
@@ -18,6 +19,7 @@ function startRepl(version, input = process.stdin, output = process.stdout) {
     if (command === '.exit') return rl.close();
     if (command === '.reset') { session = createSession(); buffer = ''; print('All variables are forgotten.'); }
     else if (command === '.help') print(HELP);
+    else if (command.startsWith('.help ')) print(require('./help.js').text(command.slice(6).trim()));
     else {
       buffer += (buffer ? '\n' : '') + line;
       if (!session.incomplete(buffer)) {

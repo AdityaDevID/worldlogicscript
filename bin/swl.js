@@ -5,8 +5,13 @@ const args = process.argv.slice(2);
 const animate = args.includes('--animate');
 const files = args.filter(a => a !== '--animate');
 const { version } = require('../package.json');
+if (files[0] === 'help' && !animate) {
+  const help = require('../src/help.js');
+  console.log(files[1] ? help.text(files[1]) : `Usage: swl help <function>   for example: swl help drop\n\nFunctions:\n${help.names().sort().join(' ')}`);
+  process.exit(0);
+}
 if (files[0] === '--version' || files[0] === '-v') { console.log(version); process.exit(0); }
-if (files[0] === '--help' || files[0] === '-h') { console.log('Usage: swl [file.swl ...]\nWithout a file, an interactive prompt starts.\n  --animate   draw the last world simulation of one file in the terminal'); process.exit(0); }
+if (files[0] === '--help' || files[0] === '-h') { console.log('Usage: swl [file.swl ...]\nWithout a file, an interactive prompt starts.\n  swl help <function>   what a function does, with an example\\n  --animate   draw the last world simulation of one file in the terminal'); process.exit(0); }
 const read = file => {
   try { return fs.readFileSync(file, 'utf8'); }
   catch (e) { console.error(`Cannot read "${file}": ${e.code === 'ENOENT' ? 'file not found' : e.message}`); process.exit(1); }

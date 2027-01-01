@@ -1,5 +1,8 @@
 # WorldLogicScript Documentation
 
+## Finding a function
+`swl help drop` prints what `drop` does and an example. In the prompt use `.help drop`. In the playground, type in "Find a function".
+
 ## Basics
 ```js
 // comment
