@@ -28,7 +28,7 @@ function fmt(value){
 const isDict=v=>!!v&&Object.getPrototypeOf(v)===Object.prototype&&!Object.hasOwn(v,'kind');
 const truthy=v=>v&&v.u?v.n!==0:!!v;
 
-function positive(v,u,name){const[n,w]=num(v);if(w!=u)fail('Unit Error',`${name} needs ${u}`);if(!(n>1e-9))fail('Logic Error',name+' must be more than zero');return n}
+function positive(v,u,name){const[n,w]=num(v);if(w!=u)fail('Unit Error',`${name} needs ${u}`);if(!(n>0))fail('Logic Error',name+' must be more than zero');return n}
 const free=(b,use)=>{
   if(b?.kind!='building')fail('Function Failure',`use ${use}`);
   if(S.placed.some(p=>p.items.includes(b)))fail('Function Failure',`"${b.name}" is on a support and cannot be moved`);

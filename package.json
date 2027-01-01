@@ -1,6 +1,6 @@
 {
   "name": "worldlogicscript",
-  "version": "0.17.3",
+  "version": "0.18.0",
   "description": "A beginner-friendly language for world and physics logic",
   "license": "MIT",
   "bin": {
@@ -16,5 +16,16 @@
   "homepage": "https://github.com/adityadevid/worldlogicscript#readme",
   "bugs": {
     "url": "https://github.com/adityadevid/worldlogicscript/issues"
-  }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "src",
+    "examples",
+    "DOCUMENTATION.md",
+    "SYSTEMS.md",
+    "CHANGELOG.md"
+  ]
 }

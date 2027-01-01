@@ -298,3 +298,22 @@ Values are simplified. The support is centered and its own weight is ignored.
 | Logic Error | Impossible value, or a program that never stops |
 
 A collapse is not an error. It is a simulation result.
+
+## Loops, null and text (0.18.0)
+
+```
+for (let i = 0; i < 10; i += 1) {
+  if (i == 2) { continue }   // skip to the next turn
+  if (i == 5) { break }      // leave the loop
+  say(i)
+}
+let winner = null            // "no value yet"; counts as false
+say("She said \"hi\"")        // also \\ \n \t
+```
+
+`break` and `continue` only work inside `for` and `while`, in the same function.
+
+### Accuracy in `world`
+
+- A body whose only force is gravity (no drag, attraction or spring) follows `x + v*t + g*t*t/2`.
+- Collisions need a `radius` on both bodies. At most 50 impacts are resolved per step.

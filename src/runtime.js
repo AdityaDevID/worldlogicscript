@@ -2,6 +2,7 @@
 (S => {
 const { fail, Q, num, fmt, positive, isDict, truthy } = S;
 function find(env,n){for(;env;env=env.p)if(n in env.v)return env.v;fail('Name Error',`"${n}" has not been created`)}
+const BREAK={},CONTINUE={};
 const child=p=>({v:Object.create(null),p});
 const isNum=v=>typeof v=='number'||!!v?.u;
 // value equality for numbers, text, lists and objects; engine things are equal only to themselves
@@ -103,7 +104,11 @@ function run(n,env){
     case'let':env.v[a]=run(b,env);return;
     case'block':{const e=child(env);for(const s of a)run(s,e);return}
     case'if':return truthy(run(a,env))?run(b,env):run(c,env);
-    case'for':{const e=child(env);run(a,e);while(truthy(run(b,e))){run(d,e);run(c,e)}return}
+    case'for':{const e=child(env);run(a,e);while(truthy(run(b,e))){
+      try{run(d,e)}catch(x){if(x===BREAK)break;if(x!==CONTINUE)throw x}
+      run(c,e)}return}
+    case'break':throw BREAK;
+    case'continue':throw CONTINUE;
     case'fn':env.v[a]=(...args)=>{
       if(args.length!=b.length)fail('Function Failure',`${a}() needs ${b.length} value(s)`);
       if(++S.depth>100)fail('Function Failure',`${a}() calls itself too many times`);

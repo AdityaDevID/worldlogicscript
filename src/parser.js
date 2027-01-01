@@ -1,9 +1,10 @@
 // WorldLogicScript: tokens to tree (MIT)
 (S => {
 const { fail } = S;
-const KEYWORDS=['let','if','else','while','for','function','return','true','false'];
+const KEYWORDS=['let','if','else','while','for','function','return','true','false','break','continue','null'];
 function parse(T){
-  let i=0;
+  let i=0,loops=0;
+  const body=()=>{loops++;const b=block();loops--;return b};
   const at=v=>T[i].k!='str'&&T[i].v===v;
   const eat=v=>at(v)&&!!++i;
   const need=v=>{S.line=T[i].l;if(!eat(v))fail('Syntax Error',`expected "${v}" but found "${T[i].v}"`)};
@@ -24,6 +25,7 @@ function parse(T){
     const t=T[i++];let e;S.line=t.l;
     if(t.k=='num'||t.k=='str')e=['lit',t.v];
     else if(t.v=='true'||t.v=='false')e=['lit',t.v=='true'];
+    else if(t.v=='null')e=['lit',null];
     else if(t.k=='id'){if(KEYWORDS.includes(t.v))fail('Syntax Error',`unexpected "${t.v}"`);e=['var',t.v,t.l]}
     else if(t.v=='('){e=expr();need(')')}
     else if(t.v=='[')e=['list',list(']',expr)];
@@ -51,10 +53,11 @@ function parse(T){
     const l=T[i].l;S.line=l;let s;
     if(eat('let')){const n=name();need('=');s=['let',n,expr()]}
     else if(eat('if')){need('(');const c=expr();need(')');const a=block();s=['if',c,a,eat('else')?(at('if')?stmt():block()):null]}
-    else if(eat('while')){need('(');const c=expr();need(')');s=['for',null,c,null,block()]}
-    else if(eat('for')){need('(');const a=stmt(),c=expr();need(';');const d=expr();need(')');s=['for',a,c,d,block()]}
-    else if(eat('function')){const n=name();need('(');const p=list(')',name);s=['fn',n,p,block()]}
+    else if(eat('while')){need('(');const c=expr();need(')');s=['for',null,c,null,body()]}
+    else if(eat('for')){need('(');const a=stmt(),c=expr();need(';');const d=expr();need(')');s=['for',a,c,d,body()]}
+    else if(eat('function')){const n=name();need('(');const p=list(')',name),outer=loops;loops=0;s=['fn',n,p,block()];loops=outer}
     else if(eat('return'))s=['return',at(';')||at('}')||T[i].k=='end'||T[i].l!=l?['lit','']:expr()];
+    else if(at('break')||at('continue')){const w=T[i++].v;if(!loops)fail('Syntax Error',`${w} only works inside a loop`);s=[w]}
     else s=expr();
     eat(';');return s;
   }

@@ -4,6 +4,40 @@ const { fail, isDict, truthy, kit:{def,real,pos,zero,whole,list,nums,dict,func,t
 const isWorld=w=>w?.kind=='world'?w:fail('Function Failure','expected a world from world()');
 const isVox=v=>v?.kind=='voxels'?v:fail('Function Failure','expected voxels from voxels()');
 const vec=(v,n,name)=>{const a=nums(v,name);if(a.length!=n)fail('Logic Error',`${name} needs ${n} numbers`);return a};
+// first moment in [0,limit] when two separate, approaching round bodies touch (null if never)
+function impact(a,b,limit){
+  const reach=a.radius+b.radius;let qa=0,qb=0,qc=-reach*reach;
+  for(let k=0;k<a.position.length;k++){
+    const p=b.position[k]-a.position[k],v=(b.fixed?0:b.velocity[k])-(a.fixed?0:a.velocity[k]);
+    qa+=v*v;qb+=p*v;qc+=p*p;
+  }
+  const disc=qb*qb-qa*qc;
+  if(qc<=0||qb>=0||disc<0)return null;
+  const t=qc/(-qb+Math.sqrt(disc));
+  return t<=limit?t:null;
+}
+// move everything for dt, stopping at each impact so fast bodies do not pass through each other
+function move(w,e,dt,hits){
+  const axes=w.props.dimensions,solid=e.filter(x=>x.radius>0);
+  const go=t=>{for(const x of e)if(!x.fixed)for(let i=0;i<axes;i++)x.position[i]+=x.velocity[i]*t};
+  let left=dt;
+  for(let n=0;n<50&&solid.length>1;n++){
+    let first=null;
+    for(let i=0;i<solid.length;i++)for(let j=i+1;j<solid.length;j++){
+      const a=solid[i],b=solid[j];if(a.fixed&&b.fixed)continue;
+      const t=impact(a,b,left);if(t!==null&&(!first||t<first.t))first={t,a,b};
+    }
+    if(!first)break;
+    if(n)cost(solid.length*solid.length/1000);
+    const{t,a,b}=first;go(t);left-=t;
+    const d=a.position.map((v,k)=>b.position[k]-v),size=Math.hypot(...d),u=d.map(v=>v/size);
+    const ia=a.fixed?0:1/a.mass,ib=b.fixed?0:1/b.mass;
+    const closing=u.reduce((s,v,k)=>s+v*((b.fixed?0:b.velocity[k])-(a.fixed?0:a.velocity[k])),0),j=-(1+w.bounce)*closing/(ia+ib);
+    for(let k=0;k<axes;k++){a.velocity[k]-=u[k]*j*ia;b.velocity[k]+=u[k]*j*ib}
+    w.props.collisions++;hits.add(a);hits.add(b);
+  }
+  go(left);
+}
 function step(w,dt){
   const e=w.items.filter(x=>x.alive),axes=w.props.dimensions;
   const pairs=w.attraction||e.some(x=>x.radius>0)?e.length*(e.length-1)/2:0;
@@ -23,7 +57,11 @@ function step(w,dt){
     const a=e[i],b=e[j],{size,n}=gap(a,b),f=w.attraction*a.mass*b.mass/Math.max(size,a.radius+b.radius,.001)**2;
     pull(a,n.map(v=>v*f));pull(b,n.map(v=>-v*f));
   }
-  for(const x of e)if(!x.fixed)for(let i=0;i<axes;i++)x.position[i]+=x.velocity[i]*dt;
+  const hits=new Set();move(w,e,dt,hits);
+  // with gravity as the only force, use the exact formula x + v*t + g*t*t/2
+  const free=x=>!x.fixed&&!w.drag&&!w.attraction&&!w.springs.some(s=>s.a===x.name||s.b===x.name);
+  const exact=new Set(e.filter(x=>free(x)&&!hits.has(x)));
+  for(const x of exact)for(let i=0;i<axes;i++)x.position[i]-=(w.gravity[i]??0)*dt*dt/2;
   // round bodies: push apart, then exchange momentum along the line between centers
   if(pairs)for(let i=0;i<e.length;i++)for(let j=i+1;j<e.length;j++){
     const a=e[i],b=e[j],reach=a.radius+b.radius;if(!a.radius||!b.radius)continue;
@@ -36,7 +74,11 @@ function step(w,dt){
   for(const x of e){
     if(x.fixed)continue;
     // the ground is height 0 on the second axis
-    if(w.ground&&x.position[1]<x.radius){x.position[1]=x.radius;if(x.velocity[1]<0)x.velocity[1]*=-w.bounce;const k=Math.max(0,1-w.friction*dt);for(let i=0;i<axes;i++)if(i!=1)x.velocity[i]*=k}
+    if(w.ground&&x.position[1]<x.radius){
+      // speed at the moment of touching, not after sinking below the ground
+      const g=w.gravity[1]??0;
+      if(exact.has(x)&&g<0&&x.velocity[1]<0)x.velocity[1]=-Math.sqrt(Math.max(0,x.velocity[1]**2+2*g*(x.radius-x.position[1])));
+      x.position[1]=x.radius;if(x.velocity[1]<0)x.velocity[1]*=-w.bounce;const k=Math.max(0,1-w.friction*dt);for(let i=0;i<axes;i++)if(i!=1)x.velocity[i]*=k}
     // walls: a box from 0 to the given size on each axis
     if(w.walls)for(let i=0;i<axes;i++){const low=x.radius,high=w.walls[i]-x.radius;if(x.position[i]<low||x.position[i]>high){const under=x.position[i]<low;x.position[i]=under?low:high;if(under?x.velocity[i]<0:x.velocity[i]>0)x.velocity[i]*=-w.bounce}}
     for(const law of w.laws)law(view(x),dt);

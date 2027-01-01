@@ -11,7 +11,7 @@ ex('chemistry', /2 H2 \+ O2 -> 2 H2O[\s\S]*4 Fe \+ 3 O2 -> 2 Fe2O3[\s\S]*CH4 \+ 
 ex('calculus', /slope at 3: 6[\s\S]*area 0\.\.3: 9[\s\S]*root: 1\.414[\s\S]*y\(1\): 0\.368[\s\S]*\[1, 3\]/);
 ex('logic', /\[wet, slippery\][\s\S]*\[bird, animal\][\s\S]*\[core, lib, app\][\s\S]*choice b/);
 ex('ai', /\[0, 0\] -> 0\n\[0, 1\] -> 1\n\[1, 0\] -> 1\n\[1, 1\] -> 0[\s\S]*value 20/);
-ex('world', /after 1 s: \[2, 5\.046\]\nrewound: \[0, 10\]/);
+ex('world', /after 1 s: \[2, 5\.095\]\nrewound: \[0, 10\]/);
 ex('earth', /celsius -4\.5[\s\S]*total 1060[\s\S]*sediment/);
 ex('life', /-> MAW[\s\S]*fox 3[\s\S]*rate 5/);
 ex('engineering', /health: 50\nrobot: 3 4[\s\S]*pin 13: 1/);

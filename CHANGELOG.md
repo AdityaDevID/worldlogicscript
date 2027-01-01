@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.18.0
+- New: `break`, `continue`, `null`, and `\"` `\\` `\n` `\t` inside text.
+- Fixed: very small masses and sizes (below `1e-9`) were rejected.
+- Fixed: free fall in `world` drifted from `x + v*t + g*t*t/2`.
+- Fixed: small fast bodies could pass through each other.
+- Changed: `break`, `continue` and `null` are now reserved words. Text ending in a single backslash must use `\\`.
+- New: tests run on every push; tags `v*` create a release.
+
 ## 0.17.3
 - Fixed: `chargemotion`, `flight` and `fall` were slightly off because they moved with the speed from the end of each step.
 - Fixed: very long output made the playground scroll sideways on phones.
