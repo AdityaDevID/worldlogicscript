@@ -1,8 +1,8 @@
-# Status sistem (0.14.0)
+# Status sistem (0.15.0)
 
 Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 
-✅ Sudah ada sebelumnya: 15 · ✅ Berfungsi: 30 · 🔵 Diperdalam: 9 · 🟡 Model sederhana: 90 · 🧪 Simulasi saja: 5 · ❌ Belum: 1 · Total: 150
+✅ Sudah ada sebelumnya: 15 · ✅ Berfungsi: 30 · 🔵 Diperdalam: 21 · 🟡 Model sederhana: 78 · 🧪 Simulasi saja: 5 · ❌ Belum: 1 · Total: 150
 
 | Sistem | Status | Fungsi |
 |---|---|---|
@@ -19,15 +19,15 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Energy | 🔵 Diperdalam | pushenergy, energy, work |
 | Thermodynamics | 🔵 Diperdalam | gasprocess, idealgas, carnot |
 | Electromagnetic | 🟡 Model sederhana | coulomb, lorentz, induction |
-| Fluid Dynamics | 🟡 Model sederhana | bernoulli, reynolds, stokes, drag |
-| Wave | 🟡 Model sederhana | wave, interfere |
-| Sound | 🟡 Model sederhana | echo, decibel, doppler |
+| Fluid Dynamics | 🔵 Diperdalam | pipeflow, bernoulli, reynolds |
+| Wave | 🔵 Diperdalam | harmonics, wave, interfere |
+| Sound | 🔵 Diperdalam | reverb, harmonics, doppler |
 | Light | 🟡 Model sederhana | refract, photon |
 | Optics | 🔵 Diperdalam | lenssystem, lens |
 | Quantum Physics | 🟡 Model sederhana | photon, debroglie, uncertainty, quantumbox, qubit |
 | Atomic | 🟡 Model sederhana | atom (118 unsur) |
 | Molecular | ✅ Berfungsi | molecule, moles |
-| Chemistry | 🟡 Model sederhana | balance, ph, molecule |
+| Chemistry | 🔵 Diperdalam | weakacid, balance, ph |
 | Chemical Reaction | ✅ Berfungsi | limiting, balance |
 | Material | 🟡 Model sederhana | substance |
 | Substance | 🟡 Model sederhana | substance, state |
@@ -44,12 +44,12 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Evolution | 🟡 Model sederhana | evolve, hardyweinberg |
 | Population | ✅ Sudah ada sebelumnya | population |
 | Environment | 🟡 Model sederhana | weather, climate, world |
-| Weather | 🟡 Model sederhana | weather, dewpoint |
+| Weather | 🔵 Diperdalam | forecast, weather |
 | Climate | 🔵 Diperdalam | warming, climate |
 | Water Cycle | 🟡 Model sederhana | watercycle |
 | Geological | 🟡 Model sederhana | rock, radiodate, quake |
 | Tectonic | 🟡 Model sederhana | plate, quake |
-| Erosion | 🟡 Model sederhana | erosion |
+| Erosion | 🔵 Diperdalam | erode, erosion |
 | Planetary | 🟡 Model sederhana | planet |
 | Orbital Mechanics | 🔵 Diperdalam | orbitfrom, kepler, hohmann |
 | Astronomy | 🟡 Model sederhana | star, parallax, schwarzschild |
@@ -89,13 +89,13 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Structure | ✅ Sudah ada sebelumnya | support, place, structure |
 | Architecture | 🟡 Model sederhana | blueprint |
 | Building Material | 🟡 Model sederhana | buildingmaterial |
-| Structural Integrity | 🟡 Model sederhana | support, beam |
+| Structural Integrity | 🔵 Diperdalam | beamload, beam, support |
 | Destruction | 🟡 Model sederhana | damage |
 | Object | ✅ Sudah ada sebelumnya | { } object |
 | Entity | ✅ Berfungsi | spawn, entity, remove |
 | Particle | 🟡 Model sederhana | particles |
 | Voxel | ✅ Berfungsi | voxels, setvoxel, getvoxel |
-| Terrain | 🟡 Model sederhana | terrain |
+| Terrain | 🔵 Diperdalam | heightmap, erode, showmap |
 | Procedural Generation | 🟡 Model sederhana | terrain, life |
 | 2D Simulation | 🟡 Model sederhana | world (tabrakan, pegas) |
 | 3D Simulation | 🟡 Model sederhana | world({dimensions:3}), project3d |
@@ -135,7 +135,7 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Robotics | 🧪 Simulasi saja | robot, drive, turn |
 | Automation | 🟡 Model sederhana | automate, pid |
 | Electrical Circuit | 🔵 Diperdalam | circuit (jaringan resistor + baterai) |
-| Nuclear Physics | 🟡 Model sederhana | binding, massenergy, halflife |
+| Nuclear Physics | 🔵 Diperdalam | decaychain, binding, halflife |
 | Radiation | 🟡 Model sederhana | radiation, radiate |
 | Magnetism | 🟡 Model sederhana | magnetic |
 | Combustion | 🟡 Model sederhana | combustion |
@@ -143,7 +143,7 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Corrosion | 🟡 Model sederhana | corrosion |
 | Biological Reaction | 🟡 Model sederhana | enzyme, photosynthesis, respiration |
 | Food Chain | ✅ Sudah ada sebelumnya | foodchain |
-| Genetic | 🟡 Model sederhana | cross, protein |
+| Genetic | 🔵 Diperdalam | genes, cross, protein |
 | Cellular | 🟡 Model sederhana | cell, divide |
 | Fluid Pressure | ✅ Sudah ada sebelumnya | pressure, hydraulic |
 | Atmospheric | 🟡 Model sederhana | atmosphere |
@@ -151,8 +151,8 @@ Model di sini untuk belajar, bukan untuk desain atau keputusan nyata.
 | Magnetic Field | 🟡 Model sederhana | magnetic |
 | Gravitational Field | 🟡 Model sederhana | gravity, world({attraction}) |
 | Electric Field | 🟡 Model sederhana | coulomb |
-| Thermal Transfer | 🟡 Model sederhana | conduction, convection, radiate |
+| Thermal Transfer | 🔵 Diperdalam | heatwall, cooling, conduction |
 | Chemical Equilibrium | 🟡 Model sederhana | equilibrium |
-| Reaction Kinetics | 🟡 Model sederhana | kinetics, arrhenius |
+| Reaction Kinetics | 🔵 Diperdalam | reactionnetwork, kinetics, arrhenius |
 | Material Deformation | 🟡 Model sederhana | deform |
 | Fracture Mechanics | 🟡 Model sederhana | fracture |

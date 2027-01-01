@@ -184,6 +184,9 @@ Plugins run real JavaScript with full access: only register code you trust.
 ### Deeper models (0.14.0)
 See `examples/push.swl`, `circuit-solver.swl` and `lab.swl`. `pushenergy` starts from rest. `flight` steps through time with drag. `circuit` uses node "0" as ground and counts a battery current as negative when it is delivering power. `warming` is a one-layer energy model, not a climate forecast.
 
+### Deeper models (0.15.0)
+`genes reactionnetwork weakacid decaychain heatwall cooling beamload pipeflow harmonics reverb heightmap erode showmap forecast`. See `examples/deep-*.swl`. Units are SI (beam `young` in GPa, `strength` in MPa). `forecast` is a random chain for stories and games, not a real weather forecast.
+
 ## Physics model
 g = 9.81 m/s². Stress = weight / width². Buckling uses Euler's formula with a free top (K = 2).
 

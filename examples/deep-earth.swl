@@ -1,0 +1,5 @@
+let land = heightmap(24, 10, 42)
+showmap(land)
+say("after rain:")
+showmap(erode(land, 60))
+say(forecast(7, 3))

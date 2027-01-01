@@ -1,0 +1,4 @@
+genes("AaBb", "AaBb")
+reactionnetwork({ A: 1 }, [{ from: ["A"], to: ["B"], rate: 1 }, { from: ["B"], to: ["C"], rate: 0.5 }], 3)
+weakacid(0.1, 0.000018)
+decaychain(1000, [5, 2], 10)

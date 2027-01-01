@@ -1,0 +1,6 @@
+beamload({ type: "cantilever", span: 2m, point: 1000, width: 0.05m, height: 0.1m })
+heatwall([{ thickness: 0.1m, k: 0.8 }, { thickness: 0.05m, k: 0.04 }], 25, 5, 10)
+cooling(90, 25, 0.1, 10)
+pipeflow({ flow: 0.002, diameter: 0.05m, length: 20m })
+say(harmonics("string", 0.65m, 429))
+reverb(100, [[80, 0.1], [20, 0.5]])

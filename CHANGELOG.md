@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.15.0
+- Deeper models: multi-gene crosses, reaction networks, weak acids, decay chains, layered walls and cooling, cantilever and simple beams, pipe flow, harmonics and room echo, 2D terrain erosion, seeded weather chains.
+
 ## 0.14.0
 - Deeper models: `pushenergy`, `flight` (air drag and wind), `circuit` (any small resistor and battery network), `limiting`, `gasprocess`, `predatorprey`, `orbitfrom`, `warming`, `lenssystem`, `route` (weighted paths).
 
