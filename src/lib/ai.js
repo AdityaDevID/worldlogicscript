@@ -3,36 +3,43 @@
 const { fail, kit:{def,real,pos,whole,list,nums,dict,func,cost,out} } = S;
 const sig=x=>1/(1+Math.exp(-x));
 const samples=(data,inputs)=>list(data,'data').map(r=>{const[x,y]=list(r,'[[inputs], [outputs]]',2);const a=nums(x,'inputs'),b=nums(y,'outputs');if(inputs&&a.length!=inputs)fail('Logic Error','wrong number of inputs');return[a,b]});
+// every layer is a list of neurons, every neuron is its weights followed by its bias
 function forward(net,x){
-  const h=net.w1.map(w=>sig(x.reduce((s,v,i)=>s+v*w[i],w[x.length])));
-  return[h,net.w2.map(w=>sig(h.reduce((s,v,i)=>s+v*w[i],w[h.length])))];
+  const all=[x];
+  for(const layer of net.layers){const v=all.at(-1);all.push(layer.map(w=>sig(v.reduce((s,a,i)=>s+a*w[i],w[v.length]))))}
+  return all;
 }
+const inputsOf=net=>net.layers[0][0].length-1;
 const isNet=n=>n?.kind=='network'?n:fail('Function Failure','expected a network from network()');
 def({
-  // network(inputs, hidden, outputs, seed): same seed, same starting weights
+  // network(inputs, hidden, outputs, seed): hidden is a number, or a list like [6, 4] for more layers
   network:(inputs,hidden,outputs,seed=1)=>{
-    const i=whole(inputs,'inputs',1,16),h=whole(hidden,'hidden',1,16),o=whole(outputs,'outputs',1,16);
+    const sizes=[whole(inputs,'inputs',1,16),...(Array.isArray(hidden)?list(hidden,'hidden'):[hidden]).map(h=>whole(h,'hidden',1,16)),whole(outputs,'outputs',1,16)];
+    if(sizes.length>6)fail('Logic Error','at most 4 hidden layers');
     let s=whole(seed,'seed',0,1e9)+1;const rnd=()=>(s=s*48271%2147483647)/2147483647*2-1;
-    return{kind:'network',w1:[...Array(h)].map(()=>[...Array(i+1)].map(rnd)),w2:[...Array(o)].map(()=>[...Array(h+1)].map(rnd)),props:{error:1}};
+    return{kind:'network',layers:sizes.slice(1).map((n,l)=>[...Array(n)].map(()=>[...Array(sizes[l]+1)].map(rnd))),props:{error:1}};
   },
   train:(net,data,epochs=1000,rate=0.5)=>{
-    isNet(net);const d=samples(data,net.w1[0].length-1),n=whole(epochs,'epochs',1,20000),r=pos(rate,'rate');
-    if(d.some(([,y])=>y.length!=net.w2.length||y.some(v=>v<0||v>1)))fail('Logic Error','outputs must match the network and be from 0 to 1');
-    const size=(net.w1.length*net.w1[0].length+net.w2.length*net.w2[0].length);
+    isNet(net);const d=samples(data,inputsOf(net)),n=whole(epochs,'epochs',1,20000),r=pos(rate,'rate'),outputs=net.layers.at(-1).length;
+    if(d.some(([,y])=>y.length!=outputs||y.some(v=>v<0||v>1)))fail('Logic Error','outputs must match the network and be from 0 to 1');
+    const size=net.layers.reduce((s,l)=>s+l.length*l[0].length,0);
     if((S.work+=n*d.length*size)>2e7)fail('Logic Error','too much training, use fewer epochs');
     let error=0;
     for(let e=0;e<n;e++){
       error=0;
       for(const[x,y]of d){
-        const[h,o]=forward(net,x),dout=o.map((v,k)=>(y[k]-v)*v*(1-v)),dh=h.map((v,j)=>v*(1-v)*dout.reduce((s,g,k)=>s+g*net.w2[k][j],0));
-        net.w2.forEach((w,k)=>{h.forEach((v,j)=>w[j]+=r*dout[k]*v);w[h.length]+=r*dout[k]});
-        net.w1.forEach((w,j)=>{x.forEach((v,i)=>w[i]+=r*dh[j]*v);w[x.length]+=r*dh[j]});
+        const all=forward(net,x),o=all.at(-1);
+        // backpropagation: find every layer's blame before changing any weight
+        const delta=Array(net.layers.length);
+        delta[delta.length-1]=o.map((v,k)=>(y[k]-v)*v*(1-v));
+        for(let l=delta.length-2;l>=0;l--)delta[l]=all[l+1].map((v,j)=>v*(1-v)*delta[l+1].reduce((s,g,k)=>s+g*net.layers[l+1][k][j],0));
+        net.layers.forEach((layer,l)=>layer.forEach((w,k)=>{all[l].forEach((v,i)=>w[i]+=r*delta[l][k]*v);w[all[l].length]+=r*delta[l][k]}));
         error+=o.reduce((s,v,k)=>s+(y[k]-v)**2,0);
       }
     }
     return net.props.error=error/d.length;
   },
-  think:(net,input)=>{isNet(net);const x=nums(input,'input');if(x.length!=net.w1[0].length-1)fail('Logic Error','wrong number of inputs');return forward(net,x)[1]},
+  think:(net,input)=>{isNet(net);const x=nums(input,'input');if(x.length!=inputsOf(net))fail('Logic Error','wrong number of inputs');return forward(net,x).at(-1)},
   // learn(choices, reward, rounds): try, score, remember the best (epsilon-greedy)
   learn:(choices,reward,rounds)=>{
     const c=list(choices,'choices');func(reward,'learn');const n=whole(rounds,'rounds',1,5000);cost(n);

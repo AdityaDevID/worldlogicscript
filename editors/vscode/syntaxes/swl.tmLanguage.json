@@ -1,0 +1,48 @@
+{
+  "scopeName": "source.swl",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.swl",
+      "match": "//.*$"
+    },
+    {
+      "name": "string.quoted.double.swl",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.swl",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "constant.numeric.swl",
+      "match": "\\b\\d+(\\.\\d+)?(mm|cm|kg|m|g|t)?\\b"
+    },
+    {
+      "name": "constant.language.swl",
+      "match": "\\b(true|false|null)\\b"
+    },
+    {
+      "name": "keyword.control.swl",
+      "match": "\\b(if|else|while|for|return|break|continue)\\b"
+    },
+    {
+      "name": "storage.type.swl",
+      "match": "\\b(let|function)\\b"
+    },
+    {
+      "name": "support.function.swl",
+      "match": "\\b(abs|accelerate|acos|advance|after|analyze|and|arrhenius|asin|assert|atan|atan2|atmosphere|atom|atomnumber|attempt|automate|average|balance|beam|beamload|behavior|bernoulli|binding|binomial|blueprint|boundary|brickwork|building|buildingmaterial|buoyancy|burnfuel|can|canvas|carnot|causalmodel|causes|ceil|cell|cellculture|chance|chargemotion|chart|checkcode|checkschema|choose|circle|circuit|clamp|climate|clone|collide|combustion|conduction|constrain|convection|convert|convexhull|cooling|correlation|corrosion|cos|coulomb|cross|cross3|damage|daycycle|debroglie|debug|decaychain|decibel|decide|decimals|deform|density|depends|derivative|det|dewpoint|dilate|diploidselection|distance|divide|divider|doppler|dot|drag|drive|drop|echo|ecosystem|elasticity|electricfield|electrons|emit|emitter|energy|entities|entity|enzyme|equilibrium|erode|erosion|every|evolve|exp|expectedvalue|experiment|factorial|fall|fatigue|flight|floor|floorplan|flow|foodchain|foodweb|force|forecast|forget|fracture|fromcsv|fromjson|galvanic|gasprocess|genes|getvoxel|glucoseyield|go|gpuinfo|gpumap|gpumatmul|gpuparticles|gpusum|gravity|gravityfield|gravitytime|growth|halflife|hardyweinberg|harmonics|heat|heatwall|heatwater|heightmap|histogram|history|hohmann|hooke3d|hydraulic|icetable|idealgas|implies|importing|induction|infer|inhibition|installplan|integrate|interfere|kepler|kinetics|knapsack|ksp|law|lawcheck|learn|len|length|lens|lenssystem|lever|life|lift|limiting|live|loadnet|loadworld|log|log10|lorentz|machine|magnetic|massdensity|massenergy|matmul|max|maze|measure|median|memoize|merge|mesh|metabolism|min|minimize|mixture|module|molecule|moles|momentum|motion|multiverse|mutate|nand|netforce|network|newton|nor|normal|now|ocean|ode|ohm|on|optimize|or|orbit|orbitfrom|organism|packages|parallax|parallel|particles|pathfind|percenterror|ph|phase|photon|photosynthesis|pi|pid|pinread|pinwrite|pipeflow|place|planet|planetinfo|plate|pollution|polyfit|polygon|pop|population|pow|precision|predatorprey|predict|pressure|pressurecolumn|profile|project3d|projectile|protein|push|push_entity|pushenergy|qlearn|quake|quantumbox|qubit|radiate|radiation|radiodate|ramp|random|raycast|rccircuit|react|reactionnetwork|realtime|record|refract|remove|repeatexperiment|replay|replayat|requiredheight|resistance|resistanceat|resources|respiration|reverb|rewind|reynolds|robot|rock|rocket|root|rotate|round|route|rules|runrules|satisfy|savenet|saveworld|say|scenario|schedulejobs|schwarzschild|seed|selectmaterial|sensor|series|setvoxel|shatter|shielding|shorewave|showmap|simulate|sin|slide|slope|snapshot|snellstack|solenoid|solubility|solve|spawn|sphere|split|spring|sqrt|standardatmosphere|star|starmagnitude|state|stats|stokes|strata|stretchtest|structure|substance|sum|sunposition|support|sweep|tan|tasks|terrain|think|tip|titration|tocsv|tojson|torque|totals|track|train|triangle|truthtable|tunneling|turn|typeof|uncertainty|use|utilityai|vadd|validate|velocity|viscosity|voxels|vscale|warming|waterbalance|watercycle|waterviscosity|wave|weakacid|weather|weigh|wheel|wirefield|work|world|xor)(?=\\s*\\()"
+    },
+    {
+      "name": "entity.name.function.swl",
+      "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()"
+    },
+    {
+      "name": "keyword.operator.swl",
+      "match": "==|!=|<=|>=|&&|\\|\\||[-+*/%<>=!]"
+    }
+  ]
+}

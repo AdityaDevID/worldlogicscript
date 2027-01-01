@@ -1,0 +1,36 @@
+{
+  "name": "worldlogicscript",
+  "displayName": "WorldLogicScript",
+  "description": "Syntax colouring for .swl files",
+  "version": "0.26.0",
+  "publisher": "AdityaDevID",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "swl",
+        "aliases": [
+          "WorldLogicScript",
+          "swl"
+        ],
+        "extensions": [
+          ".swl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "swl",
+        "scopeName": "source.swl",
+        "path": "./syntaxes/swl.tmLanguage.json"
+      }
+    ]
+  }
+}

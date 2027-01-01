@@ -141,6 +141,14 @@ def({
     return evaluate(formula,x.length,x,y);
   },
   gpusum:(formula,count)=>evaluate(formula,whole(count,'count',1,4000000)).reduce((s,v)=>s+v,0),
+  // like particles(), but the positions are worked out on the GPU; returns [x list, y list]
+  gpuparticles:(count,speed,seconds,gravity=-9.81)=>{
+    const n=whole(count,'count',1,100000),v=single(speed,'speed'),t=single(seconds,'seconds'),g=single(gravity,'gravity');
+    if(v<0||t<0)fail('Logic Error','speed and seconds cannot be negative');
+    cost(n/100);
+    const angle=[],s=[];for(let i=0;i<n;i++){angle.push(S.random()*360);s.push(S.random()*v)}
+    return[evaluate(`cos(a) * b * ${t}`,n,angle,s),evaluate(`sin(a) * b * ${t} + ${g*t*t/2}`,n,angle,s)];
+  },
   gpumatmul:(first,second)=>{
     const matrix=(m,name)=>{const r=list(m,name).map(x=>nums(x,'matrix row').map(v=>single(v,name)));if(r.length>256||r[0].length>256||r.some(x=>x.length!=r[0].length))fail('Logic Error','a matrix needs equal rows, at most 256 x 256');return r};
     const a=matrix(first,'first'),b=matrix(second,'second'),rows=a.length,inner=a[0].length,cols=b[0].length;

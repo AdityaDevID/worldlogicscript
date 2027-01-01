@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.26.0
+- New: neural networks with several hidden layers: `network(2, [4, 4], 1)`.
+- New: `gpuparticles` works out particle positions on the GPU.
+- New: VS Code syntax colouring in `editors/vscode`.
+
 ## 0.25.0
 - New: `world({ grip })` adds real friction, so balls roll.
 - New: boxes (`shape: "box", size: [width, height]`) and ramps (`slope(world, from, to)`).

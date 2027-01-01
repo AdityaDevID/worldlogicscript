@@ -64,12 +64,13 @@ def({
     if(best===undefined)fail('Logic Error','there is nothing to choose');
     return res('utilityai',{action:best,score,scores});
   },
-  savenet:n=>{if(n?.kind!='network')fail('Function Failure','expected a network');return JSON.stringify({w1:n.w1,w2:n.w2})},
+  savenet:n=>{if(n?.kind!='network')fail('Function Failure','expected a network');return JSON.stringify(n.layers.length==2?{w1:n.layers[0],w2:n.layers[1]}:{layers:n.layers})},
   loadnet:saved=>{
     let d;try{d=JSON.parse(text(saved,'saved network'))}catch{fail('Syntax Error','this is not a saved network')}
     const ok=m=>Array.isArray(m)&&m.length>0&&m.length<=16&&m.every(r=>Array.isArray(r)&&r.length>1&&r.length<=17&&r.length===m[0].length&&r.every(Number.isFinite));
-    if(!d||!ok(d.w1)||!ok(d.w2)||d.w2[0].length!==d.w1.length+1)fail('Syntax Error','this is not a saved network');
-    return{kind:'network',w1:d.w1,w2:d.w2,props:{error:1}};
+    const layers=d?.layers??[d?.w1,d?.w2];
+    if(!Array.isArray(layers)||layers.length<2||layers.length>5||!layers.every(ok)||!layers.every((l,i)=>!i||l[0].length===layers[i-1].length+1))fail('Syntax Error','this is not a saved network');
+    return{kind:'network',layers,props:{error:1}};
   },
   // Q-learning on a grid: # wall, G goal, X trap
   qlearn:(grid,start,episodes,seed)=>{
