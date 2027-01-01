@@ -29,7 +29,7 @@ def({
       if(i>60000)fail('Logic Error','the flight is too long');
       if(i%200==1)cost(1);
       const rx=vx-wind,s=Math.hypot(rx,vy),px=x,py=y;
-      vx-=k*s*rx*dt;vy-=(g+k*s*vy)*dt;x+=vx*dt;y+=vy*dt;t+=dt;top=Math.max(top,y);
+      const ox=vx,oy=vy;vx-=k*s*rx*dt;vy-=(g+k*s*vy)*dt;x+=(ox+vx)/2*dt;y+=(oy+vy)/2*dt;t+=dt;top=Math.max(top,y);
       if(y<=0){const f=py/(py-y);x=px+(x-px)*f;t-=dt*(1-f);path.push([x,0]);break}
       if(i%20==0)path.push([x,y]);
     }

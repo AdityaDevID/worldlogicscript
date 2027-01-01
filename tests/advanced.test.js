@@ -20,3 +20,8 @@ test('floating circuit is rejected', () => has('circuit([{from:"a",to:"b",ohm:1}
 test('two shorted batteries are rejected', () => has('circuit([{from:"a",to:"0",volts:1},{from:"a",to:"0",volts:2}])', /no single solution/));
 test('friction needs distance', () => has('pushenergy({mass:1kg,speed:1,friction:0.5})', /need a distance/));
 test('no route', () => has('say(route([".#."],[0,0],[2,0]).cost)', /^-1$/));
+test('constant forces are exact, not one step ahead', () => {
+  near('say(chargemotion({charge:1,mass:1,ex:2,time:3}).x)', 9, 1e-6);
+  near('say(flight({speed:20,angle:45,coefficient:0}).range)', 400 / 9.81, 0.002);
+  near('say(fall(20,1,0.01,0).time)', Math.sqrt(40 / 9.81), 0.001);
+});

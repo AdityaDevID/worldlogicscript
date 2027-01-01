@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.3
+- Fixed: `chargemotion`, `flight` and `fall` were slightly off because they moved with the speed from the end of each step.
+- Fixed: very long output made the playground scroll sideways on phones.
+
 ## 0.17.2
 - Fixed: `simulate` could run longer or shorter than asked.
 - Fixed: `rewind` kept laws added after the snapshot.

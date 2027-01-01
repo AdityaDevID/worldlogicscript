@@ -23,7 +23,7 @@ def({
   // falling with air drag
   fall:(height,mass,area,coefficient=0.47)=>{
     let y=pos(plain(height,'m'),'height'),v=0,t=0;const m=pos(plain(mass,'kg'),'mass'),k=0.5*1.225*zero(coefficient,'coefficient')*pos(area,'area')/m,dt=0.002;
-    for(let i=0;y>0;i++){if(i>=200000)fail('Logic Error','the fall is too long');if(i%500==0)cost(1);v+=(g-k*v*v)*dt;const dy=v*dt;if(dy>=y){t+=dt*y/dy;break}y-=dy;t+=dt}
+    for(let i=0;y>0;i++){if(i>=200000)fail('Logic Error','the fall is too long');if(i%500==0)cost(1);const old=v;v+=(g-k*v*v)*dt;const dy=(old+v)/2*dt;if(dy>=y){t+=dt*y/dy;break}y-=dy;t+=dt}
     return res('fall',{time:fix(t,3),speed:fix(v,3),terminal:k?fix(Math.sqrt(g/k),3):-1});
   },
   // pressure under layers of fluid, top first: [[density, height]]
@@ -45,7 +45,7 @@ def({
     let x=0,y=0,vx=real(o.vx??0,'vx'),vy=real(o.vy??0,'vy');const h=T/n,half=q*h/(2*m),tn=half*B,sn=2*tn/(1+tn*tn),path=[[0,0]];
     for(let i=0;i<n;i++){
       let ux=vx+ex*half,uy=vy+ey*half;const wx=ux+uy*tn,wy=uy-ux*tn;ux+=wy*sn;uy-=wx*sn;
-      vx=ux+ex*half;vy=uy+ey*half;x+=vx*h;y+=vy*h;path.push([x,y]);
+      const ox=vx,oy=vy;vx=ux+ex*half;vy=uy+ey*half;x+=(ox+vx)/2*h;y+=(oy+vy)/2*h;path.push([x,y]);
     }
     return res('chargemotion',{x:fix(x),y:fix(y),speed:fix(Math.hypot(vx,vy)),path:thin(path).map(p=>p.map(k=>fix(k)))});
   },
