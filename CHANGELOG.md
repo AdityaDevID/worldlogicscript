@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.24.0
+- Fixed: `ohm`, `series`, `parallel` and the mechanics functions rounded small answers to 2 decimals (0.005 A became 0.01 A). Answers below 1 now keep 4 significant digits.
+- New: PHYSICS.md lists inputs, units, formula and a checked example for every mechanics and electricity function.
+- New: tests compare those examples with hand-worked textbook values.
+
 ## 0.23.0
 - New: `swl help <function>` (and `.help name` in the prompt) explains a function with a runnable example.
 - New: function search in the playground, with a "Try it" button.

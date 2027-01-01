@@ -35,6 +35,8 @@ const free=(b,use)=>{
   return b.props.mass.n*9.81;
 };
 const two=x=>+x.toFixed(2);
+// like two(), but small answers keep 4 significant digits instead of turning into 0
+const keep=x=>Math.abs(x)>=1?+x.toFixed(2):+x.toPrecision(4);
 const plain=(v,name)=>{const[n,u]=num(v);if(u||!Number.isFinite(n))fail('Unit Error',name+' must be a plain number');return n};
 const body=(b,use)=>{if(b?.kind!='building')fail('Function Failure',`use ${use}`);return b.props.mass.n};
 const BUILTIN={};
@@ -47,5 +49,5 @@ Object.assign(BUILTIN, {
   },
   say:(...a)=>{if(S.out.length>200)fail('Logic Error','too many say() lines');S.out.push(a.map(fmt).join(' '))}
 });
-Object.assign(S,{Err,fail,Q,num,fmt,isDict,truthy,positive,free,two,plain,body,BUILTIN,random:Math.random,line:1,out:[],placed:[],steps:0,depth:0});
+Object.assign(S,{Err,fail,Q,num,fmt,isDict,truthy,positive,free,two,keep,plain,body,BUILTIN,random:Math.random,line:1,out:[],placed:[],steps:0,depth:0});
 })(globalThis.SWL ||= {});
