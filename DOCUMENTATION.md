@@ -11,7 +11,20 @@ say(entity(w, "ball").spin)           // radians per second, negative is clockwi
 ```
 - Balls are solid spheres: on a ramp they roll with acceleration 5/7 g sin θ while grip is at least 2/7 tan θ.
 - Without `grip` bodies slide. `friction` is the older simple slow-down and is separate.
-- Limits: boxes do not tip or tumble. A box turns to match the surface it rests on, but box-to-box and box-to-ball hits treat it as level.
+- Boxes turn, tip over and tumble. `angle` is in degrees, counterclockwise: `spawn(w, "b", { position: [0, 2], shape: "box", angle: 30 })`.
+- To start a box flat on a ramp, give it the ramp's angle.
+
+## Loops, text and questions
+```
+for (x in [1, 2, 3]) { say(x ** 2) }      // also: a text, or the names of a { } value
+let i = 0
+i++
+say(i > 0 ? "more" : 'none')
+say(join(split("a b c", " "), "-"), upper("hi"), find("banana", "na"))
+/* a comment
+   over several lines */
+```
+`input("Your name?")` returns the answer as text; use `num()` to calculate with it. It works with `swl file.swl` and in the playground, not in the `swl` prompt. `i++` gives the new value.
 
 ## Finding a function
 `swl help drop` prints what `drop` does and an example. In the prompt use `.help drop`. In the playground, type in "Find a function".

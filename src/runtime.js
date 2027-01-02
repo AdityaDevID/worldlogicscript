@@ -57,6 +57,13 @@ function math(op,a,b){
     return text;
   }
   const[x,u]=num(a),[y,w]=num(b);let unit=u||w;
+  if(op=='**'){
+    if(u||w)fail('Unit Error','** needs plain numbers');
+    const r=x**y;
+    if(Number.isNaN(r))fail('Logic Error','a negative number cannot have a fraction as its power');
+    if(!Number.isFinite(r))fail('Logic Error','the number is too large');
+    return r;
+  }
   // a plain 0 works with any unit
   if(['+','-','<','>','<=','>='].includes(op)&&u!=w&&!((x===0&&!u)||(y===0&&!w)||('<><=>='.includes(op)&&(x===0||y===0))))fail('Unit Error',`cannot use ${u||'plain number'} with ${w||'plain number'}`);
   if(op=='*'&&u&&w)fail('Unit Error','unit × unit is not supported yet');
@@ -110,7 +117,11 @@ function run(n,env){
     }
     case'get':{const o=run(a,env);S.line=c;return get(o,b)}
     case'list':return a.map(x=>run(x,env));
-    case'index':{const list=run(a,env),i=run(b,env);S.line=c;return list[spot(list,i)]}
+    case'index':{
+      let list=run(a,env);const i=run(b,env);S.line=c;
+      if(typeof list=='string')list=Array.from(list);
+      return list[spot(list,i)];
+    }
     case'set':{
       if(b[0]=='index'){
         const list=run(b[1],env),i=run(b[2],env);S.line=d;
@@ -139,6 +150,16 @@ function run(n,env){
     case'for':{const e=child(env);run(a,e);while(truthy(run(b,e))){
       try{run(d,e)}catch(x){if(x===BREAK)break;if(x!==CONTINUE)throw x}
       run(c,e)}return}
+    case'each':{
+      const things=run(b,env);S.line=d;
+      const list=typeof things=='string'?Array.from(things):Array.isArray(things)?[...things]:isDict(things)?Object.keys(things):fail('Function Failure','for (x in ...) needs a list, a text or a { } value');
+      for(const item of list){
+        if(++S.steps>100000)fail('Logic Error','the program never stops. Check your loop');
+        const e=child(env);e.v[a]=item;
+        try{run(c,e)}catch(x){if(x===BREAK)break;if(x!==CONTINUE)throw x}
+      }
+      return;
+    }
     case'break':throw BREAK;
     case'continue':throw CONTINUE;
     case'fn':env.v[a]=(...args)=>{

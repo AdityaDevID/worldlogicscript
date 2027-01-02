@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.28.0
+- New: `for (x in list)`, `i++`, `i--`, `**` and `a ? b : c`.
+- New: text tools: `str`, `num`, `split`, `join`, `replace`, `upper`, `lower`, `trim`, `find`, `slice`, and `text[0]`.
+- New: `/* block comments */` and 'single quoted' text.
+- New: `input(question)` in the command line and the playground.
+- New: boxes turn, tip over and tumble. `spawn` takes `angle` in degrees.
+- Changed: `entity(w, name).angle` is in degrees. A box placed on a ramp needs the ramp's `angle`, or it starts level and settles.
+
 ## 0.27.0
 - Fixed: fast bodies jumped through thin boxes.
 - Fixed: a point resting on a ramp fell through it, and a ball from below was moved to the top. Ramps are now solid on both sides.

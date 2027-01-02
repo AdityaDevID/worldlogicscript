@@ -1,6 +1,6 @@
 // WorldLogicScript interpreter: loads the modules and runs a program (MIT)
 if (typeof require === 'function') {
-  for (const file of ['core', 'lexer', 'parser', 'runtime', 'lib/kit', 'lib/math', 'lib/calculus', 'lib/logic', 'lib/ai', 'lib/data', 'lib/events', 'lib/geometry', 'lib/modules', 'world/structures', 'world/mechanics', 'world/machines', 'world/matter', 'world/electric', 'world/waves', 'world/space', 'world/nature', 'world/life', 'world/physics', 'world/quantum', 'world/chemistry', 'world/biosphere', 'world/earth', 'world/engineering', 'world/simulation', 'world/advanced', 'world/advanced2', 'deep/common', 'deep/physics', 'deep/matter', 'deep/nature', 'deep/engine', 'deep/logic', 'deep/system', 'deep/gpu']) require(`./${file}.js`);
+  for (const file of ['core', 'lexer', 'parser', 'runtime', 'lib/kit', 'lib/math', 'lib/calculus', 'lib/logic', 'lib/ai', 'lib/data', 'lib/events', 'lib/geometry', 'lib/modules', 'lib/text', 'world/structures', 'world/mechanics', 'world/machines', 'world/matter', 'world/electric', 'world/waves', 'world/space', 'world/nature', 'world/life', 'world/physics', 'world/quantum', 'world/chemistry', 'world/biosphere', 'world/earth', 'world/engineering', 'world/rigid', 'world/simulation', 'world/advanced', 'world/advanced2', 'deep/common', 'deep/physics', 'deep/matter', 'deep/nature', 'deep/engine', 'deep/logic', 'deep/system', 'deep/gpu']) require(`./${file}.js`);
 }
 (S => {
 const { Err, check, fmt, lex, parse, run, child, BUILTIN } = S;
@@ -44,7 +44,7 @@ function explain(e){
 }
 function runSWL(src){
   const env=start();
-  S.failed=false;
+  S.failed=false;S.asked=0;
   try{run(parse(lex(src)),env);report()}catch(e){explain(e)}
   return { text: S.out.join('\n') || 'Done. Nothing to show.', placed: S.placed, motion: S.recorded, failed: S.failed };
 }

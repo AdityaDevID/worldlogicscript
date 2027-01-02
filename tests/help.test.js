@@ -8,6 +8,7 @@ test('every function has help, and no help is left over', () => {
   assert.deepStrictEqual(help.names().sort(), Object.keys(SWL.BUILTIN).sort());
 });
 test('every help example runs and shows something', () => {
+  SWL.readInput = () => 'Ana';
   for (const name of help.names()) {
     const { text } = runSWL(help.find(name).example);
     assert.doesNotMatch(text, /(Error|Failure) \(line|^Done\. Nothing/m, name);

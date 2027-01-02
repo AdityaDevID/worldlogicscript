@@ -12,7 +12,7 @@ simulate(w, 1)
 let v = entity(w, "b").velocity
 say(sqrt(v[0] * v[0] + v[1] * v[1]))`;
 const G = 9.81, s = 0.5, c = Math.sqrt(3) / 2;
-const ball = 'radius: 0.5', crate = 'shape: "box", size: [1, 1]';
+const ball = 'radius: 0.5', crate = 'shape: "box", size: [1, 1], angle: -30';
 // start each body exactly touching the ramp
 const on = (world, body) => ramp(world, body).replace('position: [1.25, 9.9]', 'position: [1.25, 9.855662]');
 test('a ball with grip rolls: 5/7 g sin θ', () => near(num(on('{ grip: 0.8 }', ball)), 5 / 7 * G * s, 0.1));
@@ -31,3 +31,10 @@ test('wrong shapes are rejected', () => {
   assert.match(out('let w = world({})\nspawn(w, "a", { shape: "cone" })'), /shape must be/);
   assert.match(out('let w = world({})\nspawn(w, "a", { shape: "box", radius: 1 })'), /box needs/);
 });
+const push = (size, extra = '') => `let w = world({ grip: 0.9 })\nspawn(w, "b", { position: [0, ${size[1] / 2}], shape: "box", size: [${size}], velocity: [5, 0] ${extra} })\nsimulate(w, 3)\nsay(entity(w, "b").angle)`;
+test('a tall box that brakes hard tips over, a flat one does not', () => {
+  assert.ok(Math.abs(num(push([0.4, 2]))) > 80);
+  near(num(push([2, 0.5])), 0, 2);
+});
+test('a tall box tumbles on a steep ramp', () => assert.ok(Math.abs(num(ramp('{ grip: 1 }', 'shape: "box", size: [0.4, 1.6], angle: -30') .replace(/say\(sqrt.*$/, 'say(entity(w, "b").angle)'))) > 60));
+test('a tilted box falls flat', () => near(Math.abs(num('let w = world({ grip: 0.5 })\nspawn(w, "b", { position: [0, 2], shape: "box", angle: 30 })\nsimulate(w, 5)\nsay(entity(w, "b").angle)')) % 90, 0, 1));

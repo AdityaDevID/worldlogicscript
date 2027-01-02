@@ -21,6 +21,24 @@ if (!files.length) require('../src/repl.js').startRepl(version);
 else {
   const sources = files.map(read);
   if (sources.length === 1) {
+    // input(): show what was printed so far, ask, then wait for one line
+    let asked = false;
+    globalThis.SWL.readInput = question => {
+      asked = true;
+      const out = globalThis.SWL.out;
+      if (out.length) console.log(out.splice(0).join('\n'));
+      process.stdout.write(question + (question ? ' ' : ''));
+      const fs = require('fs'), byte = Buffer.alloc(1), bytes = [];
+      for (;;) {
+        let n;
+        try { n = fs.readSync(0, byte, 0, 1); }
+        catch (e) { if (e.code === 'EAGAIN') { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20); continue; } if (e.code === 'EOF') n = 0; else return null; }
+        if (!n) return bytes.length ? Buffer.from(bytes).toString() : null;
+        if (byte[0] === 10) return Buffer.from(bytes).toString().replace(/\r$/, '');
+        bytes.push(byte[0]);
+        if (bytes.length > 10000) return null;
+      }
+    };
     const { text, motion, failed } = runSWL(sources[0]);
     if (failed) process.exitCode = 1;
     const quiet = motion && text === 'Done. Nothing to show.';
