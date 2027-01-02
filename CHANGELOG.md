@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.28.1
+- Fixed: `swl --animate` drew turning boxes upright.
+
 ## 0.28.0
 - New: `for (x in list)`, `i++`, `i--`, `**` and `a ? b : c`.
 - New: text tools: `str`, `num`, `split`, `join`, `replace`, `upper`, `lower`, `trim`, `find`, `slice`, and `text[0]`.

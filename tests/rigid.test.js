@@ -38,3 +38,9 @@ test('a tall box that brakes hard tips over, a flat one does not', () => {
 });
 test('a tall box tumbles on a steep ramp', () => assert.ok(Math.abs(num(ramp('{ grip: 1 }', 'shape: "box", size: [0.4, 1.6], angle: -30') .replace(/say\(sqrt.*$/, 'say(entity(w, "b").angle)'))) > 60));
 test('a tilted box falls flat', () => near(Math.abs(num('let w = world({ grip: 0.5 })\nspawn(w, "b", { position: [0, 2], shape: "box", angle: 30 })\nsimulate(w, 5)\nsay(entity(w, "b").angle)')) % 90, 0, 1));
+test('the terminal draws a lying box wider than tall', () => {
+  const { view } = require('../src/animate.js');
+  const shot = { t: 0, springs: [], balls: [[0, 0, 0.2, 0, Math.PI / 2, 0.4, 2]] };
+  const rows = view({ frames: [shot], ground: true }, 40, 20)(shot).filter(l => l.includes('o'));
+  assert.ok(rows.length > 0 && rows.length < 6, rows.join('\n'));
+});

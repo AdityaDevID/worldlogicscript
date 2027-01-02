@@ -1,6 +1,6 @@
 {
   "name": "worldlogicscript",
-  "version": "0.28.0",
+  "version": "0.28.1",
   "description": "A beginner-friendly language for world and physics logic",
   "license": "MIT",
   "bin": {

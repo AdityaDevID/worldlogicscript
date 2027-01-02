@@ -4,7 +4,7 @@ const MARKS = ['o', '@', '*', '#', '+', 'x'];
 // returns a function that turns one frame into lines of text
 function view(motion, columns, rows) {
   const xs = [], ys = [];
-  for (const f of motion.frames) for (const [, x, y, r, , w, h] of f.balls) { const a = w ? w / 2 : r, b = h ? h / 2 : r; xs.push(x - a, x + a); ys.push(y - b, y + b); }
+  for (const f of motion.frames) for (const [, x, y, r, turn, w, h] of f.balls) { const c = Math.abs(Math.cos(turn || 0)), n = Math.abs(Math.sin(turn || 0)), a = w ? (c * w + n * h) / 2 : r, b = w ? (n * w + c * h) / 2 : r; xs.push(x - a, x + a); ys.push(y - b, y + b); }
   for (const s of motion.slopes || []) { xs.push(s.from[0], s.to[0]); ys.push(s.from[1], s.to[1]); }
   if (motion.walls) { xs.push(0, motion.walls[0]); ys.push(0, motion.walls[1]); }
   if (motion.ground) ys.push(0);
@@ -26,9 +26,16 @@ function view(motion, columns, rows) {
       if (a && b) for (let i = 1; i < 200; i++) put(a[1] + (b[1] - a[1]) * i / 200, a[2] + (b[2] - a[2]) * i / 200, '.');
     }
     for (const s of motion.slopes || []) for (let i = 0; i <= 200; i++) put(s.from[0] + (s.to[0] - s.from[0]) * i / 200, s.from[1] + (s.to[1] - s.from[1]) * i / 200, '/');
-    for (const [id, x, y, r, , w, h] of frame.balls) {
+    for (const [id, x, y, r, turn, w, h] of frame.balls) {
       const mark = MARKS[id % MARKS.length];
-      if (w) for (let dy = -h / 2; dy <= h / 2; dy += unit) for (let dx = -w / 2; dx <= w / 2; dx += unit) put(x + dx, y + dy, mark);
+      // a box: visit points in its own directions, so it is drawn tilted
+      if (w) {
+        const c = Math.cos(turn), n = Math.sin(turn), nx = Math.ceil(w / unit * 2), ny = Math.ceil(h / unit * 2);
+        for (let i = 0; i <= ny; i++) for (let k = 0; k <= nx; k++) {
+          const dx = (k / nx - 0.5) * w, dy = (i / ny - 0.5) * h;
+          put(x + dx * c - dy * n, y + dx * n + dy * c, mark);
+        }
+      }
       for (let dy = -r; dy <= r; dy += unit) for (let dx = -r; dx <= r; dx += unit) if (dx * dx + dy * dy <= r * r) put(x + dx, y + dy, mark);
       put(x, y, mark);
     }
